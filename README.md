@@ -5,7 +5,7 @@
 GitHub Pages로 무료 호스팅하고, GitHub Actions가 매일 09:00(KST)에 데이터를 갱신합니다.
 
 - 조회 조건: **결제금액 / 순매수결제 / 미국 / USD**
-- 기간: **1개월(기본) · 3개월 · 6개월 · 9개월 · 12개월**
+- 기간: **1개월(기본) · 3개월 · 6개월 · 9개월 · 12개월** — 각 기간마다 **직전 동기간**을 함께 조회해 순위 변화·신규 진입을 계산
 - 표시: 개별 종목 TOP10(최대 20) · ETF TOP10(최대 20)
 
 ---
@@ -21,7 +21,7 @@ seohak-top10-board/
 ├── scripts/
 │   └── fetch_seibro.py               # SEIBro 수집 스크립트 (XML POST 우선, Playwright 폴백)
 ├── .github/workflows/
-│   └── update-seibro.yml             # 매일 09:00 KST 자동 수집·커밋
+│   └── main.yml                      # 매일 09:00 KST 자동 수집·커밋
 ├── requirements.txt
 └── README.md
 ```
@@ -34,12 +34,19 @@ seohak-top10-board/
 | 매도결제 | 해당 기간 **매도 결제금액** (USD) |
 | 순매수결제 | **매수결제 − 매도결제** (USD). 보드의 순위 기준 |
 | 매수 비율 | 매수결제 ÷ (매수결제+매도결제) × 100 (%) |
+| 직전 동기간 | 이번 기간 바로 앞의 같은 길이 구간 (예: 1개월 2026.11.05~12.04 → 직전 2026.10.05~11.04) |
+| 순위 변화 `▲/▼` | 패널(개별·ETF) 안에서의 순위 변화. 직전 동기간 TOP50 실조회 결과와 비교 |
+| `NEW` | 직전 동기간 TOP20에 없던 종목. 직전 21~50위였다면 드로어에 `21위 → 13위`처럼 근거를 함께 표시 |
+| 순매수 증감 | 같은 종목의 직전 동기간 순매수결제 대비 증감액·증감률 |
 
 - SEIBro는 **결제일** 기준으로 집계합니다. 미국은 T+1 결제라서, 한국 조회일 기준
   **이틀 전까지 결제분**이 반영됩니다(화면의 조회기준일과 동일한 규칙).
 - 조회기간은 화면 규칙과 같습니다: 종료일 = 직전 영업일(일요일 −2일, 월요일 −3일),
   시작일 = 종료일 − N개월 + 1일. (예: 2026-12-07 기준 1개월 = 2026.11.05 ~ 2026.12.04)
 - SEIBro는 최대 **1년**까지만 조회를 허용합니다.
+- 순위 변화·신규 진입은 **가짜 수치 없이** 직전 동기간을 실제로 한 번 더 조회해 계산합니다
+  (기간 5개 × (이번 + 직전) = 하루 10회 호출, 보통 5~7분). 직전 기간 조회가 실패하면
+  비교 값을 지어내지 않고 화면에 `비교 불가`로 표시하며, 같은 구간의 기존 계산값이 있으면 그것을 재사용합니다.
 
 ## 3. 로컬에서 실행 (1분)
 
@@ -57,8 +64,9 @@ python3 -m http.server 8000
 ```bash
 pip install -r requirements.txt
 python -m playwright install chromium   # 폴백용 (없어도 1순위 수집은 동작)
-python scripts/fetch_seibro.py           # 5개 기간 전체
+python scripts/fetch_seibro.py           # 5개 기간 + 직전 5개 기간 (10회 호출)
 python scripts/fetch_seibro.py --periods 1m
+python scripts/fetch_seibro.py --skip-prev       # 직전 기간 없이 (디버그)
 python scripts/fetch_seibro.py --force-browser   # Playwright 폴백 경로 테스트
 ```
 
@@ -84,8 +92,8 @@ git push -u origin main
 - 웹에서 올릴 때는 **Add file → Upload files** 로 `index.html`, `data/`, `scripts/`, `requirements.txt`, `README.md` 를 올리세요.
   ⚠️ **`Upload files`(드래그&드롭)는 `.github` 폴더를 빠뜨립니다.** 워크플로우는 반드시 따로 넣어야 합니다:
   1. 저장소에서 **Add file → Create new file**
-  2. 파일 이름 칸에 `.github/workflows/update-seibro.yml` 입력 (슬래시를 치면 폴더가 자동 생성됩니다)
-  3. 이 저장소의 `.github/workflows/update-seibro.yml` 내용을 그대로 붙여넣고 **Commit changes**
+  2. 파일 이름 칸에 `.github/workflows/main.yml` 입력 (슬래시를 치면 폴더가 자동 생성됩니다)
+  3. 이 저장소의 `.github/workflows/main.yml` 내용을 그대로 붙여넣고 **Commit changes**
 
 ### ③ Actions에 쓰기 권한 주기 (자동 커밋용)
 1. 저장소 **Settings → Actions → General**
@@ -108,13 +116,20 @@ git push -u origin main
 
 ## 5. 화면 기능
 
+- **기간 요약 스트립(4카드)**
+  - ① TOP20 총 순매수 + 개별/ETF 비중 바 + 직전 동기간 대비 증감률
+  - ② 신규 진입(NEW) 종목 칩 — 누르면 바로 상세 드로어
+  - ③ 순위 급상승(▲) 상위 3종목 — `15→1 ▲14` 형태
+  - ④ ETF 성격 비중(레버리지·인버스 / 지수 추종 / 배당·인컴 / 단기채 / 테마)
+- **비교 기준 띠**: `직전 1개월(2026.10.05~11.04) 대비` + 이번 기간·갱신 시각
+- **행 정보**: 순위 배지 아래 `NEW` / `▲3` / `▼2` / `—`, 금액 아래 매수 비중 미니 게이지 + 직전 대비 증감률
 - **기간 세그먼트**(1/3/6/9/12개월) + 조회기간 날짜 배지
 - **검색**: 한글명 · 티커 · 운용사 · ETF 유형
 - **정렬**: 순매수순 / 매수결제순 / 매수비율순
 - **★ 관심**: `localStorage`에 저장되어 새로고침해도 유지, `관심` 토글로 모아 보기
-- **📋 요약 복사**: 현재 기간 개별 종목 TOP10 + ETF TOP10을 메신저/브리핑에 붙여넣을 수 있는 텍스트로 복사
-- **행 클릭 → 상세 드로어**: 매수/매도/순매수결제, 매수 비율, ISIN, 운용 전략, SEIBro 순위,
-  운용사 공식 페이지 / Yahoo Finance / 네이버 해외주식 / SEIBro 원본 링크
+- **📋 요약 복사**: 개별·ETF TOP10을 `(NEW)` / `(▲3)` / `(▼2)` 순위 변화와 함께 텍스트로 복사
+- **행 클릭 → 상세 드로어**: 매수/매도/순매수결제, 매수 비율, **직전 동기간 순위·순매수 비교**,
+  ISIN, 운용 전략, SEIBro 순위, 운용사 공식 페이지 / Yahoo Finance / 네이버 해외주식 / SEIBro 원본 링크
 - **ETF 한글명 클릭** → 운용사 공식 ETF 페이지 새 탭
 - **더보기** → 11~20위 확장, 기간을 바꾸면 자동으로 TOP10으로 접힘
 - 모바일(390px)에서 가로 스크롤 없이 2줄 컴팩트 행 유지
@@ -149,7 +164,7 @@ ETF라면 `"type": "ETF"`, `"etfType"`(예: `3x 레버리지`, `2x 레버리지`
 |---|---|
 | 화면이 비어 있음 | `file://`로 열었거나 `data/seibro_data.json`이 없음 → 웹서버로 열기 / Actions 실행 |
 | Actions에서 커밋 실패 | Settings → Actions → Workflow permissions가 **Read and write**인지 확인 |
-| Actions 탭이 아예 안 보임 | `.github/workflows/update-seibro.yml`이 없음 → ②의 'Create new file' 방법으로 추가 |
+| Actions 탭이 아예 안 보임 | `.github/workflows/main.yml`이 없음 → ②의 'Create new file' 방법으로 추가 |
 | 데이터 갱신이 안 됨 | Actions 로그 확인. 특정 기간만 실패하면 그 기간은 **기존 데이터가 보존**되고 화면에 안내 배지가 뜸 |
 | 09:00이 아니라 09:xx에 실행 | GitHub 무료 러너는 예약 시각에 몰리면 몇 분~수십 분 늦게 시작될 수 있음 (정상) |
 | 한글명이 영문으로 보임 | `metadata_catalog.json`에 ISIN 추가 |

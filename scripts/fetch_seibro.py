@@ -14,10 +14,17 @@
           브라우저가 받은 응답(XML)을 그대로 회수 (차단·일시 오류 대비 폴백)
   실패   : 기존 data/seibro_data.json 의 해당 기간 데이터를 그대로 보존 (stale 표시)
 
+직전 동기간 비교
+  각 기간마다 '직전 동기간'을 한 번 더 조회해(총 10회 호출)
+   · 종목별 직전 순위(prevRank) · 순위 변화(rankDelta, "NEW"/정수)
+   · TOP20 신규 진입 여부(isNewTop20) · 직전 순매수(prevNetBuy) · 증감액/증감률
+  을 실제 데이터로 계산한다. 가짜 수치는 만들지 않는다.
+
 사용 예
-  python scripts/fetch_seibro.py                 # 5개 기간 전체
+  python scripts/fetch_seibro.py                 # 5개 기간 + 직전 5개 기간
   python scripts/fetch_seibro.py --periods 1m    # 한 기간만
   python scripts/fetch_seibro.py --force-browser # 폴백 경로 강제 테스트
+  python scripts/fetch_seibro.py --skip-prev     # 직전 기간 없이(디버그)
 """
 from __future__ import annotations
 
@@ -53,6 +60,7 @@ COUNTRY = "US"          # 미국
 S_TYPE = "2"            # 현황구분: 결제금액
 D_TYPE = "4"            # 세부구분: 순매수결제
 LIMIT = 50              # 기간별 수집 개수 (TOP 50)
+TOP_N = 20              # 보드 패널(개별 / ETF)의 TOP20 기준
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "data", "seibro_data.json")
@@ -88,15 +96,32 @@ def months_back(d: date, months: int) -> date:
     return date(y, m, day) + timedelta(days=1)
 
 
-def period_range(months: int) -> tuple[str, str]:
-    end = reference_end_date()
+def period_range(months: int, end: date | None = None) -> tuple[str, str]:
+    end = end or reference_end_date()
     start = months_back(end, months)
     return start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
+
+
+def prev_period_range(months: int, end: date | None = None) -> tuple[str, str]:
+    """직전 동기간: 이번 기간 시작일의 전날을 끝으로 같은 길이를 거슬러 올라간다.
+
+    1개월 2026.11.05~12.04 → 직전 2026.10.05~11.04
+    12개월 2025.12.05~2026.12.04 → 직전 2024.12.05~2025.12.04
+    """
+    end = end or reference_end_date()
+    start = months_back(end, months)
+    prev_end = start - timedelta(days=1)
+    prev_start = months_back(prev_end, months)
+    return prev_start.strftime("%Y%m%d"), prev_end.strftime("%Y%m%d")
 
 
 def pretty_range(start: str, end: str) -> str:
     f = lambda s: f"{s[0:4]}.{s[4:6]}.{s[6:8]}"
     return f"{f(start)} ~ {f(end)}"
+
+
+def short_range(start: str, end: str) -> str:
+    return f"{start[4:6]}.{start[6:8]}~{end[4:6]}.{end[6:8]}"
 
 
 # --------------------------------------------------------------------------- #
@@ -126,17 +151,36 @@ def headers_for_service() -> dict:
     }
 
 
+def new_session():
+    """세션 하나를 재사용한다 — 10회 호출에서 JSESSIONID 발급(GET)을 한 번만 한다."""
+    import requests
+
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+    s.get(PAGE_URL, timeout=40)
+    return s
+
+
+def session_refresh(session) -> None:
+    try:
+        session.get(PAGE_URL, timeout=30)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def fetch_via_http(start: str, end: str, limit: int = LIMIT,
-                   timeout: int = 150, attempts: int = 3) -> list[dict]:
-    """화면이 사용하는 XML POST 서비스를 직접 호출한다."""
+                   timeout: int = 120, attempts: int = 3,
+                   session=None) -> list[dict]:
+    """화면이 사용하는 XML POST 서비스를 직접 호출한다. session 전달 시 재사용."""
     import requests
 
     last_err: Exception | None = None
     for attempt in range(1, attempts + 1):
         try:
-            s = requests.Session()
-            s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
-            s.get(PAGE_URL, timeout=40)  # JSESSIONID 확보
+            s = session or requests.Session()
+            if session is None:
+                s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+                s.get(PAGE_URL, timeout=40)  # JSESSIONID 확보
             r = s.post(SERVICE_URL,
                        data=build_request_xml(start, end, limit).encode("utf-8"),
                        headers=headers_for_service(), timeout=timeout)
@@ -144,12 +188,15 @@ def fetch_via_http(start: str, end: str, limit: int = LIMIT,
             rows = parse_service_xml(r.content)
             if not rows:
                 raise ValueError("응답에 데이터 행이 없습니다 (result=0)")
-            log.info("  HTTP OK  %s~%s  %d행", start, end, len(rows))
+            log.info("  HTTP OK  %s~%s  %d행  %.1fs", start, end, len(rows), r.elapsed.total_seconds())
             return rows
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("  HTTP 실패(%d/%d) %s~%s : %s", attempt, attempts, start, end, e)
-            time.sleep(2 * attempt)
+            if attempt < attempts:
+                time.sleep(2 * attempt)
+                if session is not None:
+                    session_refresh(session)
     raise RuntimeError(f"HTTP 수집 실패: {last_err}")
 
 
@@ -224,6 +271,25 @@ def fetch_via_browser(start: str, end: str, limit: int = LIMIT,
     return rows
 
 
+def collect_window(session, start: str, end: str, limit: int, timeout: int,
+                   force_browser: bool = False,
+                   attempts: int = 2) -> tuple[list[dict], str]:
+    """HTTP 우선 → 실패 시 Playwright 폴백. (rows, via) 반환."""
+    err: Exception | None = None
+    if not force_browser:
+        try:
+            return fetch_via_http(start, end, limit, timeout, attempts=attempts,
+                                  session=session), "http"
+        except Exception as e:  # noqa: BLE001
+            err = e
+            log.warning("  → Playwright 폴백 시도")
+    try:
+        return fetch_via_browser(start, end, limit), "browser"
+    except Exception as e:  # noqa: BLE001
+        msg = f"{err} → {e}" if err else str(e)
+        raise RuntimeError(msg) from e
+
+
 # --------------------------------------------------------------------------- #
 # 카탈로그 매핑 / 자동 분류
 # --------------------------------------------------------------------------- #
@@ -282,8 +348,7 @@ def classify(isin: str, name_en: str, catalog: dict) -> dict:
         "ticker": "",
         "type": "ETF" if is_etf else "STOCK",
         "etfType": guess_etf_type(name_en) if is_etf else None,
-        "strategy": "카탈로그 미등록 — SEIBro 영문명 기준 자동 분류" if is_etf
-                    else "카탈로그 미등록 — SEIBro 영문명 기준 자동 분류",
+        "strategy": "카탈로그 미등록 — SEIBro 영문명 기준 자동 분류",
         "issuer": None,
         "officialUrl": None,
         "cataloged": False,
@@ -330,6 +395,120 @@ def build_items(rows: list[dict], catalog: dict, limit: int = LIMIT) -> list[dic
     return items
 
 
+def assign_type_ranks(items: list[dict]) -> None:
+    """보드 패널(개별 / ETF) 안에서의 순위(typeRank)를 매긴다 — 화면 표시 순서와 동일."""
+    by_type: dict[str, list[dict]] = {}
+    for it in items:
+        by_type.setdefault(it["type"], []).append(it)
+    for lst in by_type.values():
+        lst.sort(key=lambda x: (-(x["netBuy"] or 0), x.get("rank") or 999))
+        for i, it in enumerate(lst, start=1):
+            it["typeRank"] = i
+
+
+ETF_GROUPS = [
+    ("레버리지·인버스", {"3x 레버리지", "3x 인버스", "2x 레버리지", "1x 인버스"}),
+    ("지수 추종", {"지수 추종"}),
+    ("배당·인컴", {"월배당", "배당성장"}),
+    ("단기채", {"단기채"}),
+    ("테마 집중", {"테마 집중"}),
+]
+
+
+def attach_comparison(items: list[dict], prev_items: list[dict] | None) -> None:
+    """직전 동기간 대비 순위·순매수 변화를 실제 값으로 계산해 붙인다."""
+    prev_map = {p["isin"]: p for p in (prev_items or [])}
+    for it in items:
+        p = prev_map.get(it["isin"]) if prev_items is not None else None
+        in_panel = it["typeRank"] <= TOP_N
+        if prev_items is None:
+            # 직전 기간 수집 자체가 실패 → 비교 불가 (가짜 값 금지)
+            it.update({"prevRank": None, "prevSeibroRank": None, "prevNetBuy": None,
+                       "rankDelta": None, "isNewTop20": None,
+                       "netDelta": None, "netDeltaPct": None, "compare": False})
+            continue
+        if p is None:
+            it.update({"prevRank": None, "prevSeibroRank": None, "prevNetBuy": None,
+                       "rankDelta": "NEW" if in_panel else None,
+                       "isNewTop20": in_panel,
+                       "netDelta": None, "netDeltaPct": None, "compare": True})
+            continue
+        prev_net = p.get("netBuy")
+        delta = (it["netBuy"] or 0) - (prev_net or 0)
+        pct = (delta / abs(prev_net) * 100) if prev_net else None
+        it.update({
+            "prevRank": p["typeRank"],
+            "prevSeibroRank": p.get("rank"),
+            "prevNetBuy": prev_net,
+            "rankDelta": p["typeRank"] - it["typeRank"],
+            "isNewTop20": bool(in_panel and p["typeRank"] > TOP_N),
+            "netDelta": delta,
+            "netDeltaPct": round(pct, 1) if pct is not None else None,
+            "compare": True,
+        })
+
+
+def panel_sums(items: list[dict] | None) -> dict:
+    if not items:
+        return {"stock": None, "etf": None, "stockCount": 0, "etfCount": 0}
+    sel = [i for i in items if i["typeRank"] <= TOP_N]
+    stock = [i for i in sel if i["type"] == "STOCK"]
+    etf = [i for i in sel if i["type"] == "ETF"]
+    return {
+        "stock": sum(i["netBuy"] for i in stock), "stockCount": len(stock),
+        "etf": sum(i["netBuy"] for i in etf), "etfCount": len(etf),
+    }
+
+
+def build_summary(items: list[dict], prev_items: list[dict] | None) -> dict:
+    now = panel_sums(items)
+    prev = panel_sums(prev_items) if prev_items is not None else None
+    def pct(a, b):
+        if a is None or b is None or not b:
+            return None
+        return round((a - b) / abs(b) * 100, 1)
+    total_now = (now["stock"] or 0) + (now["etf"] or 0)
+    total_prev = ((prev["stock"] or 0) + (prev["etf"] or 0)) if prev else None
+    etfs = [i for i in items if i["type"] == "ETF" and i["typeRank"] <= TOP_N]
+    etf_sum = sum(i["netBuy"] for i in etfs)
+    groups = []
+    for label, types in ETF_GROUPS:
+        sel = [i for i in etfs if (i.get("etfType") or "테마 집중") in types]
+        s = sum(i["netBuy"] for i in sel)
+        groups.append({"label": label, "netBuy": s, "count": len(sel),
+                       "pct": round(s / etf_sum * 100, 1) if etf_sum else 0.0})
+    new_sel = [i for i in items if i["typeRank"] <= TOP_N and i.get("isNewTop20")]
+    return {
+        "stock": now["stock"], "stockCount": now["stockCount"],
+        "etf": now["etf"], "etfCount": now["etfCount"],
+        "stockPrev": prev["stock"] if prev else None,
+        "etfPrev": prev["etf"] if prev else None,
+        "stockChange": pct(now["stock"], prev["stock"]) if prev else None,
+        "etfChange": pct(now["etf"], prev["etf"]) if prev else None,
+        "total": total_now,
+        "totalPrev": total_prev,
+        "totalChange": pct(total_now, total_prev) if prev else None,
+        "totalChangeAmt": (total_now - total_prev) if prev else None,
+        "etfGroups": groups,
+        "newCount": len(new_sel),
+        "newStock": len([i for i in new_sel if i["type"] == "STOCK"]),
+        "newEtf": len([i for i in new_sel if i["type"] == "ETF"]),
+        "compare": prev is not None,
+    }
+
+
+def prev_block(prev_items: list[dict], start: str, end: str, via: str) -> dict:
+    return {
+        "start": start, "end": end, "range": pretty_range(start, end),
+        "short": short_range(start, end),
+        "fetchedAt": datetime.now(KST).isoformat(timespec="seconds"),
+        "source": f"SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via {via}",
+        "count": len(prev_items),
+        "items": [{k: p.get(k) for k in ("isin", "nameKo", "type", "rank", "netBuy")}
+                  for p in prev_items],
+    }
+
+
 # --------------------------------------------------------------------------- #
 # 저장 / 보존
 # --------------------------------------------------------------------------- #
@@ -341,13 +520,39 @@ def load_json(path: str, default: Any) -> Any:
         return default
 
 
+def reuse_prev_from_existing(existing: dict | None, start: str, end: str,
+                             prev_start: str, prev_end: str) -> list[dict] | None:
+    """직전 기간 조회만 실패했고 기존 JSON의 기간·직전기간이 똑같으면
+    이미 계산해 둔 직전 값(같은 구간)을 그대로 쓴다. (다른 구간이면 쓰지 않는다)"""
+    if not existing or existing.get("start") != start or existing.get("end") != end:
+        return None
+    pv = existing.get("prev") or {}
+    if pv.get("failed") or pv.get("start") != prev_start or pv.get("end") != prev_end:
+        return None
+    items = pv.get("items") or []
+    if not items:
+        return None
+    # 미니 블록에는 typeRank가 없으므로 기존 기간 아이템의 계산값으로 복원
+    by_isin = {i["isin"]: i for i in existing.get("items", []) if i.get("isin")}
+    restored = []
+    for raw in items:
+        prev_it = dict(raw)
+        prev_it.setdefault("type", by_isin.get(raw["isin"], {}).get("type"))
+        restored.append(prev_it)
+    assign_type_ranks([r for r in restored if r.get("type")])
+    return [r for r in restored if r.get("type")]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="SEIBro 서학개미 순매수결제 수집")
     ap.add_argument("--periods", default="", help="쉼표 구분 기간 id (1m,3m,6m,9m,12m). 기본 전체")
     ap.add_argument("--limit", type=int, default=LIMIT, help="기간별 수집 개수 (기본 50)")
     ap.add_argument("--out", default=DATA_PATH, help="출력 JSON 경로")
     ap.add_argument("--force-browser", action="store_true", help="HTTP를 건너뛰고 Playwright 폴백만 사용")
+    ap.add_argument("--skip-prev", action="store_true", help="직전 동기간 조회를 생략 (디버그)")
     ap.add_argument("--timeout", type=int, default=150, help="기간별 요청 타임아웃(초)")
+    ap.add_argument("--deadline", type=int, default=1100,
+                    help="전체 수집 시간 예산(초). 넘으면 남은 기간은 기존 데이터 보존 (워크플로우 25분 제한 대비)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
 
@@ -369,41 +574,34 @@ def main() -> int:
     results: dict[str, dict] = {}
     failures: dict[str, str] = {}
 
+    started_at = time.time()
+    session = None
+    if not args.force_browser:
+        try:
+            session = new_session()
+            log.info("SEIBro 세션 확보 완료")
+        except Exception as e:  # noqa: BLE001
+            log.warning("세션 확보 실패(%s) — 기간별로 새 세션을 만듭니다", e)
+
     for p in wanted:
-        start, end = period_range(p["months"])
-        log.info("[%s] %s ~ %s 수집 시작", p["id"], start, end)
+        if time.time() - started_at > args.deadline:
+            log.warning("시간 예산(%ds) 초과 — 남은 기간은 건너뜁니다", args.deadline)
+            failures[p["id"]] = "시간 예산 초과"
+            break
+        months = p["months"]
+        start, end = period_range(months)
+        p_start, p_end = prev_period_range(months)
+        log.info("[%s] %s ~ %s 수집 시작 (직전 %s ~ %s)", p["id"], start, end, p_start, p_end)
         rows, via, err = None, None, None
 
-        if not args.force_browser:
-            try:
-                rows, via = fetch_via_http(start, end, args.limit, args.timeout), "http"
-            except Exception as e:  # noqa: BLE001
-                err = str(e)
-                log.warning("  → Playwright 폴백 시도")
-        if rows is None:
-            try:
-                rows, via = fetch_via_browser(start, end, args.limit), "browser"
-                err = None
-            except Exception as e:  # noqa: BLE001
-                err = f"{err} → {e}" if err and str(e) not in err else str(e)
-                log.error("  → 수집 실패: %s", e)
+        try:
+            rows, via = collect_window(session, start, end, args.limit, args.timeout,
+                                       args.force_browser)
+        except Exception as e:  # noqa: BLE001
+            err = str(e)
+            log.error("  → 수집 실패: %s", e)
 
-        if rows:
-            items = build_items(rows, catalog, args.limit)
-            periods_out[p["id"]] = {
-                "start": start,
-                "end": end,
-                "range": pretty_range(start, end),
-                "fetchedAt": datetime.now(KST).isoformat(timespec="seconds"),
-                "source": f"SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via {via}",
-                "count": len(items),
-                "stale": False,
-                "items": items,
-            }
-            results[p["id"]] = {"count": len(items), "top": items[0]["nameKo"] if items else "",
-                                "netTop": items[0]["netBuy"] if items else 0, "via": via}
-            log.info("  완료 %d종 / 1위 %s", len(items), items[0]["nameKo"] if items else "-")
-        else:
+        if not rows:
             failures[p["id"]] = err or "unknown"
             if p["id"] in prev_periods:
                 kept = dict(prev_periods[p["id"]])
@@ -412,11 +610,69 @@ def main() -> int:
                 periods_out[p["id"]] = kept
                 log.warning("  기존 데이터 보존 (%s)", kept.get("range"))
             else:
-                allowed = {"start": start, "end": end, "range": pretty_range(start, end),
-                           "fetchedAt": None, "source": None, "count": 0, "stale": True,
-                           "staleReason": (err or "수집 실패")[:300], "items": []}
-                periods_out[p["id"]] = allowed
+                periods_out[p["id"]] = {
+                    "start": start, "end": end, "range": pretty_range(start, end),
+                    "short": short_range(start, end),
+                    "fetchedAt": None, "source": None, "count": 0, "stale": True,
+                    "staleReason": (err or "수집 실패")[:300], "items": [],
+                }
+            continue
 
+        items = build_items(rows, catalog, args.limit)
+        assign_type_ranks(items)
+
+        # ---- 직전 동기간 ----
+        prev_items, prev_meta, prev_err = None, None, None
+        if args.skip_prev:
+            prev_err = "직전 기간 조회 생략(--skip-prev)"
+        else:
+            time.sleep(0.6)
+            try:
+                p_rows, p_via = collect_window(session, p_start, p_end, args.limit,
+                                               args.timeout, args.force_browser)
+                prev_items = build_items(p_rows, catalog, args.limit)
+                assign_type_ranks(prev_items)
+                prev_meta = prev_block(prev_items, p_start, p_end, p_via)
+            except Exception as e:  # noqa: BLE001
+                prev_err = str(e)
+                log.warning("  직전 기간 수집 실패: %s", e)
+                prev_items = reuse_prev_from_existing(prev_periods.get(p["id"]),
+                                                      start, end, p_start, p_end)
+                if prev_items:
+                    log.info("  기존 데이터의 동일 구간 직전 값을 재사용")
+                else:
+                    prev_meta = {"start": p_start, "end": p_end,
+                                 "range": pretty_range(p_start, p_end),
+                                 "short": short_range(p_start, p_end),
+                                 "failed": True, "reason": prev_err[:300]}
+
+        attach_comparison(items, prev_items)
+        summary = build_summary(items, prev_items)
+
+        periods_out[p["id"]] = {
+            "start": start,
+            "end": end,
+            "range": pretty_range(start, end),
+            "short": short_range(start, end),
+            "fetchedAt": datetime.now(KST).isoformat(timespec="seconds"),
+            "source": f"SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via {via}",
+            "count": len(items),
+            "stale": False,
+            "prev": prev_meta,
+            "summary": summary,
+            "items": items,
+        }
+        results[p["id"]] = {
+            "count": len(items), "via": via,
+            "top": items[0]["nameKo"] if items else "",
+            "new": summary["newCount"],
+            "compare": summary["compare"],
+        }
+        log.info("  완료 %d종 / 1위 %s / 신규 %d / 직전비교 %s",
+                 len(items), items[0]["nameKo"] if items else "-",
+                 summary["newCount"], "OK" if summary["compare"] else "불가")
+
+    ordered_ids = [p["id"] for p in PERIODS if p["id"] in periods_out]
     payload = {
         "updatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "source": {
@@ -424,15 +680,17 @@ def main() -> int:
             "page": PAGE_URL,
             "condition": {"현황구분": "결제금액", "세부구분": "순매수결제",
                           "국가": "미국", "단위": "USD"},
-            "note": "순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계.",
+            "note": ("순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계. "
+                     "순위 변화·신규 진입은 각 기간의 직전 동기간 실조회 결과와 비교."),
         },
         "periodsMeta": PERIODS,
-        "periods": {k: periods_out[k] for k in sorted(periods_out, key=lambda x: [q["id"] for q in PERIODS].index(x) if x in [q["id"] for q in PERIODS] else 99)},
+        "periods": {k: periods_out[k] for k in ordered_ids},
     }
 
     # 데이터가 그대로면 파일을 바꾸지 않는다 → Actions가 실제 변경 때만 커밋한다.
     def sig(p):
-        return json.dumps({"items": p.get("items"), "stale": bool(p.get("stale"))},
+        return json.dumps({"items": p.get("items"), "prev": (p.get("prev") or {}).get("items"),
+                           "stale": bool(p.get("stale"))},
                           sort_keys=True, ensure_ascii=False)
 
     fetched_ids = [p["id"] for p in wanted]
@@ -452,7 +710,7 @@ def main() -> int:
     os.replace(tmp, args.out)
 
     log.info("저장 완료 → %s (성공 %d · 실패 %d)", args.out, len(results), len(failures))
-    for pid in [p["id"] for p in PERIODS if p["id"] in periods_out]:
+    for pid in ordered_ids:
         d = periods_out[pid]
         flag = " (stale)" if d.get("stale") else ""
         top = d["items"][0] if d.get("items") else None

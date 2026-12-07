@@ -418,7 +418,7 @@
   "ticker": "NASA",
   "type": "ETF",
   "etfType": "테마 집중",
-  "strategy": "우주·위성 밸류체인, 스페이스X 상장 전 대안",
+  "strategy": "우주·위성 밸류체인(스타링크·발사체·위성통신) 분산 투자",
   "issuer": "Tema",
   "officialUrl": "https://www.temaetfs.com/nasa"
  },
@@ -517,7 +517,7 @@
   "ticker": "SPCH",
   "type": "ETF",
   "etfType": "2x 레버리지",
-  "strategy": "스페이스X 하루 2배, 비상장 노출 대안",
+  "strategy": "스페이스X(SPCX) 하루 2배 레버리지 추종",
   "issuer": "Leverage Shares",
   "officialUrl": "https://leverageshares.com/us/"
  },
@@ -715,7 +715,7 @@
   "ticker": "ANT",
   "type": "STOCK",
   "etfType": null,
-  "strategy": "클로드 개발사 비상장 A주, 국내 수탁 보관분",
+  "strategy": "클로드 AI 개발사, 2026.11 나스닥 상장 대형 AI주",
   "issuer": null,
   "officialUrl": null
  },
@@ -724,7 +724,7 @@
   "ticker": "SPCX",
   "type": "STOCK",
   "etfType": null,
-  "strategy": "팰컨·스타십 비상장 A주, 발사 시장 지배력",
+  "strategy": "팰컨·스타십·스타링크, 2026.06 나스닥 상장 우주·위성 선도주",
   "issuer": null,
   "officialUrl": null
  },

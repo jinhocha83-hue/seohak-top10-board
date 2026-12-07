@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T10:48:47+09:00",
+ "updatedAt": "2026-12-07T12:45:18+09:00",
  "source": {
   "name": "한국예탁결제원 증권정보포털(SEIBro)",
   "page": "https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/ovsSec/BIP_CNTS10013V.xml&menuNo=921",
@@ -9,7 +9,7 @@
    "국가": "미국",
    "단위": "USD"
   },
-  "note": "순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계."
+  "note": "순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계. 순위 변화·신규 진입은 각 기간의 직전 동기간 실조회 결과와 비교."
  },
  "periodsMeta": [
   {
@@ -43,10 +43,422 @@
    "start": "20261105",
    "end": "20261204",
    "range": "2026.11.05 ~ 2026.12.04",
-   "fetchedAt": "2026-12-07T10:48:47+09:00",
-   "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via browser",
+   "short": "11.05~12.04",
+   "fetchedAt": "2026-12-07T12:37:19+09:00",
+   "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
+   "prev": {
+    "start": "20261005",
+    "end": "20261104",
+    "range": "2026.10.05 ~ 2026.11.04",
+    "short": "10.05~11.04",
+    "fetchedAt": "2026-12-07T12:37:19+09:00",
+    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
+    "count": 50,
+    "items": [
+     {
+      "isin": "US25459W4583",
+      "nameKo": "디렉시온 데일리 반도체 불 3X",
+      "type": "ETF",
+      "rank": 1,
+      "netBuy": 4580061127
+     },
+     {
+      "isin": "US02079K3059",
+      "nameKo": "알파벳 A",
+      "type": "STOCK",
+      "rank": 2,
+      "netBuy": 648618820
+     },
+     {
+      "isin": "US84615Q1031",
+      "nameKo": "스페이스X",
+      "type": "STOCK",
+      "rank": 3,
+      "netBuy": 540128709
+     },
+     {
+      "isin": "US74347X8314",
+      "nameKo": "프로셰어즈 울트라프로 QQQ",
+      "type": "ETF",
+      "rank": 4,
+      "netBuy": 359284757
+     },
+     {
+      "isin": "US74347R2067",
+      "nameKo": "프로셰어즈 울트라 QQQ",
+      "type": "ETF",
+      "rank": 5,
+      "netBuy": 315090714
+     },
+     {
+      "isin": "US46222L1089",
+      "nameKo": "아이온큐",
+      "type": "STOCK",
+      "rank": 6,
+      "netBuy": 273669488
+     },
+     {
+      "isin": "US25461A3876",
+      "nameKo": "디렉시온 MSCI 코리아 불 3X",
+      "type": "ETF",
+      "rank": 7,
+      "netBuy": 238813466
+     },
+     {
+      "isin": "US46138G6492",
+      "nameKo": "인베스코 나스닥100 ETF",
+      "type": "ETF",
+      "rank": 8,
+      "netBuy": 207950518
+     },
+     {
+      "isin": "US9229083632",
+      "nameKo": "뱅가드 S&P500 ETF",
+      "type": "ETF",
+      "rank": 9,
+      "netBuy": 177518850
+     },
+     {
+      "isin": "AU0000185993",
+      "nameKo": "아이린",
+      "type": "STOCK",
+      "rank": 10,
+      "netBuy": 148932080
+     },
+     {
+      "isin": "US46090E1038",
+      "nameKo": "인베스코 QQQ 트러스트",
+      "type": "ETF",
+      "rank": 11,
+      "netBuy": 146847460
+     },
+     {
+      "isin": "US46654Q2030",
+      "nameKo": "JP모건 나스닥 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 12,
+      "netBuy": 110551799
+     },
+     {
+      "isin": "US02079K1079",
+      "nameKo": "알파벳 C",
+      "type": "STOCK",
+      "rank": 13,
+      "netBuy": 107269238
+     },
+     {
+      "isin": "CA82509L1076",
+      "nameKo": "쇼피파이",
+      "type": "STOCK",
+      "rank": 14,
+      "netBuy": 83306007
+     },
+     {
+      "isin": "CA15101Q2071",
+      "nameKo": "CELESTICA INC COM NPV",
+      "type": "STOCK",
+      "rank": 15,
+      "netBuy": 83265607
+     },
+     {
+      "isin": "US46436E7186",
+      "nameKo": "아이셰어즈 0-3개월 미 국채",
+      "type": "ETF",
+      "rank": 16,
+      "netBuy": 73034076
+     },
+     {
+      "isin": "US0937121079",
+      "nameKo": "블룸에너지",
+      "type": "STOCK",
+      "rank": 17,
+      "netBuy": 67762600
+     },
+     {
+      "isin": "US4642875235",
+      "nameKo": "아이셰어즈 반도체",
+      "type": "ETF",
+      "rank": 18,
+      "netBuy": 65793755
+     },
+     {
+      "isin": "US8835561023",
+      "nameKo": "써모 피셔 사이언티픽",
+      "type": "STOCK",
+      "rank": 19,
+      "netBuy": 62653999
+     },
+     {
+      "isin": "US58933Y1055",
+      "nameKo": "MERCK N CO INC",
+      "type": "STOCK",
+      "rank": 20,
+      "netBuy": 62451618
+     },
+     {
+      "isin": "US78433H6751",
+      "nameKo": "NEOS 나스닥100 하이인컴",
+      "type": "ETF",
+      "rank": 21,
+      "netBuy": 60372627
+     },
+     {
+      "isin": "US78464A8541",
+      "nameKo": "SPDR 포트폴리오 S&P500",
+      "type": "ETF",
+      "rank": 22,
+      "netBuy": 59020512
+     },
+     {
+      "isin": "US90184D1000",
+      "nameKo": "TWIST BIOSCIENCE CORP",
+      "type": "STOCK",
+      "rank": 23,
+      "netBuy": 42095237
+     },
+     {
+      "isin": "US0494681010",
+      "nameKo": "ATLASSIAN CORP",
+      "type": "STOCK",
+      "rank": 24,
+      "netBuy": 35614576
+     },
+     {
+      "isin": "US78462F1030",
+      "nameKo": "SPDR S&P500 ETF 트러스트",
+      "type": "ETF",
+      "rank": 25,
+      "netBuy": 32556891
+     },
+     {
+      "isin": "US34631F1021",
+      "nameKo": "FORGENT POWER SOLUTIONS INC",
+      "type": "STOCK",
+      "rank": 26,
+      "netBuy": 31585688
+     },
+     {
+      "isin": "US74347R6696",
+      "nameKo": "프로셰어즈 울트라 반도체",
+      "type": "ETF",
+      "rank": 27,
+      "netBuy": 31535806
+     },
+     {
+      "isin": "US8629453007",
+      "nameKo": "스트라이브",
+      "type": "STOCK",
+      "rank": 28,
+      "netBuy": 31155259
+     },
+     {
+      "isin": "US67066G1040",
+      "nameKo": "엔비디아",
+      "type": "STOCK",
+      "rank": 29,
+      "netBuy": 30488168
+     },
+     {
+      "isin": "US26923V4150",
+      "nameKo": "라운드힐 T-REX 2X 롱 DRAM",
+      "type": "ETF",
+      "rank": 30,
+      "netBuy": 30154297
+     },
+     {
+      "isin": "US92189F6768",
+      "nameKo": "반에크 반도체",
+      "type": "ETF",
+      "rank": 31,
+      "netBuy": 28875336
+     },
+     {
+      "isin": "US25461A8412",
+      "nameKo": "디렉시온 GOOGL 불 2X",
+      "type": "ETF",
+      "rank": 32,
+      "netBuy": 28643707
+     },
+     {
+      "isin": "US55024U1097",
+      "nameKo": "LUMENTUM HOLDINGS INC SOFF 39520207144 US46612J5074",
+      "type": "STOCK",
+      "rank": 33,
+      "netBuy": 27963795
+     },
+     {
+      "isin": "US8740391003",
+      "nameKo": "TSMC ADR",
+      "type": "STOCK",
+      "rank": 34,
+      "netBuy": 27960879
+     },
+     {
+      "isin": "US0636795421",
+      "nameKo": "마이크로섹터스 금광 3X",
+      "type": "ETF",
+      "rank": 35,
+      "netBuy": 27336462
+     },
+     {
+      "isin": "US4581401001",
+      "nameKo": "인텔",
+      "type": "STOCK",
+      "rank": 36,
+      "netBuy": 24476017
+     },
+     {
+      "isin": "US38149W6306",
+      "nameKo": "골드만삭스 나스닥100 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 37,
+      "netBuy": 23161667
+     },
+     {
+      "isin": "US22788C1053",
+      "nameKo": "크라우드스트라이크",
+      "type": "STOCK",
+      "rank": 38,
+      "netBuy": 23084640
+     },
+     {
+      "isin": "US66987P5089",
+      "nameKo": "NOVABAY PHARMACEUTICALS INC",
+      "type": "STOCK",
+      "rank": 39,
+      "netBuy": 22760579
+     },
+     {
+      "isin": "US7561091049",
+      "nameKo": "REALTY INCOME CORP",
+      "type": "STOCK",
+      "rank": 40,
+      "netBuy": 19650558
+     },
+     {
+      "isin": "US81369Y8030",
+      "nameKo": "테크놀로지 셀렉트 섹터",
+      "type": "ETF",
+      "rank": 41,
+      "netBuy": 19485816
+     },
+     {
+      "isin": "US30260D1037",
+      "nameKo": "FIGS INC CL A",
+      "type": "STOCK",
+      "rank": 42,
+      "netBuy": 19467661
+     },
+     {
+      "isin": "US00123Q1040",
+      "nameKo": "AGNC 인베스트먼트",
+      "type": "STOCK",
+      "rank": 43,
+      "netBuy": 18005270
+     },
+     {
+      "isin": "US67079K1007",
+      "nameKo": "뉴스케일 파워",
+      "type": "STOCK",
+      "rank": 44,
+      "netBuy": 17719517
+     },
+     {
+      "isin": "US88636Y8883",
+      "nameKo": "디파이언스 2X 롱 IREN",
+      "type": "ETF",
+      "rank": 45,
+      "netBuy": 17229782
+     },
+     {
+      "isin": "US15675D1037",
+      "nameKo": "세레브라스",
+      "type": "STOCK",
+      "rank": 46,
+      "netBuy": 16392203
+     },
+     {
+      "isin": "US81369Y2090",
+      "nameKo": "헬스케어 셀렉트 섹터",
+      "type": "ETF",
+      "rank": 47,
+      "netBuy": 15128516
+     },
+     {
+      "isin": "US1912161007",
+      "nameKo": "코카콜라",
+      "type": "STOCK",
+      "rank": 48,
+      "netBuy": 13370451
+     },
+     {
+      "isin": "KYG9627R1157",
+      "nameKo": "WF Holding Ltd",
+      "type": "STOCK",
+      "rank": 49,
+      "netBuy": 13210193
+     },
+     {
+      "isin": "MHY731181209",
+      "nameKo": "ROBIN ENERGY LTD.",
+      "type": "STOCK",
+      "rank": 50,
+      "netBuy": 13056307
+     }
+    ]
+   },
+   "summary": {
+    "stock": 2698459809,
+    "stockCount": 20,
+    "etf": 3812229650,
+    "etfCount": 20,
+    "stockPrev": 2375243004,
+    "etfPrev": 6616089643,
+    "stockChange": 13.6,
+    "etfChange": -42.4,
+    "total": 6510689459,
+    "totalPrev": 8991332647,
+    "totalChange": -27.6,
+    "totalChangeAmt": -2480643188,
+    "etfGroups": [
+     {
+      "label": "레버리지·인버스",
+      "netBuy": 2613699132,
+      "count": 6,
+      "pct": 68.6
+     },
+     {
+      "label": "지수 추종",
+      "netBuy": 961181819,
+      "count": 9,
+      "pct": 25.2
+     },
+     {
+      "label": "배당·인컴",
+      "netBuy": 182317802,
+      "count": 3,
+      "pct": 4.8
+     },
+     {
+      "label": "단기채",
+      "netBuy": 55030897,
+      "count": 2,
+      "pct": 1.4
+     },
+     {
+      "label": "테마 집중",
+      "netBuy": 0,
+      "count": 0,
+      "pct": 0.0
+     }
+    ],
+    "newCount": 18,
+    "newStock": 12,
+    "newEtf": 6,
+    "compare": true
+   },
    "items": [
     {
      "rank": 1,
@@ -65,7 +477,16 @@
      "sell": 2331071117,
      "total": 6118892206,
      "netBuy": 1456749971,
-     "buyRatio": 61.9
+     "buyRatio": 61.9,
+     "typeRank": 1,
+     "prevRank": 1,
+     "prevSeibroRank": 1,
+     "prevNetBuy": 4580061127,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": -3123311156,
+     "netDeltaPct": -68.2,
+     "compare": true
     },
     {
      "rank": 2,
@@ -84,7 +505,16 @@
      "sell": 665051292,
      "total": 2291539541,
      "netBuy": 961436957,
-     "buyRatio": 71.0
+     "buyRatio": 71.0,
+     "typeRank": 1,
+     "prevRank": 15,
+     "prevSeibroRank": 29,
+     "prevNetBuy": 30488168,
+     "rankDelta": 14,
+     "isNewTop20": false,
+     "netDelta": 930948789,
+     "netDeltaPct": 3053.5,
+     "compare": true
     },
     {
      "rank": 3,
@@ -103,7 +533,16 @@
      "sell": 137909067,
      "total": 877986760,
      "netBuy": 602168626,
-     "buyRatio": 84.3
+     "buyRatio": 84.3,
+     "typeRank": 2,
+     "prevRank": 2,
+     "prevSeibroRank": 4,
+     "prevNetBuy": 359284757,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 242883869,
+     "netDeltaPct": 67.6,
+     "compare": true
     },
     {
      "rank": 4,
@@ -122,7 +561,16 @@
      "sell": 65340869,
      "total": 571941030,
      "netBuy": 441259291,
-     "buyRatio": 88.6
+     "buyRatio": 88.6,
+     "typeRank": 3,
+     "prevRank": 3,
+     "prevSeibroRank": 5,
+     "prevNetBuy": 315090714,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 126168577,
+     "netDeltaPct": 40.0,
+     "compare": true
     },
     {
      "rank": 5,
@@ -133,7 +581,7 @@
      "ticker": "ANT",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "클로드 개발사 비상장 A주, 국내 수탁 보관분",
+     "strategy": "클로드 AI 개발사, 2026.11 나스닥 상장 대형 AI주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -141,7 +589,16 @@
      "sell": 93122825,
      "total": 595248523,
      "netBuy": 409002873,
-     "buyRatio": 84.4
+     "buyRatio": 84.4,
+     "typeRank": 2,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 6,
@@ -152,7 +609,7 @@
      "ticker": "SPCX",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "팰컨·스타십 비상장 A주, 발사 시장 지배력",
+     "strategy": "팰컨·스타십·스타링크, 2026.06 나스닥 상장 우주·위성 선도주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -160,7 +617,16 @@
      "sell": 239205034,
      "total": 818784689,
      "netBuy": 340374620,
-     "buyRatio": 70.8
+     "buyRatio": 70.8,
+     "typeRank": 3,
+     "prevRank": 2,
+     "prevSeibroRank": 3,
+     "prevNetBuy": 540128709,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": -199754089,
+     "netDeltaPct": -37.0,
+     "compare": true
     },
     {
      "rank": 7,
@@ -179,7 +645,16 @@
      "sell": 39121041,
      "total": 336565576,
      "netBuy": 258323495,
-     "buyRatio": 88.4
+     "buyRatio": 88.4,
+     "typeRank": 4,
+     "prevRank": 5,
+     "prevSeibroRank": 8,
+     "prevNetBuy": 207950518,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": 50372977,
+     "netDeltaPct": 24.2,
+     "compare": true
     },
     {
      "rank": 8,
@@ -198,7 +673,16 @@
      "sell": 84160262,
      "total": 376660514,
      "netBuy": 208339990,
-     "buyRatio": 77.7
+     "buyRatio": 77.7,
+     "typeRank": 5,
+     "prevRank": 7,
+     "prevSeibroRank": 11,
+     "prevNetBuy": 146847460,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 61492530,
+     "netDeltaPct": 41.9,
+     "compare": true
     },
     {
      "rank": 9,
@@ -217,7 +701,16 @@
      "sell": 23990340,
      "total": 204899677,
      "netBuy": 156918997,
-     "buyRatio": 88.3
+     "buyRatio": 88.3,
+     "typeRank": 4,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 10,
@@ -236,7 +729,16 @@
      "sell": 232453361,
      "total": 609380349,
      "netBuy": 144473627,
-     "buyRatio": 61.9
+     "buyRatio": 61.9,
+     "typeRank": 5,
+     "prevRank": 1,
+     "prevSeibroRank": 2,
+     "prevNetBuy": 648618820,
+     "rankDelta": -4,
+     "isNewTop20": false,
+     "netDelta": -504145193,
+     "netDeltaPct": -77.7,
+     "compare": true
     },
     {
      "rank": 11,
@@ -255,7 +757,16 @@
      "sell": 122171747,
      "total": 378319133,
      "netBuy": 133975638,
-     "buyRatio": 67.7
+     "buyRatio": 67.7,
+     "typeRank": 6,
+     "prevRank": 6,
+     "prevSeibroRank": 9,
+     "prevNetBuy": 177518850,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": -43543212,
+     "netDeltaPct": -24.5,
+     "compare": true
     },
     {
      "rank": 12,
@@ -274,7 +785,16 @@
      "sell": 184901011,
      "total": 495081913,
      "netBuy": 125279891,
-     "buyRatio": 62.7
+     "buyRatio": 62.7,
+     "typeRank": 7,
+     "prevRank": 10,
+     "prevSeibroRank": 18,
+     "prevNetBuy": 65793755,
+     "rankDelta": 3,
+     "isNewTop20": false,
+     "netDelta": 59486136,
+     "netDeltaPct": 90.4,
+     "compare": true
     },
     {
      "rank": 13,
@@ -293,7 +813,16 @@
      "sell": 96864192,
      "total": 316200544,
      "netBuy": 122472159,
-     "buyRatio": 69.4
+     "buyRatio": 69.4,
+     "typeRank": 6,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 14,
@@ -312,7 +841,16 @@
      "sell": 34711220,
      "total": 181063785,
      "netBuy": 111641344,
-     "buyRatio": 80.8
+     "buyRatio": 80.8,
+     "typeRank": 7,
+     "prevRank": 4,
+     "prevSeibroRank": 10,
+     "prevNetBuy": 148932080,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": -37290736,
+     "netDeltaPct": -25.0,
+     "compare": true
     },
     {
      "rank": 15,
@@ -331,7 +869,16 @@
      "sell": 18828370,
      "total": 129797209,
      "netBuy": 92140468,
-     "buyRatio": 85.5
+     "buyRatio": 85.5,
+     "typeRank": 8,
+     "prevRank": 8,
+     "prevSeibroRank": 12,
+     "prevNetBuy": 110551799,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": -18411331,
+     "netDeltaPct": -16.7,
+     "compare": true
     },
     {
      "rank": 16,
@@ -350,7 +897,16 @@
      "sell": 95482953,
      "total": 275246824,
      "netBuy": 84280918,
-     "buyRatio": 65.3
+     "buyRatio": 65.3,
+     "typeRank": 8,
+     "prevRank": 3,
+     "prevSeibroRank": 6,
+     "prevNetBuy": 273669488,
+     "rankDelta": -5,
+     "isNewTop20": false,
+     "netDelta": -189388570,
+     "netDeltaPct": -69.2,
+     "compare": true
     },
     {
      "rank": 17,
@@ -369,7 +925,16 @@
      "sell": 10687891,
      "total": 103500327,
      "netBuy": 82124545,
-     "buyRatio": 89.7
+     "buyRatio": 89.7,
+     "typeRank": 9,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 18,
@@ -388,7 +953,16 @@
      "sell": 14481730,
      "total": 103783597,
      "netBuy": 74820137,
-     "buyRatio": 86.0
+     "buyRatio": 86.0,
+     "typeRank": 10,
+     "prevRank": 12,
+     "prevSeibroRank": 22,
+     "prevNetBuy": 59020512,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 15799625,
+     "netDeltaPct": 26.8,
+     "compare": true
     },
     {
      "rank": 19,
@@ -407,7 +981,16 @@
      "sell": 11661635,
      "total": 91355637,
      "netBuy": 68032367,
-     "buyRatio": 87.2
+     "buyRatio": 87.2,
+     "typeRank": 11,
+     "prevRank": 11,
+     "prevSeibroRank": 21,
+     "prevNetBuy": 60372627,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 7659740,
+     "netDeltaPct": 12.7,
+     "compare": true
     },
     {
      "rank": 20,
@@ -426,7 +1009,16 @@
      "sell": 33791781,
      "total": 118670576,
      "netBuy": 51087014,
-     "buyRatio": 71.5
+     "buyRatio": 71.5,
+     "typeRank": 9,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 21,
@@ -445,7 +1037,16 @@
      "sell": 621909543,
      "total": 1290931338,
      "netBuy": 47112253,
-     "buyRatio": 51.8
+     "buyRatio": 51.8,
+     "typeRank": 12,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 22,
@@ -464,7 +1065,16 @@
      "sell": 276453792,
      "total": 599688226,
      "netBuy": 46780643,
-     "buyRatio": 53.9
+     "buyRatio": 53.9,
+     "typeRank": 10,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 23,
@@ -483,7 +1093,16 @@
      "sell": 6252337,
      "total": 55017339,
      "netBuy": 42512666,
-     "buyRatio": 88.6
+     "buyRatio": 88.6,
+     "typeRank": 11,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 24,
@@ -502,7 +1121,16 @@
      "sell": 13212548,
      "total": 66696665,
      "netBuy": 40271570,
-     "buyRatio": 80.2
+     "buyRatio": 80.2,
+     "typeRank": 13,
+     "prevRank": 14,
+     "prevSeibroRank": 27,
+     "prevNetBuy": 31535806,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": 8735764,
+     "netDeltaPct": 27.7,
+     "compare": true
     },
     {
      "rank": 25,
@@ -521,7 +1149,16 @@
      "sell": 44900014,
      "total": 129174800,
      "netBuy": 39374773,
-     "buyRatio": 65.2
+     "buyRatio": 65.2,
+     "typeRank": 14,
+     "prevRank": 13,
+     "prevSeibroRank": 25,
+     "prevNetBuy": 32556891,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": 6817882,
+     "netDeltaPct": 20.9,
+     "compare": true
     },
     {
      "rank": 26,
@@ -540,7 +1177,16 @@
      "sell": 151243038,
      "total": 341786149,
      "netBuy": 39300072,
-     "buyRatio": 55.7
+     "buyRatio": 55.7,
+     "typeRank": 12,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 27,
@@ -559,7 +1205,16 @@
      "sell": 9674263,
      "total": 58169600,
      "netBuy": 38821073,
-     "buyRatio": 83.4
+     "buyRatio": 83.4,
+     "typeRank": 13,
+     "prevRank": 6,
+     "prevSeibroRank": 14,
+     "prevNetBuy": 83306007,
+     "rankDelta": -7,
+     "isNewTop20": false,
+     "netDelta": -44484934,
+     "netDeltaPct": -53.4,
+     "compare": true
     },
     {
      "rank": 28,
@@ -578,7 +1233,16 @@
      "sell": 18003628,
      "total": 65547284,
      "netBuy": 29540028,
-     "buyRatio": 72.5
+     "buyRatio": 72.5,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 29,
@@ -597,7 +1261,16 @@
      "sell": 51806346,
      "total": 131989710,
      "netBuy": 28377018,
-     "buyRatio": 60.7
+     "buyRatio": 60.7,
+     "typeRank": 14,
+     "prevRank": 5,
+     "prevSeibroRank": 13,
+     "prevNetBuy": 107269238,
+     "rankDelta": -9,
+     "isNewTop20": false,
+     "netDelta": -78892220,
+     "netDeltaPct": -73.5,
+     "compare": true
     },
     {
      "rank": 30,
@@ -616,7 +1289,16 @@
      "sell": 53221002,
      "total": 133577884,
      "netBuy": 27135880,
-     "buyRatio": 60.2
+     "buyRatio": 60.2,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 31,
@@ -635,7 +1317,16 @@
      "sell": 211323292,
      "total": 448784004,
      "netBuy": 26137421,
-     "buyRatio": 52.9
+     "buyRatio": 52.9,
+     "typeRank": 16,
+     "prevRank": 4,
+     "prevSeibroRank": 7,
+     "prevNetBuy": 238813466,
+     "rankDelta": -12,
+     "isNewTop20": false,
+     "netDelta": -212676045,
+     "netDeltaPct": -89.1,
+     "compare": true
     },
     {
      "rank": 32,
@@ -654,7 +1345,16 @@
      "sell": 45447969,
      "total": 116386807,
      "netBuy": 25490869,
-     "buyRatio": 61.0
+     "buyRatio": 61.0,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 33,
@@ -673,7 +1373,16 @@
      "sell": 42214737,
      "total": 106963265,
      "netBuy": 22533791,
-     "buyRatio": 60.5
+     "buyRatio": 60.5,
+     "typeRank": 16,
+     "prevRank": 19,
+     "prevSeibroRank": 38,
+     "prevNetBuy": 23084640,
+     "rankDelta": 3,
+     "isNewTop20": false,
+     "netDelta": -550849,
+     "netDeltaPct": -2.4,
+     "compare": true
     },
     {
      "rank": 34,
@@ -692,7 +1401,16 @@
      "sell": 23299257,
      "total": 68978454,
      "netBuy": 22379939,
-     "buyRatio": 66.2
+     "buyRatio": 66.2,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 35,
@@ -711,7 +1429,16 @@
      "sell": 7557966,
      "total": 37260899,
      "netBuy": 22144967,
-     "buyRatio": 79.7
+     "buyRatio": 79.7,
+     "typeRank": 18,
+     "prevRank": 19,
+     "prevSeibroRank": 37,
+     "prevNetBuy": 23161667,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": -1016700,
+     "netDeltaPct": -4.4,
+     "compare": true
     },
     {
      "rank": 36,
@@ -730,7 +1457,16 @@
      "sell": 7663408,
      "total": 35429003,
      "netBuy": 20102188,
-     "buyRatio": 78.4
+     "buyRatio": 78.4,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 37,
@@ -749,7 +1485,16 @@
      "sell": 3326942,
      "total": 25495046,
      "netBuy": 18841162,
-     "buyRatio": 87.0
+     "buyRatio": 87.0,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 38,
@@ -768,7 +1513,16 @@
      "sell": 206459543,
      "total": 431150168,
      "netBuy": 18231082,
-     "buyRatio": 52.1
+     "buyRatio": 52.1,
+     "typeRank": 18,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 39,
@@ -787,7 +1541,16 @@
      "sell": 21626144,
      "total": 61437302,
      "netBuy": 18185014,
-     "buyRatio": 64.8
+     "buyRatio": 64.8,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 40,
@@ -806,7 +1569,16 @@
      "sell": 31898239,
      "total": 80880359,
      "netBuy": 17083882,
-     "buyRatio": 60.6
+     "buyRatio": 60.6,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 41,
@@ -825,7 +1597,16 @@
      "sell": 6533986,
      "total": 28878270,
      "netBuy": 15810299,
-     "buyRatio": 77.4
+     "buyRatio": 77.4,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 42,
@@ -844,7 +1625,16 @@
      "sell": 2120743,
      "total": 19275635,
      "netBuy": 15034148,
-     "buyRatio": 89.0
+     "buyRatio": 89.0,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 43,
@@ -863,7 +1653,16 @@
      "sell": 2517736,
      "total": 19924309,
      "netBuy": 14888837,
-     "buyRatio": 87.4
+     "buyRatio": 87.4,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 44,
@@ -882,7 +1681,16 @@
      "sell": 94701221,
      "total": 203221641,
      "netBuy": 13819199,
-     "buyRatio": 53.4
+     "buyRatio": 53.4,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 45,
@@ -901,7 +1709,16 @@
      "sell": 1450798,
      "total": 15631909,
      "netBuy": 12730313,
-     "buyRatio": 90.7
+     "buyRatio": 90.7,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 46,
@@ -920,7 +1737,16 @@
      "sell": 4455146,
      "total": 21407509,
      "netBuy": 12497217,
-     "buyRatio": 79.2
+     "buyRatio": 79.2,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 47,
@@ -939,7 +1765,16 @@
      "sell": 4348887,
      "total": 20395995,
      "netBuy": 11698220,
-     "buyRatio": 78.7
+     "buyRatio": 78.7,
+     "typeRank": 25,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 48,
@@ -958,7 +1793,16 @@
      "sell": 41176980,
      "total": 93952925,
      "netBuy": 11598965,
-     "buyRatio": 56.2
+     "buyRatio": 56.2,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 49,
@@ -977,7 +1821,16 @@
      "sell": 7368522,
      "total": 26037373,
      "netBuy": 11300329,
-     "buyRatio": 71.7
+     "buyRatio": 71.7,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 50,
@@ -996,7 +1849,16 @@
      "sell": 14743024,
      "total": 40701180,
      "netBuy": 11215133,
-     "buyRatio": 63.8
+     "buyRatio": 63.8,
+     "typeRank": 26,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     }
    ]
   },
@@ -1004,10 +1866,422 @@
    "start": "20260905",
    "end": "20261204",
    "range": "2026.09.05 ~ 2026.12.04",
-   "fetchedAt": "2026-12-07T10:43:46+09:00",
+   "short": "09.05~12.04",
+   "fetchedAt": "2026-12-07T12:37:53+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
+   "prev": {
+    "start": "20260605",
+    "end": "20260904",
+    "range": "2026.06.05 ~ 2026.09.04",
+    "short": "06.05~09.04",
+    "fetchedAt": "2026-12-07T12:37:53+09:00",
+    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
+    "count": 50,
+    "items": [
+     {
+      "isin": "US25459W4583",
+      "nameKo": "디렉시온 데일리 반도체 불 3X",
+      "type": "ETF",
+      "rank": 1,
+      "netBuy": 3639134898
+     },
+     {
+      "isin": "US84615Q1031",
+      "nameKo": "스페이스X",
+      "type": "STOCK",
+      "rank": 2,
+      "netBuy": 2430827204
+     },
+     {
+      "isin": "US78392B2060",
+      "nameKo": "SK하이닉스 ADR",
+      "type": "STOCK",
+      "rank": 3,
+      "netBuy": 764800562
+     },
+     {
+      "isin": "US74347R2067",
+      "nameKo": "프로셰어즈 울트라 QQQ",
+      "type": "ETF",
+      "rank": 4,
+      "netBuy": 744364305
+     },
+     {
+      "isin": "US46138G6492",
+      "nameKo": "인베스코 나스닥100 ETF",
+      "type": "ETF",
+      "rank": 5,
+      "netBuy": 610937315
+     },
+     {
+      "isin": "US9229083632",
+      "nameKo": "뱅가드 S&P500 ETF",
+      "type": "ETF",
+      "rank": 6,
+      "netBuy": 537786338
+     },
+     {
+      "isin": "US74347X8314",
+      "nameKo": "프로셰어즈 울트라프로 QQQ",
+      "type": "ETF",
+      "rank": 7,
+      "netBuy": 524602711
+     },
+     {
+      "isin": "US02079K3059",
+      "nameKo": "알파벳 A",
+      "type": "STOCK",
+      "rank": 8,
+      "netBuy": 509982174
+     },
+     {
+      "isin": "US46090E1038",
+      "nameKo": "인베스코 QQQ 트러스트",
+      "type": "ETF",
+      "rank": 9,
+      "netBuy": 383281692
+     },
+     {
+      "isin": "US8085247976",
+      "nameKo": "찰스슈왑 US 디비던드 에쿼티",
+      "type": "ETF",
+      "rank": 10,
+      "netBuy": 369260993
+     },
+     {
+      "isin": "US25461A3876",
+      "nameKo": "디렉시온 MSCI 코리아 불 3X",
+      "type": "ETF",
+      "rank": 11,
+      "netBuy": 368171135
+     },
+     {
+      "isin": "US5738741041",
+      "nameKo": "마벨 테크놀로지",
+      "type": "STOCK",
+      "rank": 12,
+      "netBuy": 334546619
+     },
+     {
+      "isin": "US26923V4150",
+      "nameKo": "라운드힐 T-REX 2X 롱 DRAM",
+      "type": "ETF",
+      "rank": 13,
+      "netBuy": 320609081
+     },
+     {
+      "isin": "US46654Q2030",
+      "nameKo": "JP모건 나스닥 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 14,
+      "netBuy": 281732150
+     },
+     {
+      "isin": "AU0000185993",
+      "nameKo": "아이린",
+      "type": "STOCK",
+      "rank": 15,
+      "netBuy": 245730468
+     },
+     {
+      "isin": "US46436E7186",
+      "nameKo": "아이셰어즈 0-3개월 미 국채",
+      "type": "ETF",
+      "rank": 16,
+      "netBuy": 225423405
+     },
+     {
+      "isin": "US77926X3200",
+      "nameKo": "라운드힐 메모리",
+      "type": "ETF",
+      "rank": 17,
+      "netBuy": 207388685
+     },
+     {
+      "isin": "US46222L1089",
+      "nameKo": "아이온큐",
+      "type": "STOCK",
+      "rank": 18,
+      "netBuy": 206844668
+     },
+     {
+      "isin": "US78433H6751",
+      "nameKo": "NEOS 나스닥100 하이인컴",
+      "type": "ETF",
+      "rank": 19,
+      "netBuy": 187299182
+     },
+     {
+      "isin": "US78464A8541",
+      "nameKo": "SPDR 포트폴리오 S&P500",
+      "type": "ETF",
+      "rank": 20,
+      "netBuy": 180801470
+     },
+     {
+      "isin": "US4642875235",
+      "nameKo": "아이셰어즈 반도체",
+      "type": "ETF",
+      "rank": 21,
+      "netBuy": 152753165
+     },
+     {
+      "isin": "US0937121079",
+      "nameKo": "블룸에너지",
+      "type": "STOCK",
+      "rank": 22,
+      "netBuy": 152680541
+     },
+     {
+      "isin": "US0382221051",
+      "nameKo": "어플라이드 머티어리얼스",
+      "type": "STOCK",
+      "rank": 23,
+      "netBuy": 149620035
+     },
+     {
+      "isin": "US30303M1027",
+      "nameKo": "메타플랫폼스",
+      "type": "STOCK",
+      "rank": 24,
+      "netBuy": 142489386
+     },
+     {
+      "isin": "US58933Y1055",
+      "nameKo": "MERCK N CO INC",
+      "type": "STOCK",
+      "rank": 25,
+      "netBuy": 134606737
+     },
+     {
+      "isin": "US5949724083",
+      "nameKo": "스트래티지",
+      "type": "STOCK",
+      "rank": 26,
+      "netBuy": 122070489
+     },
+     {
+      "isin": "US88340W5250",
+      "nameKo": "레버리지셰어즈 2X 롱 SPCX",
+      "type": "ETF",
+      "rank": 27,
+      "netBuy": 118967055
+     },
+     {
+      "isin": "US1491231015",
+      "nameKo": "CATERPILLAR INC",
+      "type": "STOCK",
+      "rank": 28,
+      "netBuy": 90404371
+     },
+     {
+      "isin": "US0231351067",
+      "nameKo": "아마존",
+      "type": "STOCK",
+      "rank": 29,
+      "netBuy": 89802811
+     },
+     {
+      "isin": "US6974351057",
+      "nameKo": "팔로알토 네트웍스",
+      "type": "STOCK",
+      "rank": 30,
+      "netBuy": 86306884
+     },
+     {
+      "isin": "US1725731079",
+      "nameKo": "서클 인터넷",
+      "type": "STOCK",
+      "rank": 31,
+      "netBuy": 85130630
+     },
+     {
+      "isin": "US46152A6689",
+      "nameKo": "트레이더 2X 롱 샌디스크",
+      "type": "ETF",
+      "rank": 32,
+      "netBuy": 77394181
+     },
+     {
+      "isin": "US78462F1030",
+      "nameKo": "SPDR S&P500 ETF 트러스트",
+      "type": "ETF",
+      "rank": 33,
+      "netBuy": 69872251
+     },
+     {
+      "isin": "US09175A2069",
+      "nameKo": "비트마인 이머전",
+      "type": "STOCK",
+      "rank": 34,
+      "netBuy": 67936840
+     },
+     {
+      "isin": "US8740391003",
+      "nameKo": "TSMC ADR",
+      "type": "STOCK",
+      "rank": 35,
+      "netBuy": 65396339
+     },
+     {
+      "isin": "US02079K1079",
+      "nameKo": "알파벳 C",
+      "type": "STOCK",
+      "rank": 36,
+      "netBuy": 63091598
+     },
+     {
+      "isin": "US38149W6306",
+      "nameKo": "골드만삭스 나스닥100 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 37,
+      "netBuy": 61320914
+     },
+     {
+      "isin": "US18915M1071",
+      "nameKo": "클라우드플레어",
+      "type": "STOCK",
+      "rank": 38,
+      "netBuy": 57530716
+     },
+     {
+      "isin": "US38747R5202",
+      "nameKo": "GRANITESHARES 2X LONG MRVL DAILY ETF",
+      "type": "ETF",
+      "rank": 39,
+      "netBuy": 57271863
+     },
+     {
+      "isin": "US74347R6696",
+      "nameKo": "프로셰어즈 울트라 반도체",
+      "type": "ETF",
+      "rank": 40,
+      "netBuy": 54963327
+     },
+     {
+      "isin": "US88636Y5087",
+      "nameKo": "디파이언스 2X 롱 IONQ",
+      "type": "ETF",
+      "rank": 41,
+      "netBuy": 54212947
+     },
+     {
+      "isin": "US88636Y8883",
+      "nameKo": "디파이언스 2X 롱 IREN",
+      "type": "ETF",
+      "rank": 42,
+      "netBuy": 54003170
+     },
+     {
+      "isin": "US01741R1023",
+      "nameKo": "ALLEGHENY TECHNOLOGIES INC",
+      "type": "STOCK",
+      "rank": 43,
+      "netBuy": 53682991
+     },
+     {
+      "isin": "US5128073062",
+      "nameKo": "LAM RESEARCH CORP COM USD0.001 (P/S)",
+      "type": "STOCK",
+      "rank": 44,
+      "netBuy": 51419408
+     },
+     {
+      "isin": "US92537N1081",
+      "nameKo": "버티브",
+      "type": "STOCK",
+      "rank": 45,
+      "netBuy": 50688153
+     },
+     {
+      "isin": "US46438T3095",
+      "nameKo": "아이셰어즈 나스닥100",
+      "type": "ETF",
+      "rank": 46,
+      "netBuy": 48910109
+     },
+     {
+      "isin": "US26923N1735",
+      "nameKo": "T-Rex 2X 롱 MSTR",
+      "type": "ETF",
+      "rank": 47,
+      "netBuy": 46375720
+     },
+     {
+      "isin": "US6391931010",
+      "nameKo": "NAVAN INC-CL A",
+      "type": "STOCK",
+      "rank": 48,
+      "netBuy": 45415980
+     },
+     {
+      "isin": "US88636R2224",
+      "nameKo": "DEFIANCE DAILY TARGET 2X LONG RKLB ETF",
+      "type": "ETF",
+      "rank": 49,
+      "netBuy": 45333969
+     },
+     {
+      "isin": "US6792951054",
+      "nameKo": "OKTA INC",
+      "type": "STOCK",
+      "rank": 50,
+      "netBuy": 45117644
+     }
+    ]
+   },
+   "summary": {
+    "stock": 5184839424,
+    "stockCount": 20,
+    "etf": 9574521990,
+    "etfCount": 20,
+    "stockPrev": 5853482063,
+    "etfPrev": 9118372789,
+    "stockChange": -11.4,
+    "etfChange": 5.0,
+    "total": 14759361414,
+    "totalPrev": 14971854852,
+    "totalChange": -1.4,
+    "totalChangeAmt": -212493438,
+    "etfGroups": [
+     {
+      "label": "레버리지·인버스",
+      "netBuy": 6451004604,
+      "count": 7,
+      "pct": 67.4
+     },
+     {
+      "label": "지수 추종",
+      "netBuy": 2123744246,
+      "count": 7,
+      "pct": 22.2
+     },
+     {
+      "label": "배당·인컴",
+      "netBuy": 704806813,
+      "count": 4,
+      "pct": 7.4
+     },
+     {
+      "label": "단기채",
+      "netBuy": 294966327,
+      "count": 2,
+      "pct": 3.1
+     },
+     {
+      "label": "테마 집중",
+      "netBuy": 0,
+      "count": 0,
+      "pct": 0.0
+     }
+    ],
+    "newCount": 16,
+    "newStock": 11,
+    "newEtf": 5,
+    "compare": true
+   },
    "items": [
     {
      "rank": 1,
@@ -1026,7 +2300,16 @@
      "sell": 9329697962,
      "total": 23021559643,
      "netBuy": 4362163718,
-     "buyRatio": 59.5
+     "buyRatio": 59.5,
+     "typeRank": 1,
+     "prevRank": 1,
+     "prevSeibroRank": 1,
+     "prevNetBuy": 3639134898,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 723028820,
+     "netDeltaPct": 19.9,
+     "compare": true
     },
     {
      "rank": 2,
@@ -1037,7 +2320,7 @@
      "ticker": "SPCX",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "팰컨·스타십 비상장 A주, 발사 시장 지배력",
+     "strategy": "팰컨·스타십·스타링크, 2026.06 나스닥 상장 우주·위성 선도주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -1045,7 +2328,16 @@
      "sell": 542999700,
      "total": 2073377043,
      "netBuy": 987377643,
-     "buyRatio": 73.8
+     "buyRatio": 73.8,
+     "typeRank": 1,
+     "prevRank": 1,
+     "prevSeibroRank": 2,
+     "prevNetBuy": 2430827204,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": -1443449561,
+     "netDeltaPct": -59.4,
+     "compare": true
     },
     {
      "rank": 3,
@@ -1064,7 +2356,16 @@
      "sell": 607434864,
      "total": 2175643662,
      "netBuy": 960773934,
-     "buyRatio": 72.1
+     "buyRatio": 72.1,
+     "typeRank": 2,
+     "prevRank": 3,
+     "prevSeibroRank": 8,
+     "prevNetBuy": 509982174,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": 450791760,
+     "netDeltaPct": 88.4,
+     "compare": true
     },
     {
      "rank": 4,
@@ -1083,7 +2384,16 @@
      "sell": 1162281234,
      "total": 3239168134,
      "netBuy": 914605666,
-     "buyRatio": 64.1
+     "buyRatio": 64.1,
+     "typeRank": 3,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 5,
@@ -1102,7 +2412,16 @@
      "sell": 125930901,
      "total": 1101298814,
      "netBuy": 849437012,
-     "buyRatio": 88.6
+     "buyRatio": 88.6,
+     "typeRank": 2,
+     "prevRank": 2,
+     "prevSeibroRank": 4,
+     "prevNetBuy": 744364305,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 105072707,
+     "netDeltaPct": 14.1,
+     "compare": true
     },
     {
      "rank": 6,
@@ -1121,7 +2440,16 @@
      "sell": 657584920,
      "total": 2092358279,
      "netBuy": 777188438,
-     "buyRatio": 68.6
+     "buyRatio": 68.6,
+     "typeRank": 3,
+     "prevRank": 5,
+     "prevSeibroRank": 7,
+     "prevNetBuy": 524602711,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 252585727,
+     "netDeltaPct": 48.1,
+     "compare": true
     },
     {
      "rank": 7,
@@ -1140,7 +2468,16 @@
      "sell": 98421461,
      "total": 785696617,
      "netBuy": 588853695,
-     "buyRatio": 87.5
+     "buyRatio": 87.5,
+     "typeRank": 4,
+     "prevRank": 3,
+     "prevSeibroRank": 5,
+     "prevNetBuy": 610937315,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": -22083620,
+     "netDeltaPct": -3.6,
+     "compare": true
     },
     {
      "rank": 8,
@@ -1159,7 +2496,16 @@
      "sell": 179930388,
      "total": 838612941,
      "netBuy": 478752165,
-     "buyRatio": 78.5
+     "buyRatio": 78.5,
+     "typeRank": 5,
+     "prevRank": 4,
+     "prevSeibroRank": 6,
+     "prevNetBuy": 537786338,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": -59034173,
+     "netDeltaPct": -11.0,
+     "compare": true
     },
     {
      "rank": 9,
@@ -1178,7 +2524,16 @@
      "sell": 187581298,
      "total": 792082149,
      "netBuy": 416919553,
-     "buyRatio": 76.3
+     "buyRatio": 76.3,
+     "typeRank": 6,
+     "prevRank": 6,
+     "prevSeibroRank": 9,
+     "prevNetBuy": 383281692,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 33637861,
+     "netDeltaPct": 8.8,
+     "compare": true
     },
     {
      "rank": 10,
@@ -1197,7 +2552,16 @@
      "sell": 261414101,
      "total": 934693684,
      "netBuy": 411865483,
-     "buyRatio": 72.0
+     "buyRatio": 72.0,
+     "typeRank": 4,
+     "prevRank": 6,
+     "prevSeibroRank": 18,
+     "prevNetBuy": 206844668,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 205020815,
+     "netDeltaPct": 99.1,
+     "compare": true
     },
     {
      "rank": 11,
@@ -1208,7 +2572,7 @@
      "ticker": "ANT",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "클로드 개발사 비상장 A주, 국내 수탁 보관분",
+     "strategy": "클로드 AI 개발사, 2026.11 나스닥 상장 대형 AI주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -1216,7 +2580,16 @@
      "sell": 93122825,
      "total": 595248523,
      "netBuy": 409002873,
-     "buyRatio": 84.4
+     "buyRatio": 84.4,
+     "typeRank": 5,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 12,
@@ -1235,7 +2608,16 @@
      "sell": 49997756,
      "total": 387149018,
      "netBuy": 287153506,
-     "buyRatio": 87.1
+     "buyRatio": 87.1,
+     "typeRank": 7,
+     "prevRank": 10,
+     "prevSeibroRank": 14,
+     "prevNetBuy": 281732150,
+     "rankDelta": 3,
+     "isNewTop20": false,
+     "netDelta": 5421356,
+     "netDeltaPct": 1.9,
+     "compare": true
     },
     {
      "rank": 13,
@@ -1254,7 +2636,16 @@
      "sell": 743799733,
      "total": 1751438177,
      "netBuy": 263838710,
-     "buyRatio": 57.5
+     "buyRatio": 57.5,
+     "typeRank": 8,
+     "prevRank": 8,
+     "prevSeibroRank": 11,
+     "prevNetBuy": 368171135,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": -104332425,
+     "netDeltaPct": -28.3,
+     "compare": true
     },
     {
      "rank": 14,
@@ -1273,7 +2664,16 @@
      "sell": 456824587,
      "total": 1163666640,
      "netBuy": 250017465,
-     "buyRatio": 60.7
+     "buyRatio": 60.7,
+     "typeRank": 9,
+     "prevRank": 11,
+     "prevSeibroRank": 16,
+     "prevNetBuy": 225423405,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 24594060,
+     "netDeltaPct": 10.9,
+     "compare": true
     },
     {
      "rank": 15,
@@ -1292,7 +2692,16 @@
      "sell": 97912528,
      "total": 441813766,
      "netBuy": 245988711,
-     "buyRatio": 77.8
+     "buyRatio": 77.8,
+     "typeRank": 6,
+     "prevRank": 14,
+     "prevSeibroRank": 30,
+     "prevNetBuy": 86306884,
+     "rankDelta": 8,
+     "isNewTop20": false,
+     "netDelta": 159681827,
+     "netDeltaPct": 185.0,
+     "compare": true
     },
     {
      "rank": 16,
@@ -1311,7 +2720,16 @@
      "sell": 276061079,
      "total": 786315378,
      "netBuy": 234193221,
-     "buyRatio": 64.9
+     "buyRatio": 64.9,
+     "typeRank": 7,
+     "prevRank": 5,
+     "prevSeibroRank": 15,
+     "prevNetBuy": 245730468,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": -11537247,
+     "netDeltaPct": -4.7,
+     "compare": true
     },
     {
      "rank": 17,
@@ -1330,7 +2748,16 @@
      "sell": 425440887,
      "total": 1082245761,
      "netBuy": 231363987,
-     "buyRatio": 60.7
+     "buyRatio": 60.7,
+     "typeRank": 10,
+     "prevRank": 15,
+     "prevSeibroRank": 21,
+     "prevNetBuy": 152753165,
+     "rankDelta": 5,
+     "isNewTop20": false,
+     "netDelta": 78610822,
+     "netDeltaPct": 51.5,
+     "compare": true
     },
     {
      "rank": 18,
@@ -1349,7 +2776,16 @@
      "sell": 275908091,
      "total": 758409586,
      "netBuy": 206593404,
-     "buyRatio": 63.6
+     "buyRatio": 63.6,
+     "typeRank": 11,
+     "prevRank": 7,
+     "prevSeibroRank": 10,
+     "prevNetBuy": 369260993,
+     "rankDelta": -4,
+     "isNewTop20": false,
+     "netDelta": -162667589,
+     "netDeltaPct": -44.1,
+     "compare": true
     },
     {
      "rank": 19,
@@ -1368,7 +2804,16 @@
      "sell": 28464777,
      "total": 259911864,
      "netBuy": 202982310,
-     "buyRatio": 89.0
+     "buyRatio": 89.0,
+     "typeRank": 12,
+     "prevRank": 14,
+     "prevSeibroRank": 20,
+     "prevNetBuy": 180801470,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 22180840,
+     "netDeltaPct": 12.3,
+     "compare": true
     },
     {
      "rank": 20,
@@ -1387,7 +2832,16 @@
      "sell": 117578147,
      "total": 401472795,
      "netBuy": 166316501,
-     "buyRatio": 70.7
+     "buyRatio": 70.7,
+     "typeRank": 8,
+     "prevRank": 18,
+     "prevSeibroRank": 36,
+     "prevNetBuy": 63091598,
+     "rankDelta": 10,
+     "isNewTop20": false,
+     "netDelta": 103224903,
+     "netDeltaPct": 163.6,
+     "compare": true
     },
     {
      "rank": 21,
@@ -1406,7 +2860,16 @@
      "sell": 300203138,
      "total": 757834832,
      "netBuy": 157428555,
-     "buyRatio": 60.4
+     "buyRatio": 60.4,
+     "typeRank": 9,
+     "prevRank": 13,
+     "prevSeibroRank": 29,
+     "prevNetBuy": 89802811,
+     "rankDelta": 4,
+     "isNewTop20": false,
+     "netDelta": 67625744,
+     "netDeltaPct": 75.3,
+     "compare": true
     },
     {
      "rank": 22,
@@ -1425,7 +2888,16 @@
      "sell": 50619993,
      "total": 249890518,
      "netBuy": 148650533,
-     "buyRatio": 79.7
+     "buyRatio": 79.7,
+     "typeRank": 13,
+     "prevRank": 13,
+     "prevSeibroRank": 19,
+     "prevNetBuy": 187299182,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": -38648649,
+     "netDeltaPct": -20.6,
+     "compare": true
     },
     {
      "rank": 23,
@@ -1444,7 +2916,16 @@
      "sell": 24142978,
      "total": 169112853,
      "netBuy": 120826897,
-     "buyRatio": 85.7
+     "buyRatio": 85.7,
+     "typeRank": 10,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 24,
@@ -1463,7 +2944,16 @@
      "sell": 93044294,
      "total": 298259870,
      "netBuy": 112171283,
-     "buyRatio": 68.8
+     "buyRatio": 68.8,
+     "typeRank": 14,
+     "prevRank": 18,
+     "prevSeibroRank": 33,
+     "prevNetBuy": 69872251,
+     "rankDelta": 4,
+     "isNewTop20": false,
+     "netDelta": 42299032,
+     "netDeltaPct": 60.5,
+     "compare": true
     },
     {
      "rank": 25,
@@ -1482,7 +2972,16 @@
      "sell": 30678674,
      "total": 154058600,
      "netBuy": 92701253,
-     "buyRatio": 80.1
+     "buyRatio": 80.1,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 26,
@@ -1501,7 +3000,16 @@
      "sell": 21976284,
      "total": 129597311,
      "netBuy": 85644743,
-     "buyRatio": 83.0
+     "buyRatio": 83.0,
+     "typeRank": 11,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 27,
@@ -1520,7 +3028,16 @@
      "sell": 136653277,
      "total": 348274682,
      "netBuy": 74968128,
-     "buyRatio": 60.8
+     "buyRatio": 60.8,
+     "typeRank": 12,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 28,
@@ -1539,7 +3056,16 @@
      "sell": 374011877,
      "total": 818321530,
      "netBuy": 70297776,
-     "buyRatio": 54.3
+     "buyRatio": 54.3,
+     "typeRank": 13,
+     "prevRank": 17,
+     "prevSeibroRank": 35,
+     "prevNetBuy": 65396339,
+     "rankDelta": 4,
+     "isNewTop20": false,
+     "netDelta": 4901437,
+     "netDeltaPct": 7.5,
+     "compare": true
     },
     {
      "rank": 29,
@@ -1558,7 +3084,16 @@
      "sell": 49707166,
      "total": 169401491,
      "netBuy": 69987158,
-     "buyRatio": 70.7
+     "buyRatio": 70.7,
+     "typeRank": 16,
+     "prevRank": 21,
+     "prevSeibroRank": 40,
+     "prevNetBuy": 54963327,
+     "rankDelta": 5,
+     "isNewTop20": true,
+     "netDelta": 15023831,
+     "netDeltaPct": 27.3,
+     "compare": true
     },
     {
      "rank": 30,
@@ -1577,7 +3112,16 @@
      "sell": 93130433,
      "total": 252210439,
      "netBuy": 65949573,
-     "buyRatio": 63.1
+     "buyRatio": 63.1,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 31,
@@ -1596,7 +3140,16 @@
      "sell": 1313562771,
      "total": 2689565536,
      "netBuy": 62439995,
-     "buyRatio": 51.2
+     "buyRatio": 51.2,
+     "typeRank": 18,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 32,
@@ -1615,7 +3168,16 @@
      "sell": 18159302,
      "total": 98727975,
      "netBuy": 62409370,
-     "buyRatio": 81.6
+     "buyRatio": 81.6,
+     "typeRank": 19,
+     "prevRank": 19,
+     "prevSeibroRank": 37,
+     "prevNetBuy": 61320914,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 1088456,
+     "netDeltaPct": 1.8,
+     "compare": true
     },
     {
      "rank": 33,
@@ -1634,7 +3196,16 @@
      "sell": 96080267,
      "total": 252478296,
      "netBuy": 60317762,
-     "buyRatio": 61.9
+     "buyRatio": 61.9,
+     "typeRank": 14,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 34,
@@ -1653,7 +3224,16 @@
      "sell": 44017971,
      "total": 143094318,
      "netBuy": 55058376,
-     "buyRatio": 69.2
+     "buyRatio": 69.2,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 35,
@@ -1672,7 +3252,16 @@
      "sell": 53279382,
      "total": 158234226,
      "netBuy": 51675463,
-     "buyRatio": 66.3
+     "buyRatio": 66.3,
+     "typeRank": 16,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 36,
@@ -1691,7 +3280,16 @@
      "sell": 12178429,
      "total": 72750537,
      "netBuy": 48393679,
-     "buyRatio": 83.3
+     "buyRatio": 83.3,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 37,
@@ -1710,7 +3308,16 @@
      "sell": 147204304,
      "total": 339357470,
      "netBuy": 44948862,
-     "buyRatio": 56.6
+     "buyRatio": 56.6,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 38,
@@ -1729,7 +3336,16 @@
      "sell": 119453444,
      "total": 283556606,
      "netBuy": 44649719,
-     "buyRatio": 57.9
+     "buyRatio": 57.9,
+     "typeRank": 18,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 39,
@@ -1748,7 +3364,16 @@
      "sell": 539506924,
      "total": 1123079858,
      "netBuy": 44066010,
-     "buyRatio": 52.0
+     "buyRatio": 52.0,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 40,
@@ -1767,7 +3392,16 @@
      "sell": 216850279,
      "total": 475088842,
      "netBuy": 41388284,
-     "buyRatio": 54.4
+     "buyRatio": 54.4,
+     "typeRank": 20,
+     "prevRank": 11,
+     "prevSeibroRank": 26,
+     "prevNetBuy": 122070489,
+     "rankDelta": -9,
+     "isNewTop20": false,
+     "netDelta": -80682205,
+     "netDeltaPct": -66.1,
+     "compare": true
     },
     {
      "rank": 41,
@@ -1786,7 +3420,16 @@
      "sell": 8461529,
      "total": 57979250,
      "netBuy": 41056192,
-     "buyRatio": 85.4
+     "buyRatio": 85.4,
+     "typeRank": 21,
+     "prevRank": 24,
+     "prevSeibroRank": 46,
+     "prevNetBuy": 48910109,
+     "rankDelta": 3,
+     "isNewTop20": false,
+     "netDelta": -7853917,
+     "netDeltaPct": -16.1,
+     "compare": true
     },
     {
      "rank": 42,
@@ -1805,7 +3448,16 @@
      "sell": 23718023,
      "total": 86858560,
      "netBuy": 39422513,
-     "buyRatio": 72.7
+     "buyRatio": 72.7,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 43,
@@ -1824,7 +3476,16 @@
      "sell": 15466704,
      "total": 69775328,
      "netBuy": 38841919,
-     "buyRatio": 77.8
+     "buyRatio": 77.8,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 44,
@@ -1843,7 +3504,16 @@
      "sell": 73231207,
      "total": 184441072,
      "netBuy": 37978658,
-     "buyRatio": 60.3
+     "buyRatio": 60.3,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 45,
@@ -1862,7 +3532,16 @@
      "sell": 63432672,
      "total": 164824883,
      "netBuy": 37959538,
-     "buyRatio": 61.5
+     "buyRatio": 61.5,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 46,
@@ -1881,7 +3560,16 @@
      "sell": 37616810,
      "total": 112875276,
      "netBuy": 37641656,
-     "buyRatio": 66.7
+     "buyRatio": 66.7,
+     "typeRank": 25,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 47,
@@ -1900,7 +3588,16 @@
      "sell": 46252376,
      "total": 129546467,
      "netBuy": 37041715,
-     "buyRatio": 64.3
+     "buyRatio": 64.3,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 48,
@@ -1919,7 +3616,16 @@
      "sell": 341732273,
      "total": 718597403,
      "netBuy": 35132857,
-     "buyRatio": 52.4
+     "buyRatio": 52.4,
+     "typeRank": 26,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 49,
@@ -1938,7 +3644,16 @@
      "sell": 4478690,
      "total": 43694917,
      "netBuy": 34737537,
-     "buyRatio": 89.8
+     "buyRatio": 89.8,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 50,
@@ -1957,7 +3672,16 @@
      "sell": 64238441,
      "total": 162805432,
      "netBuy": 34328550,
-     "buyRatio": 60.5
+     "buyRatio": 60.5,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     }
    ]
   },
@@ -1965,10 +3689,422 @@
    "start": "20260605",
    "end": "20261204",
    "range": "2026.06.05 ~ 2026.12.04",
-   "fetchedAt": "2026-12-07T10:44:16+09:00",
+   "short": "06.05~12.04",
+   "fetchedAt": "2026-12-07T12:39:18+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
+   "prev": {
+    "start": "20251205",
+    "end": "20260604",
+    "range": "2025.12.05 ~ 2026.06.04",
+    "short": "12.05~06.04",
+    "fetchedAt": "2026-12-07T12:39:18+09:00",
+    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
+    "count": 50,
+    "items": [
+     {
+      "isin": "US02079K3059",
+      "nameKo": "알파벳 A",
+      "type": "STOCK",
+      "rank": 1,
+      "netBuy": 1395014871
+     },
+     {
+      "isin": "US46138G6492",
+      "nameKo": "인베스코 나스닥100 ETF",
+      "type": "ETF",
+      "rank": 2,
+      "netBuy": 1176632226
+     },
+     {
+      "isin": "US5951121038",
+      "nameKo": "마이크론",
+      "type": "STOCK",
+      "rank": 3,
+      "netBuy": 1172133715
+     },
+     {
+      "isin": "US9229083632",
+      "nameKo": "뱅가드 S&P500 ETF",
+      "type": "ETF",
+      "rank": 4,
+      "netBuy": 1106468223
+     },
+     {
+      "isin": "US77926X3200",
+      "nameKo": "라운드힐 메모리",
+      "type": "ETF",
+      "rank": 5,
+      "netBuy": 615267986
+     },
+     {
+      "isin": "US46090E1038",
+      "nameKo": "인베스코 QQQ 트러스트",
+      "type": "ETF",
+      "rank": 6,
+      "netBuy": 597497062
+     },
+     {
+      "isin": "US5949181045",
+      "nameKo": "마이크로소프트",
+      "type": "STOCK",
+      "rank": 7,
+      "netBuy": 522023049
+     },
+     {
+      "isin": "US25461H5726",
+      "nameKo": "디렉시온 데일리 반도체 베어 3X",
+      "type": "ETF",
+      "rank": 8,
+      "netBuy": 498658191
+     },
+     {
+      "isin": "US46654Q2030",
+      "nameKo": "JP모건 나스닥 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 9,
+      "netBuy": 478309183
+     },
+     {
+      "isin": "US5738741041",
+      "nameKo": "마벨 테크놀로지",
+      "type": "STOCK",
+      "rank": 10,
+      "netBuy": 476721597
+     },
+     {
+      "isin": "US8085247976",
+      "nameKo": "찰스슈왑 US 디비던드 에쿼티",
+      "type": "ETF",
+      "rank": 11,
+      "netBuy": 464277255
+     },
+     {
+      "isin": "US46436E7186",
+      "nameKo": "아이셰어즈 0-3개월 미 국채",
+      "type": "ETF",
+      "rank": 12,
+      "netBuy": 458761254
+     },
+     {
+      "isin": "US74347R2067",
+      "nameKo": "프로셰어즈 울트라 QQQ",
+      "type": "ETF",
+      "rank": 13,
+      "netBuy": 423926125
+     },
+     {
+      "isin": "US80004C2008",
+      "nameKo": "SNDSK CRP ORD WI",
+      "type": "STOCK",
+      "rank": 14,
+      "netBuy": 367167618
+     },
+     {
+      "isin": "US78464A8541",
+      "nameKo": "SPDR 포트폴리오 S&P500",
+      "type": "ETF",
+      "rank": 15,
+      "netBuy": 365263278
+     },
+     {
+      "isin": "US4642875235",
+      "nameKo": "아이셰어즈 반도체",
+      "type": "ETF",
+      "rank": 16,
+      "netBuy": 355677471
+     },
+     {
+      "isin": "US4581401001",
+      "nameKo": "인텔",
+      "type": "STOCK",
+      "rank": 17,
+      "netBuy": 343741771
+     },
+     {
+      "isin": "US87975E7765",
+      "nameKo": "테마 스페이스 이노베이터",
+      "type": "ETF",
+      "rank": 18,
+      "netBuy": 332304336
+     },
+     {
+      "isin": "US0420682058",
+      "nameKo": "ARM 홀딩스",
+      "type": "STOCK",
+      "rank": 19,
+      "netBuy": 318632087
+     },
+     {
+      "isin": "NL0009805522",
+      "nameKo": "YANDEX NV CL A",
+      "type": "STOCK",
+      "rank": 20,
+      "netBuy": 301110215
+     },
+     {
+      "isin": "US78433H6751",
+      "nameKo": "NEOS 나스닥100 하이인컴",
+      "type": "ETF",
+      "rank": 21,
+      "netBuy": 289467599
+     },
+     {
+      "isin": "US67079K1007",
+      "nameKo": "뉴스케일 파워",
+      "type": "STOCK",
+      "rank": 22,
+      "netBuy": 273199668
+     },
+     {
+      "isin": "US78462F1030",
+      "nameKo": "SPDR S&P500 ETF 트러스트",
+      "type": "ETF",
+      "rank": 23,
+      "netBuy": 271637572
+     },
+     {
+      "isin": "US46428Q1094",
+      "nameKo": "아이셰어즈 실버 트러스트",
+      "type": "ETF",
+      "rank": 24,
+      "netBuy": 244995951
+     },
+     {
+      "isin": "US1725731079",
+      "nameKo": "서클 인터넷",
+      "type": "STOCK",
+      "rank": 25,
+      "netBuy": 222446494
+     },
+     {
+      "isin": "US92864M7983",
+      "nameKo": "VOLATILITY SHARES TRUST 2X ETHER ETF NEW",
+      "type": "ETF",
+      "rank": 26,
+      "netBuy": 211662563
+     },
+     {
+      "isin": "US26923Q5642",
+      "nameKo": "T-Rex 2X 롱 BMNR",
+      "type": "ETF",
+      "rank": 27,
+      "netBuy": 205803559
+     },
+     {
+      "isin": "US92189F6768",
+      "nameKo": "반에크 반도체",
+      "type": "ETF",
+      "rank": 28,
+      "netBuy": 202001377
+     },
+     {
+      "isin": "US02079K1079",
+      "nameKo": "알파벳 C",
+      "type": "STOCK",
+      "rank": 29,
+      "netBuy": 192152577
+     },
+     {
+      "isin": "US25461A4452",
+      "nameKo": "DIREXION DAILY PLTR BULL 2X SHARES",
+      "type": "ETF",
+      "rank": 30,
+      "netBuy": 184035439
+     },
+     {
+      "isin": "US09175A2069",
+      "nameKo": "비트마인 이머전",
+      "type": "STOCK",
+      "rank": 31,
+      "netBuy": 182226338
+     },
+     {
+      "isin": "US68389X1054",
+      "nameKo": "오라클",
+      "type": "STOCK",
+      "rank": 32,
+      "netBuy": 173579165
+     },
+     {
+      "isin": "US5949724083",
+      "nameKo": "스트래티지",
+      "type": "STOCK",
+      "rank": 33,
+      "netBuy": 164584481
+     },
+     {
+      "isin": "US25461A8669",
+      "nameKo": "DIREXION DAILY MSFT BULL 1 5X ETF",
+      "type": "ETF",
+      "rank": 34,
+      "netBuy": 162258563
+     },
+     {
+      "isin": "US4592001014",
+      "nameKo": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "type": "STOCK",
+      "rank": 35,
+      "netBuy": 158541029
+     },
+     {
+      "isin": "US38747R8016",
+      "nameKo": "그라나이트셰어즈 2X 롱 COIN",
+      "type": "ETF",
+      "rank": 36,
+      "netBuy": 155839737
+     },
+     {
+      "isin": "US22266T1097",
+      "nameKo": "COUPANG INC",
+      "type": "STOCK",
+      "rank": 37,
+      "netBuy": 152688262
+     },
+     {
+      "isin": "KYG651631007",
+      "nameKo": "조비 에비에이션",
+      "type": "STOCK",
+      "rank": 38,
+      "netBuy": 150802875
+     },
+     {
+      "isin": "US02072L5654",
+      "nameKo": "알파아키텍트 1-3개월 박스",
+      "type": "ETF",
+      "rank": 39,
+      "netBuy": 148107764
+     },
+     {
+      "isin": "US6541061031",
+      "nameKo": "나이키",
+      "type": "STOCK",
+      "rank": 40,
+      "netBuy": 143653165
+     },
+     {
+      "isin": "US24703L2025",
+      "nameKo": "DELL TECHNOLOGIES INC CL C",
+      "type": "STOCK",
+      "rank": 41,
+      "netBuy": 143243418
+     },
+     {
+      "isin": "US19247G1076",
+      "nameKo": "코히런트",
+      "type": "STOCK",
+      "rank": 42,
+      "netBuy": 137452648
+     },
+     {
+      "isin": "US4642872000",
+      "nameKo": "아이셰어즈 코어 S&P500",
+      "type": "ETF",
+      "rank": 43,
+      "netBuy": 123529722
+     },
+     {
+      "isin": "US03823U1025",
+      "nameKo": "어플라이드 옵토일렉트로닉스",
+      "type": "STOCK",
+      "rank": 44,
+      "netBuy": 122029769
+     },
+     {
+      "isin": "US74347W3530",
+      "nameKo": "PROSHARES ULTRA SILVER ETF",
+      "type": "ETF",
+      "rank": 45,
+      "netBuy": 119306825
+     },
+     {
+      "isin": "US88636R2307",
+      "nameKo": "DEFIANCE DAILY TARGET 2X LONG IONQ ETF",
+      "type": "ETF",
+      "rank": 46,
+      "netBuy": 118177245
+     },
+     {
+      "isin": "US46641Q3323",
+      "nameKo": "JP모건 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 47,
+      "netBuy": 117194574
+     },
+     {
+      "isin": "CA85207K1075",
+      "nameKo": "SPROTT PHYSICAL SILVER TRUST",
+      "type": "ETF",
+      "rank": 48,
+      "netBuy": 115813609
+     },
+     {
+      "isin": "US26923N1735",
+      "nameKo": "T-Rex 2X 롱 MSTR",
+      "type": "ETF",
+      "rank": 49,
+      "netBuy": 110941315
+     },
+     {
+      "isin": "US25461A5285",
+      "nameKo": "DXN MU BUL2X ETF",
+      "type": "ETF",
+      "rank": 50,
+      "netBuy": 107322730
+     }
+    ]
+   },
+   "summary": {
+    "stock": 9211467063,
+    "stockCount": 20,
+    "etf": 18354401870,
+    "etfCount": 20,
+    "stockPrev": 6991115043,
+    "etfPrev": 8644905213,
+    "stockChange": 31.8,
+    "etfChange": 112.3,
+    "total": 27565868933,
+    "totalPrev": 15636020256,
+    "totalChange": 76.3,
+    "totalChangeAmt": 11929848677,
+    "etfGroups": [
+     {
+      "label": "레버리지·인버스",
+      "netBuy": 12098658109,
+      "count": 7,
+      "pct": 65.9
+     },
+     {
+      "label": "지수 추종",
+      "netBuy": 4175882839,
+      "count": 8,
+      "pct": 22.8
+     },
+     {
+      "label": "배당·인컴",
+      "netBuy": 1604420052,
+      "count": 4,
+      "pct": 8.7
+     },
+     {
+      "label": "단기채",
+      "netBuy": 475440870,
+      "count": 1,
+      "pct": 2.6
+     },
+     {
+      "label": "테마 집중",
+      "netBuy": 0,
+      "count": 0,
+      "pct": 0.0
+     }
+    ],
+    "newCount": 25,
+    "newStock": 16,
+    "newEtf": 9,
+    "compare": true
+   },
    "items": [
     {
      "rank": 1,
@@ -1987,7 +4123,16 @@
      "sell": 24081902391,
      "total": 56165103399,
      "netBuy": 8001298617,
-     "buyRatio": 57.1
+     "buyRatio": 57.1,
+     "typeRank": 1,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 2,
@@ -1998,7 +4143,7 @@
      "ticker": "SPCX",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "팰컨·스타십 비상장 A주, 발사 시장 지배력",
+     "strategy": "팰컨·스타십·스타링크, 2026.06 나스닥 상장 우주·위성 선도주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -2006,7 +4151,16 @@
      "sell": 1353121829,
      "total": 6124448504,
      "netBuy": 3418204847,
-     "buyRatio": 77.9
+     "buyRatio": 77.9,
+     "typeRank": 1,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 3,
@@ -2025,7 +4179,16 @@
      "sell": 237255319,
      "total": 2068311954,
      "netBuy": 1593801316,
-     "buyRatio": 88.5
+     "buyRatio": 88.5,
+     "typeRank": 2,
+     "prevRank": 9,
+     "prevSeibroRank": 13,
+     "prevNetBuy": 423926125,
+     "rankDelta": 7,
+     "isNewTop20": false,
+     "netDelta": 1169875191,
+     "netDeltaPct": 276.0,
+     "compare": true
     },
     {
      "rank": 4,
@@ -2044,7 +4207,16 @@
      "sell": 1524548791,
      "total": 4519853690,
      "netBuy": 1470756107,
-     "buyRatio": 66.3
+     "buyRatio": 66.3,
+     "typeRank": 2,
+     "prevRank": 1,
+     "prevSeibroRank": 1,
+     "prevNetBuy": 1395014871,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": 75741236,
+     "netDeltaPct": 5.4,
+     "compare": true
     },
     {
      "rank": 5,
@@ -2063,7 +4235,16 @@
      "sell": 1263812671,
      "total": 3829416491,
      "netBuy": 1301791149,
-     "buyRatio": 67.0
+     "buyRatio": 67.0,
+     "typeRank": 3,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 6,
@@ -2082,7 +4263,16 @@
      "sell": 188130905,
      "total": 1576052820,
      "netBuy": 1199791010,
-     "buyRatio": 88.1
+     "buyRatio": 88.1,
+     "typeRank": 4,
+     "prevRank": 1,
+     "prevSeibroRank": 2,
+     "prevNetBuy": 1176632226,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": 23158784,
+     "netDeltaPct": 2.0,
+     "compare": true
     },
     {
      "rank": 7,
@@ -2101,7 +4291,16 @@
      "sell": 306091500,
      "total": 1628721503,
      "netBuy": 1016538503,
-     "buyRatio": 81.2
+     "buyRatio": 81.2,
+     "typeRank": 5,
+     "prevRank": 2,
+     "prevSeibroRank": 4,
+     "prevNetBuy": 1106468223,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": -89929720,
+     "netDeltaPct": -8.1,
+     "compare": true
     },
     {
      "rank": 8,
@@ -2120,7 +4319,16 @@
      "sell": 409904178,
      "total": 1620009601,
      "netBuy": 800201245,
-     "buyRatio": 74.7
+     "buyRatio": 74.7,
+     "typeRank": 6,
+     "prevRank": 4,
+     "prevSeibroRank": 6,
+     "prevNetBuy": 597497062,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": 202704183,
+     "netDeltaPct": 33.9,
+     "compare": true
     },
     {
      "rank": 9,
@@ -2139,7 +4347,16 @@
      "sell": 1932631162,
      "total": 4497272168,
      "netBuy": 632009845,
-     "buyRatio": 57.0
+     "buyRatio": 57.0,
+     "typeRank": 7,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 10,
@@ -2158,7 +4375,16 @@
      "sell": 594147395,
      "total": 1807004940,
      "netBuy": 618710150,
-     "buyRatio": 67.1
+     "buyRatio": 67.1,
+     "typeRank": 3,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 11,
@@ -2177,7 +4403,16 @@
      "sell": 501847186,
      "total": 1579548769,
      "netBuy": 575854397,
-     "buyRatio": 68.2
+     "buyRatio": 68.2,
+     "typeRank": 8,
+     "prevRank": 7,
+     "prevSeibroRank": 11,
+     "prevNetBuy": 464277255,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": 111577142,
+     "netDeltaPct": 24.0,
+     "compare": true
     },
     {
      "rank": 12,
@@ -2196,7 +4431,16 @@
      "sell": 119241804,
      "total": 807369265,
      "netBuy": 568885656,
-     "buyRatio": 85.2
+     "buyRatio": 85.2,
+     "typeRank": 9,
+     "prevRank": 6,
+     "prevSeibroRank": 9,
+     "prevNetBuy": 478309183,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": 90576473,
+     "netDeltaPct": 18.9,
+     "compare": true
     },
     {
      "rank": 13,
@@ -2215,7 +4459,16 @@
      "sell": 1089185466,
      "total": 2741621402,
      "netBuy": 563250470,
-     "buyRatio": 60.3
+     "buyRatio": 60.3,
+     "typeRank": 4,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 14,
@@ -2234,7 +4487,16 @@
      "sell": 505501914,
      "total": 1490927517,
      "netBuy": 479923689,
-     "buyRatio": 66.1
+     "buyRatio": 66.1,
+     "typeRank": 5,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 15,
@@ -2253,7 +4515,16 @@
      "sell": 940408911,
      "total": 2356258692,
      "netBuy": 475440870,
-     "buyRatio": 60.1
+     "buyRatio": 60.1,
+     "typeRank": 10,
+     "prevRank": 8,
+     "prevSeibroRank": 12,
+     "prevNetBuy": 458761254,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": 16679616,
+     "netDeltaPct": 3.6,
+     "compare": true
     },
     {
      "rank": 16,
@@ -2264,7 +4535,7 @@
      "ticker": "ANT",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "클로드 개발사 비상장 A주, 국내 수탁 보관분",
+     "strategy": "클로드 AI 개발사, 2026.11 나스닥 상장 대형 AI주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -2272,7 +4543,16 @@
      "sell": 93122825,
      "total": 595248523,
      "netBuy": 409002873,
-     "buyRatio": 84.4
+     "buyRatio": 84.4,
+     "typeRank": 6,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 17,
@@ -2291,7 +4571,16 @@
      "sell": 1231139418,
      "total": 2846395989,
      "netBuy": 384117152,
-     "buyRatio": 56.7
+     "buyRatio": 56.7,
+     "typeRank": 11,
+     "prevRank": 11,
+     "prevSeibroRank": 16,
+     "prevNetBuy": 355677471,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 28439681,
+     "netDeltaPct": 8.0,
+     "compare": true
     },
     {
      "rank": 18,
@@ -2310,7 +4599,16 @@
      "sell": 58803633,
      "total": 501391046,
      "netBuy": 383783780,
-     "buyRatio": 88.3
+     "buyRatio": 88.3,
+     "typeRank": 12,
+     "prevRank": 10,
+     "prevSeibroRank": 15,
+     "prevNetBuy": 365263278,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": 18520502,
+     "netDeltaPct": 5.1,
+     "compare": true
     },
     {
      "rank": 19,
@@ -2329,7 +4627,16 @@
      "sell": 99141584,
      "total": 534232882,
      "netBuy": 335949714,
-     "buyRatio": 81.4
+     "buyRatio": 81.4,
+     "typeRank": 13,
+     "prevRank": 13,
+     "prevSeibroRank": 21,
+     "prevNetBuy": 289467599,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 46482115,
+     "netDeltaPct": 16.1,
+     "compare": true
     },
     {
      "rank": 20,
@@ -2348,7 +4655,16 @@
      "sell": 153125479,
      "total": 638546553,
      "netBuy": 332295594,
-     "buyRatio": 76.0
+     "buyRatio": 76.0,
+     "typeRank": 7,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 21,
@@ -2367,7 +4683,16 @@
      "sell": 329337406,
      "total": 990084576,
      "netBuy": 331409764,
-     "buyRatio": 66.7
+     "buyRatio": 66.7,
+     "typeRank": 14,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 22,
@@ -2386,7 +4711,16 @@
      "sell": 657603833,
      "total": 1562439032,
      "netBuy": 247231366,
-     "buyRatio": 57.9
+     "buyRatio": 57.9,
+     "typeRank": 8,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 23,
@@ -2405,7 +4739,16 @@
      "sell": 265936730,
      "total": 761281559,
      "netBuy": 229408099,
-     "buyRatio": 65.1
+     "buyRatio": 65.1,
+     "typeRank": 9,
+     "prevRank": 11,
+     "prevSeibroRank": 29,
+     "prevNetBuy": 192152577,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 37255522,
+     "netDeltaPct": 19.4,
+     "compare": true
     },
     {
      "rank": 24,
@@ -2424,7 +4767,16 @@
      "sell": 1077386770,
      "total": 2370229992,
      "netBuy": 215456451,
-     "buyRatio": 54.5
+     "buyRatio": 54.5,
+     "typeRank": 10,
+     "prevRank": 4,
+     "prevSeibroRank": 10,
+     "prevNetBuy": 476721597,
+     "rankDelta": -6,
+     "isNewTop20": false,
+     "netDelta": -261265146,
+     "netDeltaPct": -54.8,
+     "compare": true
     },
     {
      "rank": 25,
@@ -2443,7 +4795,16 @@
      "sell": 254641020,
      "total": 691325574,
      "netBuy": 182043534,
-     "buyRatio": 63.2
+     "buyRatio": 63.2,
+     "typeRank": 15,
+     "prevRank": 14,
+     "prevSeibroRank": 23,
+     "prevNetBuy": 271637572,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": -89594038,
+     "netDeltaPct": -33.0,
+     "compare": true
     },
     {
      "rank": 26,
@@ -2462,7 +4823,16 @@
      "sell": 724311965,
      "total": 1625563205,
      "netBuy": 176939275,
-     "buyRatio": 55.4
+     "buyRatio": 55.4,
+     "typeRank": 11,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 27,
@@ -2481,7 +4851,16 @@
      "sell": 899881213,
      "total": 1970499589,
      "netBuy": 170737163,
-     "buyRatio": 54.3
+     "buyRatio": 54.3,
+     "typeRank": 12,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 28,
@@ -2500,7 +4879,16 @@
      "sell": 377041226,
      "total": 917541226,
      "netBuy": 163458774,
-     "buyRatio": 58.9
+     "buyRatio": 58.9,
+     "typeRank": 13,
+     "prevRank": 14,
+     "prevSeibroRank": 33,
+     "prevNetBuy": 164584481,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": -1125707,
+     "netDeltaPct": -0.7,
+     "compare": true
     },
     {
      "rank": 29,
@@ -2519,7 +4907,16 @@
      "sell": 618444726,
      "total": 1372583566,
      "netBuy": 135694115,
-     "buyRatio": 54.9
+     "buyRatio": 54.9,
+     "typeRank": 14,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 30,
@@ -2538,7 +4935,16 @@
      "sell": 387316328,
      "total": 906994229,
      "netBuy": 132361572,
-     "buyRatio": 57.3
+     "buyRatio": 57.3,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 31,
@@ -2557,7 +4963,16 @@
      "sell": 110858795,
      "total": 346668076,
      "netBuy": 124950486,
-     "buyRatio": 68.0
+     "buyRatio": 68.0,
+     "typeRank": 16,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 32,
@@ -2576,7 +4991,16 @@
      "sell": 35864920,
      "total": 195460124,
      "netBuy": 123730285,
-     "buyRatio": 81.7
+     "buyRatio": 81.7,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 33,
@@ -2595,7 +5019,16 @@
      "sell": 57457889,
      "total": 234357092,
      "netBuy": 119441314,
-     "buyRatio": 75.5
+     "buyRatio": 75.5,
+     "typeRank": 18,
+     "prevRank": 23,
+     "prevSeibroRank": 43,
+     "prevNetBuy": 123529722,
+     "rankDelta": 5,
+     "isNewTop20": true,
+     "netDelta": -4088408,
+     "netDeltaPct": -3.3,
+     "compare": true
     },
     {
      "rank": 34,
@@ -2614,7 +5047,16 @@
      "sell": 32670608,
      "total": 183310854,
      "netBuy": 117969638,
-     "buyRatio": 82.2
+     "buyRatio": 82.2,
+     "typeRank": 16,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 35,
@@ -2625,7 +5067,7 @@
      "ticker": "SPCH",
      "type": "ETF",
      "etfType": "2x 레버리지",
-     "strategy": "스페이스X 하루 2배, 비상장 노출 대안",
+     "strategy": "스페이스X(SPCX) 하루 2배 레버리지 추종",
      "issuer": "Leverage Shares",
      "officialUrl": "https://leverageshares.com/us/",
      "cataloged": true,
@@ -2633,7 +5075,16 @@
      "sell": 111686584,
      "total": 336770100,
      "netBuy": 113396932,
-     "buyRatio": 66.8
+     "buyRatio": 66.8,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 36,
@@ -2652,7 +5103,16 @@
      "sell": 13802090,
      "total": 117570480,
      "netBuy": 89966301,
-     "buyRatio": 88.3
+     "buyRatio": 88.3,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 37,
@@ -2671,7 +5131,16 @@
      "sell": 53599100,
      "total": 195673130,
      "netBuy": 88474929,
-     "buyRatio": 72.6
+     "buyRatio": 72.6,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 38,
@@ -2690,7 +5159,16 @@
      "sell": 26454808,
      "total": 138426948,
      "netBuy": 85517332,
-     "buyRatio": 80.9
+     "buyRatio": 80.9,
+     "typeRank": 18,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 39,
@@ -2709,7 +5187,16 @@
      "sell": 159581172,
      "total": 399440289,
      "netBuy": 80277945,
-     "buyRatio": 60.0
+     "buyRatio": 60.0,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 40,
@@ -2728,7 +5215,16 @@
      "sell": 40998646,
      "total": 157793966,
      "netBuy": 75796674,
-     "buyRatio": 74.0
+     "buyRatio": 74.0,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 41,
@@ -2747,7 +5243,16 @@
      "sell": 183703449,
      "total": 442713339,
      "netBuy": 75306441,
-     "buyRatio": 58.5
+     "buyRatio": 58.5,
+     "typeRank": 21,
+     "prevRank": 12,
+     "prevSeibroRank": 31,
+     "prevNetBuy": 182226338,
+     "rankDelta": -9,
+     "isNewTop20": false,
+     "netDelta": -106919897,
+     "netDeltaPct": -58.7,
+     "compare": true
     },
     {
      "rank": 42,
@@ -2766,7 +5271,16 @@
      "sell": 81272485,
      "total": 236897384,
      "netBuy": 74352414,
-     "buyRatio": 65.7
+     "buyRatio": 65.7,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 43,
@@ -2785,7 +5299,16 @@
      "sell": 334899789,
      "total": 739191534,
      "netBuy": 69391956,
-     "buyRatio": 54.7
+     "buyRatio": 54.7,
+     "typeRank": 22,
+     "prevRank": 9,
+     "prevSeibroRank": 22,
+     "prevNetBuy": 273199668,
+     "rankDelta": -13,
+     "isNewTop20": false,
+     "netDelta": -203807712,
+     "netDeltaPct": -74.6,
+     "compare": true
     },
     {
      "rank": 44,
@@ -2804,7 +5327,16 @@
      "sell": 101333696,
      "total": 271045547,
      "netBuy": 68378155,
-     "buyRatio": 62.6
+     "buyRatio": 62.6,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 45,
@@ -2823,7 +5355,16 @@
      "sell": 690568959,
      "total": 1448737340,
      "netBuy": 67599422,
-     "buyRatio": 52.3
+     "buyRatio": 52.3,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 46,
@@ -2842,7 +5383,16 @@
      "sell": 6598953,
      "total": 80771225,
      "netBuy": 67573319,
-     "buyRatio": 91.8
+     "buyRatio": 91.8,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 47,
@@ -2861,7 +5411,16 @@
      "sell": 195643405,
      "total": 457529716,
      "netBuy": 66242906,
-     "buyRatio": 57.2
+     "buyRatio": 57.2,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 48,
@@ -2880,7 +5439,16 @@
      "sell": 170101391,
      "total": 402416915,
      "netBuy": 62214134,
-     "buyRatio": 57.7
+     "buyRatio": 57.7,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 49,
@@ -2899,7 +5467,16 @@
      "sell": 28579410,
      "total": 119041315,
      "netBuy": 61882495,
-     "buyRatio": 76.0
+     "buyRatio": 76.0,
+     "typeRank": 25,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 50,
@@ -2918,7 +5495,16 @@
      "sell": 808995499,
      "total": 1679715518,
      "netBuy": 61724519,
-     "buyRatio": 51.8
+     "buyRatio": 51.8,
+     "typeRank": 26,
+     "prevRank": 3,
+     "prevSeibroRank": 5,
+     "prevNetBuy": 615267986,
+     "rankDelta": -23,
+     "isNewTop20": false,
+     "netDelta": -553543467,
+     "netDeltaPct": -90.0,
+     "compare": true
     }
    ]
   },
@@ -2926,10 +5512,422 @@
    "start": "20260305",
    "end": "20261204",
    "range": "2026.03.05 ~ 2026.12.04",
-   "fetchedAt": "2026-12-07T10:45:04+09:00",
+   "short": "03.05~12.04",
+   "fetchedAt": "2026-12-07T12:42:29+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
+   "prev": {
+    "start": "20250605",
+    "end": "20260304",
+    "range": "2025.06.05 ~ 2026.03.04",
+    "short": "06.05~03.04",
+    "fetchedAt": "2026-12-07T12:42:29+09:00",
+    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
+    "count": 50,
+    "items": [
+     {
+      "isin": "US02079K3059",
+      "nameKo": "알파벳 A",
+      "type": "STOCK",
+      "rank": 1,
+      "netBuy": 2799436714
+     },
+     {
+      "isin": "US09175A2069",
+      "nameKo": "비트마인 이머전",
+      "type": "STOCK",
+      "rank": 2,
+      "netBuy": 1440831364
+     },
+     {
+      "isin": "US9229083632",
+      "nameKo": "뱅가드 S&P500 ETF",
+      "type": "ETF",
+      "rank": 3,
+      "netBuy": 1414954214
+     },
+     {
+      "isin": "US46138G6492",
+      "nameKo": "인베스코 나스닥100 ETF",
+      "type": "ETF",
+      "rank": 4,
+      "netBuy": 1266791182
+     },
+     {
+      "isin": "US1725731079",
+      "nameKo": "서클 인터넷",
+      "type": "STOCK",
+      "rank": 5,
+      "netBuy": 1081134167
+     },
+     {
+      "isin": "US46222L1089",
+      "nameKo": "아이온큐",
+      "type": "STOCK",
+      "rank": 6,
+      "netBuy": 1058825066
+     },
+     {
+      "isin": "US46436E7186",
+      "nameKo": "아이셰어즈 0-3개월 미 국채",
+      "type": "ETF",
+      "rank": 7,
+      "netBuy": 1018554112
+     },
+     {
+      "isin": "AU0000185993",
+      "nameKo": "아이린",
+      "type": "STOCK",
+      "rank": 8,
+      "netBuy": 1000935126
+     },
+     {
+      "isin": "US46090E1038",
+      "nameKo": "인베스코 QQQ 트러스트",
+      "type": "ETF",
+      "rank": 9,
+      "netBuy": 917832934
+     },
+     {
+      "isin": "US5949181045",
+      "nameKo": "마이크로소프트",
+      "type": "STOCK",
+      "rank": 10,
+      "netBuy": 690084987
+     },
+     {
+      "isin": "US69608A1088",
+      "nameKo": "팔란티어",
+      "type": "STOCK",
+      "rank": 11,
+      "netBuy": 642801615
+     },
+     {
+      "isin": "US26923Q5642",
+      "nameKo": "T-Rex 2X 롱 BMNR",
+      "type": "ETF",
+      "rank": 12,
+      "netBuy": 629589541
+     },
+     {
+      "isin": "US80004C2008",
+      "nameKo": "SNDSK CRP ORD WI",
+      "type": "STOCK",
+      "rank": 13,
+      "netBuy": 616083563
+     },
+     {
+      "isin": "US5951121038",
+      "nameKo": "마이크론",
+      "type": "STOCK",
+      "rank": 14,
+      "netBuy": 612223084
+     },
+     {
+      "isin": "US67066G1040",
+      "nameKo": "엔비디아",
+      "type": "STOCK",
+      "rank": 15,
+      "netBuy": 610529402
+     },
+     {
+      "isin": "US68389X1054",
+      "nameKo": "오라클",
+      "type": "STOCK",
+      "rank": 16,
+      "netBuy": 597444849
+     },
+     {
+      "isin": "US46654Q2030",
+      "nameKo": "JP모건 나스닥 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 17,
+      "netBuy": 585435187
+     },
+     {
+      "isin": "US78464A8541",
+      "nameKo": "SPDR 포트폴리오 S&P500",
+      "type": "ETF",
+      "rank": 18,
+      "netBuy": 569496202
+     },
+     {
+      "isin": "US46428Q1094",
+      "nameKo": "아이셰어즈 실버 트러스트",
+      "type": "ETF",
+      "rank": 19,
+      "netBuy": 489258287
+     },
+     {
+      "isin": "US78462F1030",
+      "nameKo": "SPDR S&P500 ETF 트러스트",
+      "type": "ETF",
+      "rank": 20,
+      "netBuy": 466907301
+     },
+     {
+      "isin": "US67079K1007",
+      "nameKo": "뉴스케일 파워",
+      "type": "STOCK",
+      "rank": 21,
+      "netBuy": 442682290
+     },
+     {
+      "isin": "US78433H6751",
+      "nameKo": "NEOS 나스닥100 하이인컴",
+      "type": "ETF",
+      "rank": 22,
+      "netBuy": 430354587
+     },
+     {
+      "isin": "US02079K1079",
+      "nameKo": "알파벳 C",
+      "type": "STOCK",
+      "rank": 23,
+      "netBuy": 429186975
+     },
+     {
+      "isin": "US92864M7983",
+      "nameKo": "VOLATILITY SHARES TRUST 2X ETHER ETF NEW",
+      "type": "ETF",
+      "rank": 24,
+      "netBuy": 417063634
+     },
+     {
+      "isin": "US64110L1061",
+      "nameKo": "넷플릭스",
+      "type": "STOCK",
+      "rank": 25,
+      "netBuy": 406797016
+     },
+     {
+      "isin": "US30303M1027",
+      "nameKo": "메타플랫폼스",
+      "type": "STOCK",
+      "rank": 26,
+      "netBuy": 399336950
+     },
+     {
+      "isin": "US74347R2067",
+      "nameKo": "프로셰어즈 울트라 QQQ",
+      "type": "ETF",
+      "rank": 27,
+      "netBuy": 399219989
+     },
+     {
+      "isin": "US25460G1123",
+      "nameKo": "DIREXION SEMICONDUCTOR BEAR 3X ETF",
+      "type": "ETF",
+      "rank": 28,
+      "netBuy": 386011546
+     },
+     {
+      "isin": "US78463V1070",
+      "nameKo": "SPDR 골드 셰어즈",
+      "type": "ETF",
+      "rank": 29,
+      "netBuy": 316591334
+     },
+     {
+      "isin": "US0231351067",
+      "nameKo": "아마존",
+      "type": "STOCK",
+      "rank": 30,
+      "netBuy": 308609075
+     },
+     {
+      "isin": "US74347G4405",
+      "nameKo": "PROSHARES BITCOIN STRATEGY ETF",
+      "type": "ETF",
+      "rank": 31,
+      "netBuy": 300479716
+     },
+     {
+      "isin": "US8085247976",
+      "nameKo": "찰스슈왑 US 디비던드 에쿼티",
+      "type": "ETF",
+      "rank": 32,
+      "netBuy": 280542920
+     },
+     {
+      "isin": "US26923N4622",
+      "nameKo": "T-Rex 2X Long MSTR Daily Target ETF",
+      "type": "ETF",
+      "rank": 33,
+      "netBuy": 280397986
+     },
+     {
+      "isin": "US91324P1021",
+      "nameKo": "UNITEDHEALTH GROUP INC",
+      "type": "STOCK",
+      "rank": 34,
+      "netBuy": 274178799
+     },
+     {
+      "isin": "US7731211089",
+      "nameKo": "ROCKET LAB CORPORATION COM USD0.0001",
+      "type": "STOCK",
+      "rank": 35,
+      "netBuy": 254876682
+     },
+     {
+      "isin": "US88636J5276",
+      "nameKo": "YIELDMAX ULTRA OPT INC STRTGY ETF",
+      "type": "ETF",
+      "rank": 36,
+      "netBuy": 251017737
+     },
+     {
+      "isin": "US88634T4931",
+      "nameKo": "TIDAL TRUST II YIELDMAX MSTR OPTION INCOME STRATEG",
+      "type": "ETF",
+      "rank": 37,
+      "netBuy": 249840595
+     },
+     {
+      "isin": "US88636R2307",
+      "nameKo": "DEFIANCE DAILY TARGET 2X LONG IONQ ETF",
+      "type": "ETF",
+      "rank": 38,
+      "netBuy": 243237188
+     },
+     {
+      "isin": "US3168411052",
+      "nameKo": "FIGMA INC",
+      "type": "STOCK",
+      "rank": 39,
+      "netBuy": 230619517
+     },
+     {
+      "isin": "US46143U4922",
+      "nameKo": "TRADR 2X LONG SMR DAILY ETF",
+      "type": "ETF",
+      "rank": 40,
+      "netBuy": 222923497
+     },
+     {
+      "isin": "US88636W6509",
+      "nameKo": "디파이언스 2X 롱 IREN",
+      "type": "ETF",
+      "rank": 41,
+      "netBuy": 222398281
+     },
+     {
+      "isin": "US11135F1012",
+      "nameKo": "브로드컴",
+      "type": "STOCK",
+      "rank": 42,
+      "netBuy": 213157724
+     },
+     {
+      "isin": "US55024U1097",
+      "nameKo": "LUMENTUM HOLDINGS INC SOFF 39520207144 US46612J5074",
+      "type": "STOCK",
+      "rank": 43,
+      "netBuy": 208185114
+     },
+     {
+      "isin": "US92189F6768",
+      "nameKo": "반에크 반도체",
+      "type": "ETF",
+      "rank": 44,
+      "netBuy": 197859840
+     },
+     {
+      "isin": "US00217D1000",
+      "nameKo": "AST SPACEMOBILE INC CL A",
+      "type": "STOCK",
+      "rank": 45,
+      "netBuy": 192477487
+     },
+     {
+      "isin": "US25461A8669",
+      "nameKo": "DIREXION DAILY MSFT BULL 1 5X ETF",
+      "type": "ETF",
+      "rank": 46,
+      "netBuy": 191421289
+     },
+     {
+      "isin": "US88636R5110",
+      "nameKo": "DEFIANCE DAILY TARGET 2X LONG ORCL ETF",
+      "type": "ETF",
+      "rank": 47,
+      "netBuy": 184150032
+     },
+     {
+      "isin": "US25461A4452",
+      "nameKo": "DIREXION DAILY PLTR BULL 2X SHARES",
+      "type": "ETF",
+      "rank": 48,
+      "netBuy": 176437894
+     },
+     {
+      "isin": "US7707001027",
+      "nameKo": "ROBINHOOD MARKETS INC",
+      "type": "STOCK",
+      "rank": 49,
+      "netBuy": 171771676
+     },
+     {
+      "isin": "US08862E1091",
+      "nameKo": "BEYOND MEAT INC",
+      "type": "STOCK",
+      "rank": 50,
+      "netBuy": 170653723
+     }
+    ]
+   },
+   "summary": {
+    "stock": 9663603526,
+    "stockCount": 20,
+    "etf": 18216851453,
+    "etfCount": 20,
+    "stockPrev": 14109774965,
+    "etfPrev": 10913576192,
+    "stockChange": -31.5,
+    "etfChange": 66.9,
+    "total": 27880454979,
+    "totalPrev": 25023351157,
+    "totalChange": 11.4,
+    "totalChangeAmt": 2857103822,
+    "etfGroups": [
+     {
+      "label": "레버리지·인버스",
+      "netBuy": 8603877420,
+      "count": 6,
+      "pct": 47.2
+     },
+     {
+      "label": "지수 추종",
+      "netBuy": 6016505940,
+      "count": 7,
+      "pct": 33.0
+     },
+     {
+      "label": "배당·인컴",
+      "netBuy": 1983188266,
+      "count": 3,
+      "pct": 10.9
+     },
+     {
+      "label": "단기채",
+      "netBuy": 572761401,
+      "count": 1,
+      "pct": 3.1
+     },
+     {
+      "label": "테마 집중",
+      "netBuy": 1040518426,
+      "count": 3,
+      "pct": 5.7
+     }
+    ],
+    "newCount": 23,
+    "newStock": 13,
+    "newEtf": 10,
+    "compare": true
+   },
    "items": [
     {
      "rank": 1,
@@ -2948,7 +5946,16 @@
      "sell": 36946997212,
      "total": 78971848891,
      "netBuy": 5077854468,
-     "buyRatio": 53.2
+     "buyRatio": 53.2,
+     "typeRank": 1,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 2,
@@ -2959,7 +5966,7 @@
      "ticker": "SPCX",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "팰컨·스타십 비상장 A주, 발사 시장 지배력",
+     "strategy": "팰컨·스타십·스타링크, 2026.06 나스닥 상장 우주·위성 선도주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -2967,7 +5974,16 @@
      "sell": 1353121829,
      "total": 6124448504,
      "netBuy": 3418204847,
-     "buyRatio": 77.9
+     "buyRatio": 77.9,
+     "typeRank": 1,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 3,
@@ -2986,7 +6002,16 @@
      "sell": 326990435,
      "total": 2500161663,
      "netBuy": 1846180793,
-     "buyRatio": 86.9
+     "buyRatio": 86.9,
+     "typeRank": 2,
+     "prevRank": 2,
+     "prevSeibroRank": 4,
+     "prevNetBuy": 1266791182,
+     "rankDelta": 0,
+     "isNewTop20": false,
+     "netDelta": 579389611,
+     "netDeltaPct": 45.7,
+     "compare": true
     },
     {
      "rank": 4,
@@ -3005,7 +6030,16 @@
      "sell": 457105623,
      "total": 2724591466,
      "netBuy": 1810380221,
-     "buyRatio": 83.2
+     "buyRatio": 83.2,
+     "typeRank": 3,
+     "prevRank": 12,
+     "prevSeibroRank": 27,
+     "prevNetBuy": 399219989,
+     "rankDelta": 9,
+     "isNewTop20": false,
+     "netDelta": 1411160232,
+     "netDeltaPct": 353.5,
+     "compare": true
     },
     {
      "rank": 5,
@@ -3024,7 +6058,16 @@
      "sell": 2624689856,
      "total": 6759015497,
      "netBuy": 1509635786,
-     "buyRatio": 61.2
+     "buyRatio": 61.2,
+     "typeRank": 2,
+     "prevRank": 1,
+     "prevSeibroRank": 1,
+     "prevNetBuy": 2799436714,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": -1289800928,
+     "netDeltaPct": -46.1,
+     "compare": true
     },
     {
      "rank": 6,
@@ -3043,7 +6086,16 @@
      "sell": 476707157,
      "total": 2366851286,
      "netBuy": 1413436973,
-     "buyRatio": 79.9
+     "buyRatio": 79.9,
+     "typeRank": 4,
+     "prevRank": 1,
+     "prevSeibroRank": 3,
+     "prevNetBuy": 1414954214,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": -1517241,
+     "netDeltaPct": -0.1,
+     "compare": true
     },
     {
      "rank": 7,
@@ -3062,7 +6114,16 @@
      "sell": 731267001,
      "total": 2594159935,
      "netBuy": 1131625933,
-     "buyRatio": 71.8
+     "buyRatio": 71.8,
+     "typeRank": 5,
+     "prevRank": 4,
+     "prevSeibroRank": 9,
+     "prevNetBuy": 917832934,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": 213792999,
+     "netDeltaPct": 23.3,
+     "compare": true
     },
     {
      "rank": 8,
@@ -3081,7 +6142,16 @@
      "sell": 830148034,
      "total": 2513353816,
      "netBuy": 853057748,
-     "buyRatio": 67.0
+     "buyRatio": 67.0,
+     "typeRank": 6,
+     "prevRank": 16,
+     "prevSeibroRank": 32,
+     "prevNetBuy": 280542920,
+     "rankDelta": 10,
+     "isNewTop20": false,
+     "netDelta": 572514828,
+     "netDeltaPct": 204.1,
+     "compare": true
     },
     {
      "rank": 9,
@@ -3100,7 +6170,16 @@
      "sell": 1670122465,
      "total": 4033304297,
      "netBuy": 693059368,
-     "buyRatio": 58.6
+     "buyRatio": 58.6,
+     "typeRank": 7,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 10,
@@ -3119,7 +6198,16 @@
      "sell": 287534963,
      "total": 1268104350,
      "netBuy": 693034425,
-     "buyRatio": 77.3
+     "buyRatio": 77.3,
+     "typeRank": 8,
+     "prevRank": 6,
+     "prevSeibroRank": 17,
+     "prevNetBuy": 585435187,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": 107599238,
+     "netDeltaPct": 18.4,
+     "compare": true
     },
     {
      "rank": 11,
@@ -3138,7 +6226,16 @@
      "sell": 995902098,
      "total": 2668796700,
      "netBuy": 676992505,
-     "buyRatio": 62.7
+     "buyRatio": 62.7,
+     "typeRank": 9,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 12,
@@ -3157,7 +6254,16 @@
      "sell": 1365331960,
      "total": 3404499048,
      "netBuy": 673835127,
-     "buyRatio": 59.9
+     "buyRatio": 59.9,
+     "typeRank": 3,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 13,
@@ -3176,7 +6282,16 @@
      "sell": 1645712858,
      "total": 3864187116,
      "netBuy": 572761401,
-     "buyRatio": 57.4
+     "buyRatio": 57.4,
+     "typeRank": 10,
+     "prevRank": 3,
+     "prevSeibroRank": 7,
+     "prevNetBuy": 1018554112,
+     "rankDelta": -7,
+     "isNewTop20": false,
+     "netDelta": -445792711,
+     "netDeltaPct": -43.8,
+     "compare": true
     },
     {
      "rank": 14,
@@ -3195,7 +6310,16 @@
      "sell": 1089185466,
      "total": 2741621402,
      "netBuy": 563250470,
-     "buyRatio": 60.3
+     "buyRatio": 60.3,
+     "typeRank": 4,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 15,
@@ -3214,7 +6338,16 @@
      "sell": 3188743608,
      "total": 6918420662,
      "netBuy": 540933447,
-     "buyRatio": 53.9
+     "buyRatio": 53.9,
+     "typeRank": 11,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 16,
@@ -3233,7 +6366,16 @@
      "sell": 142134442,
      "total": 766725516,
      "netBuy": 482456632,
-     "buyRatio": 81.5
+     "buyRatio": 81.5,
+     "typeRank": 12,
+     "prevRank": 7,
+     "prevSeibroRank": 18,
+     "prevNetBuy": 569496202,
+     "rankDelta": -5,
+     "isNewTop20": false,
+     "netDelta": -87039570,
+     "netDeltaPct": -15.3,
+     "compare": true
     },
     {
      "rank": 17,
@@ -3252,7 +6394,16 @@
      "sell": 1573012333,
      "total": 3624489981,
      "netBuy": 478465315,
-     "buyRatio": 56.6
+     "buyRatio": 56.6,
+     "typeRank": 13,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 18,
@@ -3271,7 +6422,16 @@
      "sell": 189082702,
      "total": 815261497,
      "netBuy": 437096093,
-     "buyRatio": 76.8
+     "buyRatio": 76.8,
+     "typeRank": 14,
+     "prevRank": 10,
+     "prevSeibroRank": 22,
+     "prevNetBuy": 430354587,
+     "rankDelta": -4,
+     "isNewTop20": false,
+     "netDelta": 6741506,
+     "netDeltaPct": 1.6,
+     "compare": true
     },
     {
      "rank": 19,
@@ -3282,7 +6442,7 @@
      "ticker": "ANT",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "클로드 개발사 비상장 A주, 국내 수탁 보관분",
+     "strategy": "클로드 AI 개발사, 2026.11 나스닥 상장 대형 AI주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -3290,7 +6450,16 @@
      "sell": 93122825,
      "total": 595248523,
      "netBuy": 409002873,
-     "buyRatio": 84.4
+     "buyRatio": 84.4,
+     "typeRank": 5,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 20,
@@ -3309,7 +6478,16 @@
      "sell": 5837147128,
      "total": 12060299578,
      "netBuy": 386005323,
-     "buyRatio": 51.6
+     "buyRatio": 51.6,
+     "typeRank": 6,
+     "prevRank": 9,
+     "prevSeibroRank": 14,
+     "prevNetBuy": 612223084,
+     "rankDelta": 3,
+     "isNewTop20": false,
+     "netDelta": -226217761,
+     "netDeltaPct": -37.0,
+     "compare": true
     },
     {
      "rank": 21,
@@ -3328,7 +6506,16 @@
      "sell": 3313446441,
      "total": 6991727087,
      "netBuy": 364834205,
-     "buyRatio": 52.6
+     "buyRatio": 52.6,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 22,
@@ -3347,7 +6534,16 @@
      "sell": 2351853639,
      "total": 5045600202,
      "netBuy": 341892924,
-     "buyRatio": 53.4
+     "buyRatio": 53.4,
+     "typeRank": 7,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 23,
@@ -3366,7 +6562,16 @@
      "sell": 329337406,
      "total": 990084576,
      "netBuy": 331409764,
-     "buyRatio": 66.7
+     "buyRatio": 66.7,
+     "typeRank": 16,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 24,
@@ -3385,7 +6590,16 @@
      "sell": 184857547,
      "total": 699972245,
      "netBuy": 330257150,
-     "buyRatio": 73.6
+     "buyRatio": 73.6,
+     "typeRank": 8,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 25,
@@ -3404,7 +6618,16 @@
      "sell": 517997169,
      "total": 1318669311,
      "netBuy": 282674973,
-     "buyRatio": 60.7
+     "buyRatio": 60.7,
+     "typeRank": 9,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 26,
@@ -3423,7 +6646,16 @@
      "sell": 939754187,
      "total": 2152185020,
      "netBuy": 272676645,
-     "buyRatio": 56.3
+     "buyRatio": 56.3,
+     "typeRank": 10,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 27,
@@ -3442,7 +6674,16 @@
      "sell": 486231389,
      "total": 1230875939,
      "netBuy": 258413161,
-     "buyRatio": 60.5
+     "buyRatio": 60.5,
+     "typeRank": 17,
+     "prevRank": 9,
+     "prevSeibroRank": 20,
+     "prevNetBuy": 466907301,
+     "rankDelta": -8,
+     "isNewTop20": false,
+     "netDelta": -208494140,
+     "netDeltaPct": -44.7,
+     "compare": true
     },
     {
      "rank": 28,
@@ -3453,7 +6694,7 @@
      "ticker": "NASA",
      "type": "ETF",
      "etfType": "테마 집중",
-     "strategy": "우주·위성 밸류체인, 스페이스X 상장 전 대안",
+     "strategy": "우주·위성 밸류체인(스타링크·발사체·위성통신) 분산 투자",
      "issuer": "Tema",
      "officialUrl": "https://www.temaetfs.com/nasa",
      "cataloged": true,
@@ -3461,7 +6702,16 @@
      "sell": 218773847,
      "total": 647344182,
      "netBuy": 209796488,
-     "buyRatio": 66.2
+     "buyRatio": 66.2,
+     "typeRank": 18,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 29,
@@ -3480,7 +6730,16 @@
      "sell": 469679285,
      "total": 1149006638,
      "netBuy": 209648068,
-     "buyRatio": 59.1
+     "buyRatio": 59.1,
+     "typeRank": 11,
+     "prevRank": 13,
+     "prevSeibroRank": 23,
+     "prevNetBuy": 429186975,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": -219538907,
+     "netDeltaPct": -51.2,
+     "compare": true
     },
     {
      "rank": 30,
@@ -3499,7 +6758,16 @@
      "sell": 1012626731,
      "total": 2218492573,
      "netBuy": 193239111,
-     "buyRatio": 54.4
+     "buyRatio": 54.4,
+     "typeRank": 12,
+     "prevRank": 3,
+     "prevSeibroRank": 5,
+     "prevNetBuy": 1081134167,
+     "rankDelta": -9,
+     "isNewTop20": false,
+     "netDelta": -887895056,
+     "netDeltaPct": -82.1,
+     "compare": true
     },
     {
      "rank": 31,
@@ -3518,7 +6786,16 @@
      "sell": 93560871,
      "total": 378454822,
      "netBuy": 191333080,
-     "buyRatio": 75.3
+     "buyRatio": 75.3,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 32,
@@ -3537,7 +6814,16 @@
      "sell": 1147690822,
      "total": 2474285275,
      "netBuy": 178903632,
-     "buyRatio": 53.6
+     "buyRatio": 53.6,
+     "typeRank": 13,
+     "prevRank": 5,
+     "prevSeibroRank": 8,
+     "prevNetBuy": 1000935126,
+     "rankDelta": -8,
+     "isNewTop20": false,
+     "netDelta": -822031494,
+     "netDeltaPct": -82.1,
+     "compare": true
     },
     {
      "rank": 33,
@@ -3556,7 +6842,16 @@
      "sell": 432851521,
      "total": 1019432475,
      "netBuy": 153729433,
-     "buyRatio": 57.5
+     "buyRatio": 57.5,
+     "typeRank": 20,
+     "prevRank": 23,
+     "prevSeibroRank": 44,
+     "prevNetBuy": 197859840,
+     "rankDelta": 3,
+     "isNewTop20": true,
+     "netDelta": -44130407,
+     "netDeltaPct": -22.3,
+     "compare": true
     },
     {
      "rank": 34,
@@ -3575,7 +6870,16 @@
      "sell": 55559339,
      "total": 264074524,
      "netBuy": 152955846,
-     "buyRatio": 79.0
+     "buyRatio": 79.0,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 35,
@@ -3594,7 +6898,16 @@
      "sell": 192352250,
      "total": 528139958,
      "netBuy": 143435457,
-     "buyRatio": 63.6
+     "buyRatio": 63.6,
+     "typeRank": 14,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 36,
@@ -3613,7 +6926,16 @@
      "sell": 478429309,
      "total": 1094036360,
      "netBuy": 137177741,
-     "buyRatio": 56.3
+     "buyRatio": 56.3,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 37,
@@ -3632,7 +6954,16 @@
      "sell": 520828581,
      "total": 1175013594,
      "netBuy": 133356433,
-     "buyRatio": 55.7
+     "buyRatio": 55.7,
+     "typeRank": 15,
+     "prevRank": 12,
+     "prevSeibroRank": 21,
+     "prevNetBuy": 442682290,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": -309325857,
+     "netDeltaPct": -69.9,
+     "compare": true
     },
     {
      "rank": 38,
@@ -3651,7 +6982,16 @@
      "sell": 408981887,
      "total": 949498026,
      "netBuy": 131534253,
-     "buyRatio": 56.9
+     "buyRatio": 56.9,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 39,
@@ -3670,7 +7010,16 @@
      "sell": 443959228,
      "total": 1018842807,
      "netBuy": 130924350,
-     "buyRatio": 56.4
+     "buyRatio": 56.4,
+     "typeRank": 16,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 40,
@@ -3689,7 +7038,16 @@
      "sell": 332305789,
      "total": 791136544,
      "netBuy": 126524965,
-     "buyRatio": 58.0
+     "buyRatio": 58.0,
+     "typeRank": 17,
+     "prevRank": 2,
+     "prevSeibroRank": 2,
+     "prevNetBuy": 1440831364,
+     "rankDelta": -15,
+     "isNewTop20": false,
+     "netDelta": -1314306399,
+     "netDeltaPct": -91.2,
+     "compare": true
     },
     {
      "rank": 41,
@@ -3708,7 +7066,16 @@
      "sell": 160940924,
      "total": 446727404,
      "netBuy": 124845556,
-     "buyRatio": 64.0
+     "buyRatio": 64.0,
+     "typeRank": 18,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 42,
@@ -3727,7 +7094,16 @@
      "sell": 589971759,
      "total": 1299541473,
      "netBuy": 119597955,
-     "buyRatio": 54.6
+     "buyRatio": 54.6,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 43,
@@ -3746,7 +7122,16 @@
      "sell": 218075417,
      "total": 552233686,
      "netBuy": 116082851,
-     "buyRatio": 60.5
+     "buyRatio": 60.5,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 44,
@@ -3765,7 +7150,16 @@
      "sell": 359395077,
      "total": 834482035,
      "netBuy": 115691881,
-     "buyRatio": 56.9
+     "buyRatio": 56.9,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 45,
@@ -3784,7 +7178,16 @@
      "sell": 49767115,
      "total": 214575852,
      "netBuy": 115041623,
-     "buyRatio": 76.8
+     "buyRatio": 76.8,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 46,
@@ -3803,7 +7206,16 @@
      "sell": 1102607769,
      "total": 2319451513,
      "netBuy": 114235974,
-     "buyRatio": 52.5
+     "buyRatio": 52.5,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 47,
@@ -3814,7 +7226,7 @@
      "ticker": "SPCH",
      "type": "ETF",
      "etfType": "2x 레버리지",
-     "strategy": "스페이스X 하루 2배, 비상장 노출 대안",
+     "strategy": "스페이스X(SPCX) 하루 2배 레버리지 추종",
      "issuer": "Leverage Shares",
      "officialUrl": "https://leverageshares.com/us/",
      "cataloged": true,
@@ -3822,7 +7234,16 @@
      "sell": 111686584,
      "total": 336770100,
      "netBuy": 113396932,
-     "buyRatio": 66.8
+     "buyRatio": 66.8,
+     "typeRank": 25,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 48,
@@ -3841,7 +7262,16 @@
      "sell": 202955722,
      "total": 513104066,
      "netBuy": 107192622,
-     "buyRatio": 60.4
+     "buyRatio": 60.4,
+     "typeRank": 26,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 49,
@@ -3860,7 +7290,16 @@
      "sell": 1678485612,
      "total": 3462438405,
      "netBuy": 105467180,
-     "buyRatio": 51.5
+     "buyRatio": 51.5,
+     "typeRank": 23,
+     "prevRank": 4,
+     "prevSeibroRank": 6,
+     "prevNetBuy": 1058825066,
+     "rankDelta": -19,
+     "isNewTop20": false,
+     "netDelta": -953357886,
+     "netDeltaPct": -90.0,
+     "compare": true
     },
     {
      "rank": 50,
@@ -3879,7 +7318,16 @@
      "sell": 586087459,
      "total": 1267565792,
      "netBuy": 95390874,
-     "buyRatio": 53.8
+     "buyRatio": 53.8,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     }
    ]
   },
@@ -3887,10 +7335,422 @@
    "start": "20251205",
    "end": "20261204",
    "range": "2025.12.05 ~ 2026.12.04",
-   "fetchedAt": "2026-12-07T10:46:08+09:00",
+   "short": "12.05~12.04",
+   "fetchedAt": "2026-12-07T12:45:18+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
+   "prev": {
+    "start": "20241205",
+    "end": "20251204",
+    "range": "2024.12.05 ~ 2025.12.04",
+    "short": "12.05~12.04",
+    "fetchedAt": "2026-12-07T12:45:18+09:00",
+    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
+    "count": 50,
+    "items": [
+     {
+      "isin": "US02079K3059",
+      "nameKo": "알파벳 A",
+      "type": "STOCK",
+      "rank": 1,
+      "netBuy": 1864383569
+     },
+     {
+      "isin": "US9229083632",
+      "nameKo": "뱅가드 S&P500 ETF",
+      "type": "ETF",
+      "rank": 2,
+      "netBuy": 1388457928
+     },
+     {
+      "isin": "US88160R1014",
+      "nameKo": "테슬라",
+      "type": "STOCK",
+      "rank": 3,
+      "netBuy": 1375902675
+     },
+     {
+      "isin": "US09175A2069",
+      "nameKo": "비트마인 이머전",
+      "type": "STOCK",
+      "rank": 4,
+      "netBuy": 1309823550
+     },
+     {
+      "isin": "US69608A1088",
+      "nameKo": "팔란티어",
+      "type": "STOCK",
+      "rank": 5,
+      "netBuy": 1289247695
+     },
+     {
+      "isin": "US30303M1027",
+      "nameKo": "메타플랫폼스",
+      "type": "STOCK",
+      "rank": 6,
+      "netBuy": 1050705071
+     },
+     {
+      "isin": "US46090E1038",
+      "nameKo": "인베스코 QQQ 트러스트",
+      "type": "ETF",
+      "rank": 7,
+      "netBuy": 1026038071
+     },
+     {
+      "isin": "US46138G6492",
+      "nameKo": "인베스코 나스닥100 ETF",
+      "type": "ETF",
+      "rank": 8,
+      "netBuy": 1025964260
+     },
+     {
+      "isin": "US1725731079",
+      "nameKo": "서클 인터넷",
+      "type": "STOCK",
+      "rank": 9,
+      "netBuy": 997680581
+     },
+     {
+      "isin": "US46436E7186",
+      "nameKo": "아이셰어즈 0-3개월 미 국채",
+      "type": "ETF",
+      "rank": 10,
+      "netBuy": 964689550
+     },
+     {
+      "isin": "AU0000185993",
+      "nameKo": "아이린",
+      "type": "STOCK",
+      "rank": 11,
+      "netBuy": 919993309
+     },
+     {
+      "isin": "US8085247976",
+      "nameKo": "찰스슈왑 US 디비던드 에쿼티",
+      "type": "ETF",
+      "rank": 12,
+      "netBuy": 916251891
+     },
+     {
+      "isin": "US25460G2865",
+      "nameKo": "DIREXION DAILY TSLA BULL 2X SHARES",
+      "type": "ETF",
+      "rank": 13,
+      "netBuy": 756284584
+     },
+     {
+      "isin": "US91324P1021",
+      "nameKo": "UNITEDHEALTH GROUP INC",
+      "type": "STOCK",
+      "rank": 14,
+      "netBuy": 726837309
+     },
+     {
+      "isin": "US46654Q2030",
+      "nameKo": "JP모건 나스닥 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 15,
+      "netBuy": 593746487
+     },
+     {
+      "isin": "US88634T4931",
+      "nameKo": "TIDAL TRUST II YIELDMAX MSTR OPTION INCOME STRATEG",
+      "type": "ETF",
+      "rank": 16,
+      "netBuy": 575308915
+     },
+     {
+      "isin": "US68389X1054",
+      "nameKo": "오라클",
+      "type": "STOCK",
+      "rank": 17,
+      "netBuy": 491012627
+     },
+     {
+      "isin": "US78462F1030",
+      "nameKo": "SPDR S&P500 ETF 트러스트",
+      "type": "ETF",
+      "rank": 18,
+      "netBuy": 484481718
+     },
+     {
+      "isin": "US26923Q5642",
+      "nameKo": "T-Rex 2X 롱 BMNR",
+      "type": "ETF",
+      "rank": 19,
+      "netBuy": 481428735
+     },
+     {
+      "isin": "US11135F1012",
+      "nameKo": "브로드컴",
+      "type": "STOCK",
+      "rank": 20,
+      "netBuy": 466124445
+     },
+     {
+      "isin": "US78464A8541",
+      "nameKo": "SPDR 포트폴리오 S&P500",
+      "type": "ETF",
+      "rank": 21,
+      "netBuy": 457235759
+     },
+     {
+      "isin": "US88634T8247",
+      "nameKo": "TD YILDMX CN ETF",
+      "type": "ETF",
+      "rank": 22,
+      "netBuy": 422715119
+     },
+     {
+      "isin": "US26923N4622",
+      "nameKo": "T-Rex 2X Long MSTR Daily Target ETF",
+      "type": "ETF",
+      "rank": 23,
+      "netBuy": 420577298
+     },
+     {
+      "isin": "US25460G1123",
+      "nameKo": "DIREXION SEMICONDUCTOR BEAR 3X ETF",
+      "type": "ETF",
+      "rank": 24,
+      "netBuy": 383180854
+     },
+     {
+      "isin": "US67066G1040",
+      "nameKo": "엔비디아",
+      "type": "STOCK",
+      "rank": 25,
+      "netBuy": 375727765
+     },
+     {
+      "isin": "US92864M4006",
+      "nameKo": "2X ETHER ETF",
+      "type": "ETF",
+      "rank": 26,
+      "netBuy": 353692524
+     },
+     {
+      "isin": "US74347R2067",
+      "nameKo": "프로셰어즈 울트라 QQQ",
+      "type": "ETF",
+      "rank": 27,
+      "netBuy": 343832795
+     },
+     {
+      "isin": "US75629V1044",
+      "nameKo": "RECURSION PHARMACEUTICALS INC",
+      "type": "STOCK",
+      "rank": 28,
+      "netBuy": 305168302
+     },
+     {
+      "isin": "US92864M7983",
+      "nameKo": "VOLATILITY SHARES TRUST 2X ETHER ETF NEW",
+      "type": "ETF",
+      "rank": 29,
+      "netBuy": 304967518
+     },
+     {
+      "isin": "US74347G4405",
+      "nameKo": "PROSHARES BITCOIN STRATEGY ETF",
+      "type": "ETF",
+      "rank": 30,
+      "netBuy": 300155719
+     },
+     {
+      "isin": "US7707001027",
+      "nameKo": "ROBINHOOD MARKETS INC",
+      "type": "STOCK",
+      "rank": 31,
+      "netBuy": 294703151
+     },
+     {
+      "isin": "US25461A8099",
+      "nameKo": "DIREXION DAILY META BULL 2X SHARES",
+      "type": "ETF",
+      "rank": 32,
+      "netBuy": 281075133
+     },
+     {
+      "isin": "US88023B1035",
+      "nameKo": "Tempus AI Inc",
+      "type": "STOCK",
+      "rank": 33,
+      "netBuy": 279259804
+     },
+     {
+      "isin": "US88636J5276",
+      "nameKo": "YIELDMAX ULTRA OPT INC STRTGY ETF",
+      "type": "ETF",
+      "rank": 34,
+      "netBuy": 277392295
+     },
+     {
+      "isin": "US7731211089",
+      "nameKo": "ROCKET LAB CORPORATION COM USD0.0001",
+      "type": "STOCK",
+      "rank": 35,
+      "netBuy": 262651092
+     },
+     {
+      "isin": "US02079K1079",
+      "nameKo": "알파벳 C",
+      "type": "STOCK",
+      "rank": 36,
+      "netBuy": 255596734
+     },
+     {
+      "isin": "US78433H6751",
+      "nameKo": "NEOS 나스닥100 하이인컴",
+      "type": "ETF",
+      "rank": 37,
+      "netBuy": 250065625
+     },
+     {
+      "isin": "US3168411052",
+      "nameKo": "FIGMA INC",
+      "type": "STOCK",
+      "rank": 38,
+      "netBuy": 235701011
+     },
+     {
+      "isin": "US78463V1070",
+      "nameKo": "SPDR 골드 셰어즈",
+      "type": "ETF",
+      "rank": 39,
+      "netBuy": 223898777
+     },
+     {
+      "isin": "US46143U4922",
+      "nameKo": "TRADR 2X LONG SMR DAILY ETF",
+      "type": "ETF",
+      "rank": 40,
+      "netBuy": 222923497
+     },
+     {
+      "isin": "US21873S1087",
+      "nameKo": "코어위브",
+      "type": "STOCK",
+      "rank": 41,
+      "netBuy": 221522395
+     },
+     {
+      "isin": "US19260Q1076",
+      "nameKo": "코인베이스",
+      "type": "STOCK",
+      "rank": 42,
+      "netBuy": 219238866
+     },
+     {
+      "isin": "VGG794831062",
+      "nameKo": "SEALSQ CR WI ORD",
+      "type": "STOCK",
+      "rank": 43,
+      "netBuy": 218473384
+     },
+     {
+      "isin": "US88636J4444",
+      "nameKo": "TIDAL TRUST II YIELDMAX TSLA OPTION INCOME STRATEG",
+      "type": "ETF",
+      "rank": 44,
+      "netBuy": 210246135
+     },
+     {
+      "isin": "US46641Q3323",
+      "nameKo": "JP모건 에쿼티 프리미엄 인컴",
+      "type": "ETF",
+      "rank": 45,
+      "netBuy": 204000188
+     },
+     {
+      "isin": "US67079K1007",
+      "nameKo": "뉴스케일 파워",
+      "type": "STOCK",
+      "rank": 46,
+      "netBuy": 196525046
+     },
+     {
+      "isin": "US64110L1061",
+      "nameKo": "넷플릭스",
+      "type": "STOCK",
+      "rank": 47,
+      "netBuy": 188514755
+     },
+     {
+      "isin": "US88634T7744",
+      "nameKo": "YIELDMAX NVDA OPTION INCOME STRATEGY ETF",
+      "type": "ETF",
+      "rank": 48,
+      "netBuy": 178421909
+     },
+     {
+      "isin": "US08862E1091",
+      "nameKo": "BEYOND MEAT INC",
+      "type": "STOCK",
+      "rank": 49,
+      "netBuy": 175449662
+     },
+     {
+      "isin": "US46222L1089",
+      "nameKo": "아이온큐",
+      "type": "STOCK",
+      "rank": 50,
+      "netBuy": 168626626
+     }
+    ]
+   },
+   "summary": {
+    "stock": 12972375307,
+    "stockCount": 20,
+    "etf": 20653823810,
+    "etfCount": 20,
+    "stockPrev": 13159753335,
+    "etfPrev": 11757477153,
+    "stockChange": -1.4,
+    "etfChange": 75.7,
+    "total": 33626199117,
+    "totalPrev": 24917230488,
+    "totalChange": 35.0,
+    "totalChangeAmt": 8708968629,
+    "etfGroups": [
+     {
+      "label": "레버리지·인버스",
+      "netBuy": 8002386672,
+      "count": 7,
+      "pct": 38.7
+     },
+     {
+      "label": "지수 추종",
+      "netBuy": 8082622092,
+      "count": 7,
+      "pct": 39.1
+     },
+     {
+      "label": "배당·인컴",
+      "netBuy": 2712743803,
+      "count": 3,
+      "pct": 13.1
+     },
+     {
+      "label": "단기채",
+      "netBuy": 934202124,
+      "count": 1,
+      "pct": 4.5
+     },
+     {
+      "label": "테마 집중",
+      "netBuy": 921869119,
+      "count": 2,
+      "pct": 4.5
+     }
+    ],
+    "newCount": 24,
+    "newStock": 14,
+    "newEtf": 10,
+    "compare": true
+   },
    "items": [
     {
      "rank": 1,
@@ -3909,7 +7769,16 @@
      "sell": 46727621025,
      "total": 97222412075,
      "netBuy": 3767170024,
-     "buyRatio": 51.9
+     "buyRatio": 51.9,
+     "typeRank": 1,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 2,
@@ -3920,7 +7789,7 @@
      "ticker": "SPCX",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "팰컨·스타십 비상장 A주, 발사 시장 지배력",
+     "strategy": "팰컨·스타십·스타링크, 2026.06 나스닥 상장 우주·위성 선도주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -3928,7 +7797,16 @@
      "sell": 1353121829,
      "total": 6124448504,
      "netBuy": 3418204847,
-     "buyRatio": 77.9
+     "buyRatio": 77.9,
+     "typeRank": 1,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 3,
@@ -3947,7 +7825,16 @@
      "sell": 3783754550,
      "total": 10433280079,
      "netBuy": 2865770979,
-     "buyRatio": 63.7
+     "buyRatio": 63.7,
+     "typeRank": 2,
+     "prevRank": 1,
+     "prevSeibroRank": 1,
+     "prevNetBuy": 1864383569,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": 1001387410,
+     "netDeltaPct": 53.7,
+     "compare": true
     },
     {
      "rank": 4,
@@ -3966,7 +7853,16 @@
      "sell": 471170012,
      "total": 3318763260,
      "netBuy": 2376423236,
-     "buyRatio": 85.8
+     "buyRatio": 85.8,
+     "typeRank": 2,
+     "prevRank": 3,
+     "prevSeibroRank": 8,
+     "prevNetBuy": 1025964260,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": 1350458976,
+     "netDeltaPct": 131.6,
+     "compare": true
     },
     {
      "rank": 5,
@@ -3985,7 +7881,16 @@
      "sell": 699501709,
      "total": 3522010143,
      "netBuy": 2123006725,
-     "buyRatio": 80.1
+     "buyRatio": 80.1,
+     "typeRank": 3,
+     "prevRank": 1,
+     "prevSeibroRank": 2,
+     "prevNetBuy": 1388457928,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": 734548797,
+     "netDeltaPct": 52.9,
+     "compare": true
     },
     {
      "rank": 6,
@@ -4004,7 +7909,16 @@
      "sell": 638836875,
      "total": 3295401192,
      "netBuy": 2017727441,
-     "buyRatio": 80.6
+     "buyRatio": 80.6,
+     "typeRank": 4,
+     "prevRank": 16,
+     "prevSeibroRank": 27,
+     "prevNetBuy": 343832795,
+     "rankDelta": 12,
+     "isNewTop20": false,
+     "netDelta": 1673894646,
+     "netDeltaPct": 486.8,
+     "compare": true
     },
     {
      "rank": 7,
@@ -4023,7 +7937,16 @@
      "sell": 1354105740,
      "total": 4105909786,
      "netBuy": 1397698307,
-     "buyRatio": 67.0
+     "buyRatio": 67.0,
+     "typeRank": 5,
+     "prevRank": 2,
+     "prevSeibroRank": 7,
+     "prevNetBuy": 1026038071,
+     "rankDelta": -3,
+     "isNewTop20": false,
+     "netDelta": 371660236,
+     "netDeltaPct": 36.2,
+     "compare": true
     },
     {
      "rank": 8,
@@ -4042,7 +7965,16 @@
      "sell": 363603842,
      "total": 1774402522,
      "netBuy": 1047194839,
-     "buyRatio": 79.5
+     "buyRatio": 79.5,
+     "typeRank": 6,
+     "prevRank": 7,
+     "prevSeibroRank": 15,
+     "prevNetBuy": 593746487,
+     "rankDelta": 1,
+     "isNewTop20": false,
+     "netDelta": 453448352,
+     "netDeltaPct": 76.4,
+     "compare": true
     },
     {
      "rank": 9,
@@ -4061,7 +7993,16 @@
      "sell": 1064698774,
      "total": 3169529199,
      "netBuy": 1040131651,
-     "buyRatio": 66.4
+     "buyRatio": 66.4,
+     "typeRank": 7,
+     "prevRank": 5,
+     "prevSeibroRank": 12,
+     "prevNetBuy": 916251891,
+     "rankDelta": -2,
+     "isNewTop20": false,
+     "netDelta": 123879760,
+     "netDeltaPct": 13.5,
+     "compare": true
     },
     {
      "rank": 10,
@@ -4080,7 +8021,16 @@
      "sell": 2193516782,
      "total": 5321235689,
      "netBuy": 934202124,
-     "buyRatio": 58.8
+     "buyRatio": 58.8,
+     "typeRank": 8,
+     "prevRank": 4,
+     "prevSeibroRank": 10,
+     "prevNetBuy": 964689550,
+     "rankDelta": -4,
+     "isNewTop20": false,
+     "netDelta": -30487426,
+     "netDeltaPct": -3.2,
+     "compare": true
     },
     {
      "rank": 11,
@@ -4099,7 +8049,16 @@
      "sell": 6937241004,
      "total": 14723119227,
      "netBuy": 848637219,
-     "buyRatio": 52.9
+     "buyRatio": 52.9,
+     "typeRank": 3,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 12,
@@ -4118,7 +8077,16 @@
      "sell": 210703473,
      "total": 1170454005,
      "netBuy": 749047058,
-     "buyRatio": 82.0
+     "buyRatio": 82.0,
+     "typeRank": 9,
+     "prevRank": 11,
+     "prevSeibroRank": 21,
+     "prevNetBuy": 457235759,
+     "rankDelta": 2,
+     "isNewTop20": false,
+     "netDelta": 291811299,
+     "netDeltaPct": 63.8,
+     "compare": true
     },
     {
      "rank": 13,
@@ -4137,7 +8105,16 @@
      "sell": 1955954538,
      "total": 4651703698,
      "netBuy": 739794623,
-     "buyRatio": 58.0
+     "buyRatio": 58.0,
+     "typeRank": 10,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 14,
@@ -4156,7 +8133,16 @@
      "sell": 1420897799,
      "total": 3533973646,
      "netBuy": 692178049,
-     "buyRatio": 59.8
+     "buyRatio": 59.8,
+     "typeRank": 4,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 15,
@@ -4175,7 +8161,16 @@
      "sell": 995902098,
      "total": 2668796700,
      "netBuy": 676992505,
-     "buyRatio": 62.7
+     "buyRatio": 62.7,
+     "typeRank": 11,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 16,
@@ -4194,7 +8189,16 @@
      "sell": 4251310983,
      "total": 9157074882,
      "netBuy": 654452917,
-     "buyRatio": 53.6
+     "buyRatio": 53.6,
+     "typeRank": 12,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 17,
@@ -4213,7 +8217,16 @@
      "sell": 251089857,
      "total": 1127597026,
      "netBuy": 625417313,
-     "buyRatio": 77.7
+     "buyRatio": 77.7,
+     "typeRank": 13,
+     "prevRank": 21,
+     "prevSeibroRank": 37,
+     "prevNetBuy": 250065625,
+     "rankDelta": 8,
+     "isNewTop20": true,
+     "netDelta": 375351688,
+     "netDeltaPct": 150.1,
+     "compare": true
     },
     {
      "rank": 18,
@@ -4232,7 +8245,16 @@
      "sell": 1089185466,
      "total": 2741621402,
      "netBuy": 563250470,
-     "buyRatio": 60.3
+     "buyRatio": 60.3,
+     "typeRank": 5,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 19,
@@ -4251,7 +8273,16 @@
      "sell": 3540480022,
      "total": 7584879416,
      "netBuy": 503919372,
-     "buyRatio": 53.3
+     "buyRatio": 53.3,
+     "typeRank": 14,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 20,
@@ -4270,7 +8301,16 @@
      "sell": 2350120392,
      "total": 5201808116,
      "netBuy": 501567332,
-     "buyRatio": 54.8
+     "buyRatio": 54.8,
+     "typeRank": 6,
+     "prevRank": 24,
+     "prevSeibroRank": 50,
+     "prevNetBuy": 168626626,
+     "rankDelta": 18,
+     "isNewTop20": true,
+     "netDelta": 332940706,
+     "netDeltaPct": 197.4,
+     "compare": true
     },
     {
      "rank": 21,
@@ -4289,7 +8329,16 @@
      "sell": 1573012333,
      "total": 3624489981,
      "netBuy": 478465315,
-     "buyRatio": 56.6
+     "buyRatio": 56.6,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 22,
@@ -4308,7 +8357,16 @@
      "sell": 1259952222,
      "total": 2973585552,
      "netBuy": 453681107,
-     "buyRatio": 57.6
+     "buyRatio": 57.6,
+     "typeRank": 16,
+     "prevRank": 9,
+     "prevSeibroRank": 18,
+     "prevNetBuy": 484481718,
+     "rankDelta": -7,
+     "isNewTop20": false,
+     "netDelta": -30800611,
+     "netDeltaPct": -6.4,
+     "compare": true
     },
     {
      "rank": 23,
@@ -4327,7 +8385,16 @@
      "sell": 659433400,
      "total": 1740427477,
      "netBuy": 421560676,
-     "buyRatio": 62.1
+     "buyRatio": 62.1,
+     "typeRank": 7,
+     "prevRank": 16,
+     "prevSeibroRank": 36,
+     "prevNetBuy": 255596734,
+     "rankDelta": 9,
+     "isNewTop20": false,
+     "netDelta": 165963942,
+     "netDeltaPct": 64.9,
+     "compare": true
     },
     {
      "rank": 24,
@@ -4338,7 +8405,7 @@
      "ticker": "ANT",
      "type": "STOCK",
      "etfType": null,
-     "strategy": "클로드 개발사 비상장 A주, 국내 수탁 보관분",
+     "strategy": "클로드 AI 개발사, 2026.11 나스닥 상장 대형 AI주",
      "issuer": null,
      "officialUrl": null,
      "cataloged": true,
@@ -4346,7 +8413,16 @@
      "sell": 93122825,
      "total": 595248523,
      "netBuy": 409002873,
-     "buyRatio": 84.4
+     "buyRatio": 84.4,
+     "typeRank": 8,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 25,
@@ -4365,7 +8441,16 @@
      "sell": 2688286560,
      "total": 5731268333,
      "netBuy": 354695213,
-     "buyRatio": 53.1
+     "buyRatio": 53.1,
+     "typeRank": 9,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 26,
@@ -4384,7 +8469,16 @@
      "sell": 201137908,
      "total": 747901716,
      "netBuy": 345625900,
-     "buyRatio": 73.1
+     "buyRatio": 73.1,
+     "typeRank": 10,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 27,
@@ -4403,7 +8497,16 @@
      "sell": 843999323,
      "total": 2030590270,
      "netBuy": 342591624,
-     "buyRatio": 58.4
+     "buyRatio": 58.4,
+     "typeRank": 11,
+     "prevRank": 21,
+     "prevSeibroRank": 46,
+     "prevNetBuy": 196525046,
+     "rankDelta": 10,
+     "isNewTop20": true,
+     "netDelta": 146066578,
+     "netDeltaPct": 74.3,
+     "compare": true
     },
     {
      "rank": 28,
@@ -4422,7 +8525,16 @@
      "sell": 329337406,
      "total": 990084576,
      "netBuy": 331409764,
-     "buyRatio": 66.7
+     "buyRatio": 66.7,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 29,
@@ -4441,7 +8553,16 @@
      "sell": 750357406,
      "total": 1828758066,
      "netBuy": 328043255,
-     "buyRatio": 59.0
+     "buyRatio": 59.0,
+     "typeRank": 12,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 30,
@@ -4460,7 +8581,16 @@
      "sell": 1264115709,
      "total": 2804924116,
      "netBuy": 276692697,
-     "buyRatio": 54.9
+     "buyRatio": 54.9,
+     "typeRank": 13,
+     "prevRank": 6,
+     "prevSeibroRank": 9,
+     "prevNetBuy": 997680581,
+     "rankDelta": -7,
+     "isNewTop20": false,
+     "netDelta": -720987884,
+     "netDeltaPct": -72.3,
+     "compare": true
     },
     {
      "rank": 31,
@@ -4479,7 +8609,16 @@
      "sell": 1700594610,
      "total": 3677037251,
      "netBuy": 275848032,
-     "buyRatio": 53.8
+     "buyRatio": 53.8,
+     "typeRank": 14,
+     "prevRank": 7,
+     "prevSeibroRank": 11,
+     "prevNetBuy": 919993309,
+     "rankDelta": -7,
+     "isNewTop20": false,
+     "netDelta": -644145277,
+     "netDeltaPct": -70.0,
+     "compare": true
     },
     {
      "rank": 32,
@@ -4498,7 +8637,16 @@
      "sell": 1543769528,
      "total": 3349844831,
      "netBuy": 262305775,
-     "buyRatio": 53.9
+     "buyRatio": 53.9,
+     "typeRank": 15,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 33,
@@ -4517,7 +8665,16 @@
      "sell": 591246696,
      "total": 1440026171,
      "netBuy": 257532779,
-     "buyRatio": 58.9
+     "buyRatio": 58.9,
+     "typeRank": 16,
+     "prevRank": 3,
+     "prevSeibroRank": 4,
+     "prevNetBuy": 1309823550,
+     "rankDelta": -13,
+     "isNewTop20": false,
+     "netDelta": -1052290771,
+     "netDeltaPct": -80.3,
+     "compare": true
     },
     {
      "rank": 34,
@@ -4536,7 +8693,16 @@
      "sell": 777436952,
      "total": 1804115742,
      "netBuy": 249241839,
-     "buyRatio": 56.9
+     "buyRatio": 56.9,
+     "typeRank": 18,
+     "prevRank": 17,
+     "prevSeibroRank": 29,
+     "prevNetBuy": 304967518,
+     "rankDelta": -1,
+     "isNewTop20": false,
+     "netDelta": -55725679,
+     "netDeltaPct": -18.3,
+     "compare": true
     },
     {
      "rank": 35,
@@ -4555,7 +8721,16 @@
      "sell": 564200727,
      "total": 1373278068,
      "netBuy": 244876614,
-     "buyRatio": 58.9
+     "buyRatio": 58.9,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 36,
@@ -4574,7 +8749,16 @@
      "sell": 127787822,
      "total": 498546679,
      "netBuy": 242971036,
-     "buyRatio": 74.4
+     "buyRatio": 74.4,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 37,
@@ -4593,7 +8777,16 @@
      "sell": 1046560068,
      "total": 2325432202,
      "netBuy": 232312066,
-     "buyRatio": 55.0
+     "buyRatio": 55.0,
+     "typeRank": 17,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 38,
@@ -4612,7 +8805,16 @@
      "sell": 1260788314,
      "total": 2747084616,
      "netBuy": 225507989,
-     "buyRatio": 54.1
+     "buyRatio": 54.1,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 39,
@@ -4631,7 +8833,16 @@
      "sell": 408897797,
      "total": 1035644431,
      "netBuy": 217848837,
-     "buyRatio": 60.5
+     "buyRatio": 60.5,
+     "typeRank": 22,
+     "prevRank": 10,
+     "prevSeibroRank": 19,
+     "prevNetBuy": 481428735,
+     "rankDelta": -12,
+     "isNewTop20": false,
+     "netDelta": -263579898,
+     "netDeltaPct": -54.7,
+     "compare": true
     },
     {
      "rank": 40,
@@ -4650,7 +8861,16 @@
      "sell": 1186688521,
      "total": 2586366603,
      "netBuy": 212989562,
-     "buyRatio": 54.1
+     "buyRatio": 54.1,
+     "typeRank": 18,
+     "prevRank": 9,
+     "prevSeibroRank": 17,
+     "prevNetBuy": 491012627,
+     "rankDelta": -9,
+     "isNewTop20": false,
+     "netDelta": -278023065,
+     "netDeltaPct": -56.6,
+     "compare": true
     },
     {
      "rank": 41,
@@ -4661,7 +8881,7 @@
      "ticker": "NASA",
      "type": "ETF",
      "etfType": "테마 집중",
-     "strategy": "우주·위성 밸류체인, 스페이스X 상장 전 대안",
+     "strategy": "우주·위성 밸류체인(스타링크·발사체·위성통신) 분산 투자",
      "issuer": "Tema",
      "officialUrl": "https://www.temaetfs.com/nasa",
      "cataloged": true,
@@ -4669,7 +8889,16 @@
      "sell": 218773847,
      "total": 647344182,
      "netBuy": 209796488,
-     "buyRatio": 66.2
+     "buyRatio": 66.2,
+     "typeRank": 23,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 42,
@@ -4688,7 +8917,16 @@
      "sell": 551453957,
      "total": 1306685238,
      "netBuy": 203777323,
-     "buyRatio": 57.8
+     "buyRatio": 57.8,
+     "typeRank": 24,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 43,
@@ -4707,7 +8945,16 @@
      "sell": 338543389,
      "total": 880362364,
      "netBuy": 203275586,
-     "buyRatio": 61.5
+     "buyRatio": 61.5,
+     "typeRank": 19,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 44,
@@ -4726,7 +8973,16 @@
      "sell": 70483694,
      "total": 320080096,
      "netBuy": 179112708,
-     "buyRatio": 78.0
+     "buyRatio": 78.0,
+     "typeRank": 25,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 45,
@@ -4745,7 +9001,16 @@
      "sell": 292635294,
      "total": 759109896,
      "netBuy": 173839309,
-     "buyRatio": 61.5
+     "buyRatio": 61.5,
+     "typeRank": 26,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 46,
@@ -4764,7 +9029,16 @@
      "sell": 1261483854,
      "total": 2683258081,
      "netBuy": 160290373,
-     "buyRatio": 53.0
+     "buyRatio": 53.0,
+     "typeRank": 20,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": "NEW",
+     "isNewTop20": true,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 47,
@@ -4783,7 +9057,16 @@
      "sell": 237747286,
      "total": 633942021,
      "netBuy": 158447448,
-     "buyRatio": 62.5
+     "buyRatio": 62.5,
+     "typeRank": 21,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 48,
@@ -4802,7 +9085,16 @@
      "sell": 331217244,
      "total": 819751524,
      "netBuy": 157317036,
-     "buyRatio": 59.6
+     "buyRatio": 59.6,
+     "typeRank": 27,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 49,
@@ -4821,7 +9113,16 @@
      "sell": 613455728,
      "total": 1377189555,
      "netBuy": 150278100,
-     "buyRatio": 55.5
+     "buyRatio": 55.5,
+     "typeRank": 28,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     },
     {
      "rank": 50,
@@ -4840,7 +9141,16 @@
      "sell": 192352250,
      "total": 528139958,
      "netBuy": 143435457,
-     "buyRatio": 63.6
+     "buyRatio": 63.6,
+     "typeRank": 22,
+     "prevRank": null,
+     "prevSeibroRank": null,
+     "prevNetBuy": null,
+     "rankDelta": null,
+     "isNewTop20": false,
+     "netDelta": null,
+     "netDeltaPct": null,
+     "compare": true
     }
    ]
   }
