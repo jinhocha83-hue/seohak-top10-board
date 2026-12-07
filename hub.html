@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)" />
+<title>내 보드 4종 허브</title>
+<style>
+  :root{
+    --bg:#F2F5FA; --card:#FFFFFF; --card2:#F6F9FE; --text:#0E1726; --sub:#5A6B82;
+    --line:#E3E9F2; --line2:#EEF3FA; --chip:#F0F4FB;
+    --hero1:#0B1B33; --hero2:#14375F; --hero-text:#F3F8FF; --hero-sub:#A9BEDA;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 26px -22px rgba(15,23,42,.42);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070C15; --card:#101A2A; --card2:#0C1626; --text:#E8EFF9; --sub:#93A3BA;
+      --line:#1E2B40; --line2:#172337; --chip:#16223A;
+      --hero1:#050C18; --hero2:#0D2440; --hero-text:#EEF6FF; --hero-sub:#8FA6C4;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 28px -22px #000;
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    font-size:14px; line-height:1.45; -webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{
+    max-width:1120px; margin:0 auto;
+    padding:calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 슬림 히어로 (4개 보드가 한 화면에 들어오도록 컴팩트) ── */
+  .hero{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(45,212,191,.20), transparent 60%),
+      linear-gradient(150deg, var(--hero1), var(--hero2));
+    color:var(--hero-text);
+    border-radius:16px; padding:13px 16px;
+    box-shadow:var(--shadow);
+  }
+  .hero h1{margin:0; font-size:18px; line-height:1.25; font-weight:800; letter-spacing:-.3px;}
+  .hero-sub{margin:2px 0 0; font-size:11.5px; color:var(--hero-sub); font-weight:600;}
+  .clock{
+    flex:0 0 auto; font-size:11.5px; font-weight:800;
+    color:#CFE4FF; background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16);
+    padding:4px 9px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* ── 4개 보드 그리드: 모바일 1열(4개 한 화면), 태블릿/PC 2x2 ── */
+  .grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px;}
+  @media (min-width:640px){
+    .grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;}
+  }
+
+  .card{
+    position:relative; overflow:hidden;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:13px 14px 12px;
+    box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .card::before{
+    content:""; position:absolute; inset:0 auto 0 0; width:3.5px;
+    background:linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+
+  /* 제목 영역 전체를 클릭하면 바로 원래 보드로 이동 */
+  .board-link{
+    display:flex; align-items:center; gap:11px;
+    text-decoration:none; color:inherit;
+    padding:2px 0; border-radius:10px;
+  }
+  .board-link:active{opacity:.78;}
+  .icon{
+    flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+    display:grid; place-items:center; font-size:20px; line-height:1;
+    background:var(--tint); border:1px solid var(--tint-line);
+  }
+  .titles{min-width:0; flex:1 1 auto;}
+  .titles h2{
+    margin:0; font-size:16px; line-height:1.25; font-weight:800; letter-spacing:-.3px;
+    display:flex; align-items:center; gap:5px;
+  }
+  .titles h2 .go{
+    font-size:14px; font-weight:800; color:var(--accent);
+  }
+  .desc{
+    margin:2px 0 0; font-size:12px; line-height:1.4; color:var(--sub); font-weight:500;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+
+  .card-foot{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding-top:7px; border-top:1px dashed var(--line);
+    font-size:11px; font-weight:700; color:var(--sub);
+  }
+  .dotlive{width:5px; height:5px; border-radius:50%; background:var(--accent); flex:0 0 auto;}
+  .sublink{
+    margin-left:auto;
+    text-decoration:none; font-size:11px; font-weight:800;
+    color:var(--accent); background:var(--tint); border:1px solid var(--tint-line);
+    padding:3px 9px; border-radius:999px; white-space:nowrap;
+  }
+  .seen{margin-left:auto; font-size:10.5px; color:var(--sub);}
+  .sublink + .seen{margin-left:0;}
+  .seen.fresh{color:var(--text); font-weight:800;}
+
+  .foot{
+    margin-top:12px; text-align:center;
+    font-size:11px; font-weight:600; color:var(--sub);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <h1>내 금융 보드 4종</h1>
+      <p class="hero-sub">제목을 누르면 해당 보드로 바로 이동합니다</p>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <main class="grid">
+
+    <!-- 1. 국내 ETF 수익률·수급 -->
+    <article class="card" style="--accent:#0B5E57; --accent2:#0F766E; --tint:rgba(20,184,166,.12); --tint-line:rgba(20,184,166,.24);">
+      <a class="board-link" data-track="kretf" href="https://jinhocha83-hue.github.io/kr-etf-board/">
+        <div class="icon">📈</div>
+        <div class="titles">
+          <h2>국내 ETF 수익률·수급 <span class="go">→</span></h2>
+          <p class="desc">1,194종목 기간수익률 · 개인 수급 TOP 20 · KRX 신규상장</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>평일 15:40 · 18:15</span>
+        <span class="seen" data-seen="kretf">미열람</span>
+      </div>
+    </article>
+
+    <!-- 2. 머니마켓·CD·만기매칭 채권 ETF -->
+    <article class="card" style="--accent:#1E3A8A; --accent2:#1D4ED8; --tint:rgba(59,130,246,.12); --tint-line:rgba(59,130,246,.24);">
+      <a class="board-link" data-track="etfM" href="https://jinhocha83-hue.github.io/etf-board/">
+        <div class="icon">🏦</div>
+        <div class="titles">
+          <h2>머니마켓·CD·채권 ETF <span class="go">→</span></h2>
+          <p class="desc">MMF·CD 12종 공식 YTM · 만기매칭형 채권 18종 커브</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>평일 08:10</span>
+        <a class="sublink" data-track="etfB" href="https://jinhocha83-hue.github.io/etf-board/bonds.html">만기매칭 채권 →</a>
+        <span class="seen" data-seen="etfM">미열람</span>
+      </div>
+    </article>
+
+    <!-- 3. 발행어음 금리 비교 -->
+    <article class="card" style="--accent:#92400E; --accent2:#B45309; --tint:rgba(245,158,11,.13); --tint-line:rgba(245,158,11,.25);">
+      <a class="board-link" data-track="issuance" href="https://jinhocha83-hue.github.io/kr-issuance-note-board/">
+        <div class="icon">🧾</div>
+        <div class="titles">
+          <h2>발행어음 금리 비교 <span class="go">→</span></h2>
+          <p class="desc">9개 증권사 1년 약정 · 수시/CMA 금리 · 세후 이자 계산</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>매일 09:30</span>
+        <span class="seen" data-seen="issuance">미열람</span>
+      </div>
+    </article>
+
+    <!-- 4. 서학개미 TOP10 보드 -->
+    <article class="card" style="--accent:#123A7A; --accent2:#1F4FA3; --tint:rgba(31,79,163,.12); --tint-line:rgba(31,79,163,.24);">
+      <a class="board-link" data-track="seohak" href="https://jinhocha83-hue.github.io/seohak-top10-board/">
+        <div class="icon">🇺🇸</div>
+        <div class="titles">
+          <h2>서학개미 TOP10 보드 <span class="go">→</span></h2>
+          <p class="desc">SEIBro 미국주식·ETF 순매수결제 · 직전 동기간 순위 변화</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>매일 09:00</span>
+        <span class="seen" data-seen="seohak">미열람</span>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="foot">GitHub Pages 자동 갱신 보드 모음</footer>
+</div>
+
+<script>
+(function(){
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  function rel(iso){
+    var t = Date.parse(iso); if (!t) return '';
+    var m = Math.max(0, Math.floor((Date.now() - t) / 60000));
+    if (m < 1) return '방금';
+    if (m < 60) return m + '분 전';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + '시간 전';
+    return Math.floor(h / 24) + '일 전';
+  }
+  function renderSeen(){
+    document.querySelectorAll('[data-seen]').forEach(function(el){
+      var k = el.getAttribute('data-seen');
+      var last = store.get('hub.' + k + '.last');
+      if (last) { el.textContent = rel(last) + ' 열람'; el.classList.add('fresh'); }
+      else { el.textContent = '미열람'; el.classList.remove('fresh'); }
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[data-track]') : null;
+    if (!a) return;
+    var k = a.getAttribute('data-track');
+    store.set('hub.' + k + '.last', new Date().toISOString());
+    renderSeen();
+  }, true);
+  function tick(){
+    var d = new Date();
+    var el = document.getElementById('clock');
+    if (el) el.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 30000); renderSeen();
+})();
+</script>
+</body>
+</html>
