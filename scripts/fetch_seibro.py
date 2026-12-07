@@ -169,7 +169,7 @@ def session_refresh(session) -> None:
 
 
 def fetch_via_http(start: str, end: str, limit: int = LIMIT,
-                   timeout: int = 120, attempts: int = 3,
+                   timeout: int = 220, attempts: int = 3,
                    session=None) -> list[dict]:
     """화면이 사용하는 XML POST 서비스를 직접 호출한다. session 전달 시 재사용."""
     import requests
@@ -550,7 +550,7 @@ def main() -> int:
     ap.add_argument("--out", default=DATA_PATH, help="출력 JSON 경로")
     ap.add_argument("--force-browser", action="store_true", help="HTTP를 건너뛰고 Playwright 폴백만 사용")
     ap.add_argument("--skip-prev", action="store_true", help="직전 동기간 조회를 생략 (디버그)")
-    ap.add_argument("--timeout", type=int, default=150, help="기간별 요청 타임아웃(초)")
+    ap.add_argument("--timeout", type=int, default=220, help="기간별 요청 타임아웃(초) — 12개월 구간은 러너에서 120초 안팎 걸린다")
     ap.add_argument("--deadline", type=int, default=1100,
                     help="전체 수집 시간 예산(초). 넘으면 남은 기간은 기존 데이터 보존 (워크플로우 25분 제한 대비)")
     ap.add_argument("-v", "--verbose", action="store_true")
