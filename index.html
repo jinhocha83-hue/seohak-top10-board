@@ -320,6 +320,24 @@
   .lnk svg{width:14px;height:14px;color:var(--faint);}
   .strategy{background:#f8fafc;border:1px solid var(--line-2);border-radius:10px;padding:10px 11px;font-size:12.5px;color:var(--ink-2);line-height:1.55;}
 
+  /* ---------- funetf holdings ---------- */
+  .fx{display:flex;flex-direction:column;gap:6px;}
+  .fx-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;
+    padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+  .fx-rk{width:20px;height:20px;border-radius:6px;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;font-size:10.5px;font-weight:700;}
+  .fx-row:first-child .fx-rk{background:#123a7a;color:#fff;}
+  .fx-nm{min-width:0;}
+  .fx-nm b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fx-nm span{display:block;font-size:10.5px;color:var(--faint);margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fx-w{text-align:right;font-size:15px;font-weight:800;color:#123a7a;letter-spacing:-.4px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .fx-w small{font-size:10px;font-weight:700;color:#5b6f95;margin-left:1px;}
+  .fx-note{font-size:10.5px;color:var(--faint);line-height:1.55;margin-top:6px;}
+  @media (max-width:420px){ .fx-row{padding:7px 9px;gap:7px;} .fx-w{font-size:14px;} }
+
   @media (max-width:640px){
     .drawer{top:auto;bottom:0;right:0;left:0;width:100%;height:auto;max-height:86vh;
       border-radius:16px 16px 0 0;transform:translateY(103%);}
@@ -539,6 +557,7 @@
 const DATA_URL = './data/seibro_data.json';
 const FAV_KEY = 'seohak.top10.favs.v1';
 const PAGE_URL = 'https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/ovsSec/BIP_CNTS10013V.xml&menuNo=921';
+const FUNETF_URL = './data/funetf_holdings.json';
 const TOP_N = 10, MAX_N = 20;
 const PERIOD_LABEL = { '1w': '1주일', '1m': '1개월', '3m': '3개월', '6m': '6개월', '9m': '9개월', '12m': '12개월' };
 const SHORT_TYPE = { '3x 레버리지': '3X', '3x 인버스': '3X▽', '2x 레버리지': '2X',
@@ -554,6 +573,16 @@ const state = {
   expanded: { STOCK: false, ETF: false },
   favs: new Set(loadFavs()),
 };
+
+/* FunETF 국내 ETF 편입 현황(정적 캐시). 없거나 실패해도 보드는 그대로 동작한다. */
+let FUNETF = (typeof window !== 'undefined' && window.__FUNETF_HOLDINGS__) || null;
+async function loadFunetf() {
+  if (FUNETF) return;
+  try {
+    const r = await fetch(FUNETF_URL, { cache: 'no-store' });
+    if (r.ok) FUNETF = await r.json();
+  } catch (e) { /* 사이드바 없이 계속 */ }
+}
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1047,6 +1076,29 @@ function compareHtml(it, p) {
     </div>`;
 }
 
+/* ---------- FunETF: 이 종목을 많이 담은 국내 ETF ---------- */
+function funetfHtml(it) {
+  if (!FUNETF || it.type !== 'STOCK') return '';
+  const rec = FUNETF.items && FUNETF.items[it.isin];
+  if (!rec || !rec.etfs || !rec.etfs.length) return '';
+  const asOf = FUNETF.asOfLabel || 'FunETF 기준';
+  const top = rec.etfs.slice(0, 5);
+  const rows = top.map((e, i) => `
+      <div class="fx-row">
+        <span class="fx-rk">${i + 1}</span>
+        <span class="fx-nm">
+          <b>${esc(e.n)}</b>
+          <span>${esc(e.c)} · 순자산 ${Number(e.aum).toLocaleString('ko-KR')}억원 · 1주 ${e.r1w > 0 ? '+' : ''}${Number(e.r1w).toFixed(2)}%</span>
+        </span>
+        <span class="fx-w">${Number(e.w).toFixed(2)}<small>%</small></span>
+      </div>`).join('');
+  return `<div class="dw-sec">
+      <h4>이 종목을 많이 담은 국내 ETF <span class="ref">${esc(asOf)}</span></h4>
+      <div class="fx">${rows}</div>
+      <div class="fx-note">FunETF ‘종목으로 ETF 찾기(국내)’에서 이 종목을 담은 ETF ${rec.total}개 중 보유비중 상위 ${top.length}개 · ${esc(FUNETF.filter || '')}</div>
+    </div>`;
+}
+
 function openDrawer(isin) {
   const p = currentPeriod();
   if (!p) return;
@@ -1111,6 +1163,7 @@ function openDrawer(isin) {
         <div><span class="k">순위</span>${esc(String(it.typeRank || '—'))}위 (${isEtf ? 'ETF' : '개별'} TOP50 내) · SEIBro 전체 ${esc(String(it.rank || '—'))}위</div>
       </div>
     </div>
+    ${funetfHtml(it)}
     <div class="dw-sec">
       <h4>바로가기</h4>
       ${links.join('')}
@@ -1237,6 +1290,7 @@ document.addEventListener('keydown', e => {
 /* ---------- boot ---------- */
 paintIcons();
 loadData();
+loadFunetf();
 window.addEventListener('load', () => paintIcons());
 </script>
 </body>
