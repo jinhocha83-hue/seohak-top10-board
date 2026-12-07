@@ -15,14 +15,14 @@
   실패   : 기존 data/seibro_data.json 의 해당 기간 데이터를 그대로 보존 (stale 표시)
 
 직전 동기간 비교
-  각 기간마다 '직전 동기간'을 한 번 더 조회해(총 10회 호출)
+  각 기간마다 '직전 동기간'을 한 번 더 조회해(총 12회 호출)
    · 종목별 직전 순위(prevRank) · 순위 변화(rankDelta, "NEW"/정수)
    · TOP20 신규 진입 여부(isNewTop20) · 직전 순매수(prevNetBuy) · 증감액/증감률
   을 실제 데이터로 계산한다. 가짜 수치는 만들지 않는다.
 
 사용 예
-  python scripts/fetch_seibro.py                 # 5개 기간 + 직전 5개 기간
-  python scripts/fetch_seibro.py --periods 1m    # 한 기간만
+  python scripts/fetch_seibro.py                 # 6개 기간 + 직전 6개 기간
+  python scripts/fetch_seibro.py --periods 1w    # 한 기간만
   python scripts/fetch_seibro.py --force-browser # 폴백 경로 강제 테스트
   python scripts/fetch_seibro.py --skip-prev     # 직전 기간 없이(디버그)
 """
@@ -50,6 +50,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 PERIODS = [
+    {"id": "1w", "label": "1주일", "days": 7},
     {"id": "1m", "label": "1개월", "months": 1},
     {"id": "3m", "label": "3개월", "months": 3},
     {"id": "6m", "label": "6개월", "months": 6},
@@ -96,22 +97,37 @@ def months_back(d: date, months: int) -> date:
     return date(y, m, day) + timedelta(days=1)
 
 
-def period_range(months: int, end: date | None = None) -> tuple[str, str]:
+def period_start(end: date, months: int | None = None, days: int | None = None) -> date:
+    """화면 퀵버튼 규칙으로 시작일을 구한다.
+
+    1주일 : 종료일 -6일 (SEIBro getDateTypeObj2SD 의 1주 규칙, 7일 포함 구간)
+            2026.12.04 → 2026.11.28
+    N개월 : 종료일 -N개월 +1일 (1개월 2026.12.04 → 2026.11.05)
+    """
+    if days:
+        return end - timedelta(days=days - 1)
+    return months_back(end, months or 1)
+
+
+def period_range(months: int | None = None, end: date | None = None,
+                 days: int | None = None) -> tuple[str, str]:
     end = end or reference_end_date()
-    start = months_back(end, months)
+    start = period_start(end, months, days)
     return start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
 
 
-def prev_period_range(months: int, end: date | None = None) -> tuple[str, str]:
+def prev_period_range(months: int | None = None, end: date | None = None,
+                      days: int | None = None) -> tuple[str, str]:
     """직전 동기간: 이번 기간 시작일의 전날을 끝으로 같은 길이를 거슬러 올라간다.
 
+    1주일  2026.11.28~12.04 → 직전 2026.11.21~11.27
     1개월 2026.11.05~12.04 → 직전 2026.10.05~11.04
     12개월 2025.12.05~2026.12.04 → 직전 2024.12.05~2025.12.04
     """
     end = end or reference_end_date()
-    start = months_back(end, months)
+    start = period_start(end, months, days)
     prev_end = start - timedelta(days=1)
-    prev_start = months_back(prev_end, months)
+    prev_start = period_start(prev_end, months, days)
     return prev_start.strftime("%Y%m%d"), prev_end.strftime("%Y%m%d")
 
 
@@ -545,7 +561,7 @@ def reuse_prev_from_existing(existing: dict | None, start: str, end: str,
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="SEIBro 서학개미 순매수결제 수집")
-    ap.add_argument("--periods", default="", help="쉼표 구분 기간 id (1m,3m,6m,9m,12m). 기본 전체")
+    ap.add_argument("--periods", default="", help="쉼표 구분 기간 id (1w,1m,3m,6m,9m,12m). 기본 전체")
     ap.add_argument("--limit", type=int, default=LIMIT, help="기간별 수집 개수 (기본 50)")
     ap.add_argument("--out", default=DATA_PATH, help="출력 JSON 경로")
     ap.add_argument("--force-browser", action="store_true", help="HTTP를 건너뛰고 Playwright 폴백만 사용")
@@ -588,9 +604,9 @@ def main() -> int:
             log.warning("시간 예산(%ds) 초과 — 남은 기간은 건너뜁니다", args.deadline)
             failures[p["id"]] = "시간 예산 초과"
             break
-        months = p["months"]
-        start, end = period_range(months)
-        p_start, p_end = prev_period_range(months)
+        months, days = p.get("months"), p.get("days")
+        start, end = period_range(months, days=days)
+        p_start, p_end = prev_period_range(months, days=days)
         log.info("[%s] %s ~ %s 수집 시작 (직전 %s ~ %s)", p["id"], start, end, p_start, p_end)
         rows, via, err = None, None, None
 

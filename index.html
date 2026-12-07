@@ -64,7 +64,7 @@
 
   .seg{display:flex;gap:2px;background:#eef2f8;border:1px solid var(--line);border-radius:10px;padding:2px;flex:0 0 auto;}
   .seg button{
-    padding:5px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);
+    padding:5px 9px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);
     white-space:nowrap;transition:.15s;
   }
   .seg button:hover{color:var(--ink-2);}
@@ -401,7 +401,8 @@
     </div>
 
     <div class="seg" id="seg" role="group" aria-label="조회 기간">
-      <button data-period="1m" aria-pressed="true">1개월</button>
+      <button data-period="1w" aria-pressed="true">1주일</button>
+      <button data-period="1m" aria-pressed="false">1개월</button>
       <button data-period="3m" aria-pressed="false">3개월</button>
       <button data-period="6m" aria-pressed="false">6개월</button>
       <button data-period="9m" aria-pressed="false">9개월</button>
@@ -539,14 +540,14 @@ const DATA_URL = './data/seibro_data.json';
 const FAV_KEY = 'seohak.top10.favs.v1';
 const PAGE_URL = 'https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/ovsSec/BIP_CNTS10013V.xml&menuNo=921';
 const TOP_N = 10, MAX_N = 20;
-const PERIOD_LABEL = { '1m': '1개월', '3m': '3개월', '6m': '6개월', '9m': '9개월', '12m': '12개월' };
+const PERIOD_LABEL = { '1w': '1주일', '1m': '1개월', '3m': '3개월', '6m': '6개월', '9m': '9개월', '12m': '12개월' };
 const SHORT_TYPE = { '3x 레버리지': '3X', '3x 인버스': '3X▽', '2x 레버리지': '2X',
   '1x 인버스': 'INV', '지수 추종': '지수', '월배당': '배당', '배당성장': '배당',
   '단기채': '단기', '테마 집중': '테마' };
 
 const state = {
   data: null,
-  period: '1m',
+  period: '1w',
   sort: 'net',
   query: '',
   favOnly: false,
