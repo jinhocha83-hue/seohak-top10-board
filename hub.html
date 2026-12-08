@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)" />
-<title>내 보드 4종 허브</title>
+<title>내 보드 5종 허브</title>
 <style>
   :root{
     --bg:#F2F5FA; --card:#FFFFFF; --card2:#F6F9FE; --text:#0E1726; --sub:#5A6B82;
@@ -35,7 +35,7 @@
     padding:calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
   }
 
-  /* ── 슬림 히어로 (4개 보드가 한 화면에 들어오도록 컴팩트) ── */
+  /* ── 슬림 히어로 (보드 카드가 한 화면에 들어오도록 컴팩트) ── */
   .hero{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     background:
@@ -54,10 +54,12 @@
     padding:4px 9px; border-radius:999px; white-space:nowrap;
   }
 
-  /* ── 4개 보드 그리드: 모바일 1열(4개 한 화면), 태블릿/PC 2x2 ── */
+  /* ── 5개 보드 그리드: 모바일 1열(5개 한 화면), 태블릿/PC 3행(2+2+1) ── */
   .grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px;}
   @media (min-width:640px){
     .grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;}
+    /* 마지막 한 장은 두 칸을 다 쓰고, 긴 설명이 잘리지 않게 한 줄 더 허용 */
+    .card.wide{grid-column:1 / -1;}
   }
 
   .card{
@@ -96,6 +98,7 @@
     margin:2px 0 0; font-size:12px; line-height:1.4; color:var(--sub); font-weight:500;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
+  .desc.wrap{white-space:normal; overflow:visible;}
 
   .card-foot{
     display:flex; align-items:center; gap:8px; flex-wrap:wrap;
@@ -124,7 +127,7 @@
 
   <header class="hero">
     <div>
-      <h1>내 금융 보드 4종</h1>
+      <h1>내 금융 보드 5종</h1>
       <p class="hero-sub">제목을 누르면 해당 보드로 바로 이동합니다</p>
     </div>
     <div class="clock" id="clock">--:--</div>
@@ -190,6 +193,21 @@
       <div class="card-foot">
         <span class="dotlive"></span><span>매일 09:00</span>
         <span class="seen" data-seen="seohak">미열람</span>
+      </div>
+    </article>
+
+    <!-- 5. 커버드콜 ETF 보드 -->
+    <article class="card wide" style="--accent:#5B21B6; --accent2:#7C3AED; --tint:rgba(124,58,237,.12); --tint-line:rgba(124,58,237,.24);">
+      <a class="board-link" data-track="covered" href="https://jinhocha83-hue.github.io/covered-call-board/">
+        <div class="icon">🎯</div>
+        <div class="titles">
+          <h2>커버드콜 ETF 보드 <span class="go">→</span></h2>
+          <p class="desc wrap">국내 62 · 미국 254종 커버드콜 비교, 구조 매트릭스, 지수 대비 성과, 세후 현금흐름 시뮬레이터</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>평일 06:40 · 07:40</span>
+        <span class="seen" data-seen="covered">미열람</span>
       </div>
     </article>
 
