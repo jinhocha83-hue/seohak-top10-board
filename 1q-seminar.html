@@ -360,6 +360,18 @@
     font-weight: 700;
   }
 
+  /* 좁은 화면: 일정표 시간을 본문 위로 쌓아 가독성 확보 */
+  @media (max-width: 430px) {
+    .wrap { padding: 14px 13px 0; }
+    .hero { padding: 28px 18px 24px; border-radius: 20px; }
+    section { padding: 20px 16px; border-radius: 18px; }
+    .tl-item { grid-template-columns: 1fr; gap: 3px; padding: 11px 13px; }
+    .tl-time { padding-top: 0; font-size: 12px; }
+    .quick-facts { padding: 14px 15px; }
+    .hero h1 { font-size: 27px; }
+    .sec-title { font-size: 18.5px; }
+  }
+
   footer { text-align: center; font-size: 12px; color: var(--ink-subtle); margin-top: 24px; line-height: 1.7; }
 </style>
 </head>
