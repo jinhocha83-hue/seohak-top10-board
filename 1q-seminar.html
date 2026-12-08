@@ -535,11 +535,12 @@
       grid-template-columns: 10px minmax(0, 1fr) auto;
       row-gap: 4px;
     }
-    .timeline__when { font-size: 13px; }
-    .timeline__what { grid-column: 2 / -1; }
+    .timeline .timeline__dot { grid-column: 1; grid-row: 1; }
+    .timeline__when { grid-column: 2; grid-row: 1; font-size: 13px; }
+    .timeline .chip { grid-column: 3; grid-row: 1; justify-self: end; }
+    .timeline__what { grid-column: 2 / -1; grid-row: 2; }
     .timeline__what strong { display: inline; }
     .timeline__what span { margin-top: 4px; }
-    .chip { align-self: center; }
   }
 
   /* ---------- 사진 밴드 ---------- */
