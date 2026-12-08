@@ -15,11 +15,16 @@
 <body>
 <figure>
   <figcaption>iPhone 14 (390 px)</figcaption>
-  <iframe class="phone" src="1q-seminar.html?v=3" title="390px 미리보기"></iframe>
+  <iframe class="phone" data-src="1q-seminar.html" title="390px 미리보기"></iframe>
 </figure>
 <figure>
   <figcaption>Android (360 px)</figcaption>
-  <iframe class="phone small" src="1q-seminar.html?v=3" title="360px 미리보기"></iframe>
+  <iframe class="phone small" data-src="1q-seminar.html" title="360px 미리보기"></iframe>
 </figure>
+<script>
+  document.querySelectorAll('iframe').forEach(function (f) {
+    f.src = f.getAttribute('data-src') + '?cb=' + Date.now();
+  });
+</script>
 </body>
 </html>
