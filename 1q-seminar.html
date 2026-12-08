@@ -227,11 +227,17 @@
     :root:not([data-theme="light"]) .nav__theme .icon-moon { display: block; }
   }
 
+  @media (max-width: 430px) {
+    .nav { padding: 5px; gap: 4px; }
+    .nav__seg a { padding: 8px 9px; font-size: 11.5px; }
+    .nav__theme { width: 32px; height: 32px; }
+  }
+
   /* ---------- 히어로 ---------- */
   .hero {
     position: relative;
     margin-top: clamp(38px, 6vw, 56px);
-    padding: clamp(52px, 7vw, 76px) clamp(18px, 4vw, 56px) clamp(26px, 4vw, 34px);
+    padding: clamp(46px, 6vw, 68px) clamp(18px, 4vw, 56px) clamp(24px, 3.4vw, 32px);
     border-radius: var(--r-xl);
     background:
       radial-gradient(120% 90% at 50% -10%, rgba(90, 118, 190, 0.42) 0%, rgba(22, 31, 57, 0) 62%),
@@ -282,8 +288,8 @@
   .hero__meta { font-size: clamp(14px, 1.5vw, 15.5px); color: var(--hero-ink-2); }
 
   .hero__photo {
-    margin: clamp(24px, 3.4vw, 34px) auto 0;
-    width: min(100%, 500px);
+    margin: clamp(22px, 3.2vw, 30px) auto 0;
+    width: min(100%, 468px);
   }
   .hero__photo img {
     width: 100%;
@@ -332,6 +338,7 @@
     :root:not([data-theme="light"]) .callout__lead { color: var(--ink); }
   }
   .callout__lead strong { font-weight: 600; }
+  .callout .btn { justify-self: start; margin-top: 2px; }
 
   /* 버튼 */
   .btn {
@@ -355,6 +362,12 @@
   .btn:active { transform: translateY(0); }
   .btn--dark { background: #1b1b1e; border-color: transparent; color: #f7f7fa; }
   .btn--dark:hover { background: #2a2a2f; }
+  :root[data-theme="dark"] .btn--dark { background: #f2f2f5; color: #16161a; }
+  :root[data-theme="dark"] .btn--dark:hover { background: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .btn--dark { background: #f2f2f5; color: #16161a; }
+    :root:not([data-theme="light"]) .btn--dark:hover { background: #ffffff; }
+  }
   .btn--ghost { background: var(--bg-soft); }
   .btn--ghost:hover { background: var(--bg-soft-2); }
   .btn__arrow { font-size: 12px; opacity: 0.7; }
@@ -537,7 +550,7 @@
     box-shadow: var(--shadow-2);
     object-fit: cover;
   }
-  .band--portrait { max-width: 520px; }
+  .band--portrait { max-width: 480px; }
   .band--portrait img { aspect-ratio: 4 / 5; }
   .band figcaption {
     margin-top: 10px;
@@ -579,6 +592,10 @@
   .map__link:hover .map__cta { background: #ffffff; transform: translateY(-1px); }
   .map figcaption { margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
   .map__credit { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+  .map-frame { border-radius: var(--r-l); overflow: hidden; background: var(--bg-soft); box-shadow: var(--shadow-2); }
+  .map-frame iframe { display: block; width: 100%; height: 300px; border: 0; }
+  .map__note { margin-bottom: 10px; }
+  .map__note + figcaption { margin-top: 0; }
 
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 3vw, 26px); }
 
@@ -866,7 +883,7 @@
       <a href="#contact">문의</a>
     </nav>
     <span class="foot__badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h5.2a4.3 4.3 0 0 1 0 8.6H7.5z"/><path d="M7.5 12.6h5.6a4.4 4.4 0 0 1 0 8.8H7.5z"/><path d="M4.6 4v17.4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 3.2h7.2l-.9 6a2.8 2.8 0 0 1-5.4 0z"/><path d="M12 12.4v6.2"/><path d="M8.8 18.8h6.4"/></svg>
       N2 × 1Q ETF
     </span>
   </footer>
