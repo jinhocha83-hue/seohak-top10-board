@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)" />
-<title>내 보드 5종 허브</title>
+<title>내 보드 6종 허브</title>
 <style>
   :root{
     --bg:#F2F5FA; --card:#FFFFFF; --card2:#F6F9FE; --text:#0E1726; --sub:#5A6B82;
@@ -54,7 +54,7 @@
     padding:4px 9px; border-radius:999px; white-space:nowrap;
   }
 
-  /* ── 5개 보드 그리드: 모바일 1열(5개 한 화면), 태블릿/PC 3행(2+2+1) ── */
+  /* ── 6개 보드 그리드: 모바일 1열, 태블릿/PC 3행(2+2+2) ── */
   .grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px;}
   @media (min-width:640px){
     .grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;}
@@ -127,7 +127,7 @@
 
   <header class="hero">
     <div>
-      <h1>내 금융 보드 5종</h1>
+      <h1>내 금융 보드 6종</h1>
       <p class="hero-sub">제목을 누르면 해당 보드로 바로 이동합니다</p>
     </div>
     <div class="clock" id="clock">--:--</div>
@@ -135,7 +135,22 @@
 
   <main class="grid">
 
-    <!-- 1. 국내 ETF 수익률·수급 -->
+    <!-- 1. 데일리 글로벌·국내 시황 -->
+    <article class="card" style="--accent:#0B1B33; --accent2:#1F4FA3; --tint:rgba(59,130,246,.12); --tint-line:rgba(59,130,246,.24);">
+      <a class="board-link" data-track="briefing" href="https://jinhocha83-hue.github.io/market-briefing-board/">
+        <div class="icon">🌅</div>
+        <div class="titles">
+          <h2>데일리 시황 보드 <span class="go">→</span></h2>
+          <p class="desc">미장 마감 · 국내 수급 · 섹터/ETF 스냅샷 · 30초 고객 멘트</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>매일 06:45</span>
+        <span class="seen" data-seen="briefing">미열람</span>
+      </div>
+    </article>
+
+    <!-- 2. 국내 ETF 수익률·수급 -->
     <article class="card" style="--accent:#0B5E57; --accent2:#0F766E; --tint:rgba(20,184,166,.12); --tint-line:rgba(20,184,166,.24);">
       <a class="board-link" data-track="kretf" href="https://jinhocha83-hue.github.io/kr-etf-board/">
         <div class="icon">📈</div>
@@ -150,7 +165,7 @@
       </div>
     </article>
 
-    <!-- 2. 머니마켓·CD·만기매칭 채권 ETF -->
+    <!-- 3. 머니마켓·CD·만기매칭 채권 ETF -->
     <article class="card" style="--accent:#1E3A8A; --accent2:#1D4ED8; --tint:rgba(59,130,246,.12); --tint-line:rgba(59,130,246,.24);">
       <a class="board-link" data-track="etfM" href="https://jinhocha83-hue.github.io/etf-board/">
         <div class="icon">🏦</div>
@@ -166,7 +181,7 @@
       </div>
     </article>
 
-    <!-- 3. 발행어음 금리 비교 -->
+    <!-- 4. 발행어음 금리 비교 -->
     <article class="card" style="--accent:#92400E; --accent2:#B45309; --tint:rgba(245,158,11,.13); --tint-line:rgba(245,158,11,.25);">
       <a class="board-link" data-track="issuance" href="https://jinhocha83-hue.github.io/kr-issuance-note-board/">
         <div class="icon">🧾</div>
@@ -181,7 +196,7 @@
       </div>
     </article>
 
-    <!-- 4. 서학개미 TOP10 보드 -->
+    <!-- 5. 서학개미 TOP10 보드 -->
     <article class="card" style="--accent:#123A7A; --accent2:#1F4FA3; --tint:rgba(31,79,163,.12); --tint-line:rgba(31,79,163,.24);">
       <a class="board-link" data-track="seohak" href="https://jinhocha83-hue.github.io/seohak-top10-board/">
         <div class="icon">🇺🇸</div>
@@ -196,8 +211,8 @@
       </div>
     </article>
 
-    <!-- 5. 커버드콜 ETF 보드 -->
-    <article class="card wide" style="--accent:#5B21B6; --accent2:#7C3AED; --tint:rgba(124,58,237,.12); --tint-line:rgba(124,58,237,.24);">
+    <!-- 6. 커버드콜 ETF 보드 -->
+    <article class="card" style="--accent:#5B21B6; --accent2:#7C3AED; --tint:rgba(124,58,237,.12); --tint-line:rgba(124,58,237,.24);">
       <a class="board-link" data-track="covered" href="https://jinhocha83-hue.github.io/covered-call-board/">
         <div class="icon">🎯</div>
         <div class="titles">
@@ -254,5 +269,64 @@
   tick(); setInterval(tick, 30000); renderSeen();
 })();
 </script>
+
+<!-- ══ 전 보드 공통 하단 고정 독 (시작) ══ -->
+<style id="pickle-bottom-dock-css">
+/* ── 전 보드 공통 하단 고정 독 (market-briefing-board 기준) ── */
+#pickle-bottom-dock{
+  --pdk-h:76px;
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  padding:0 12px 12px; padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  pointer-events:none;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+#pickle-bottom-dock .pdk-in{
+  pointer-events:auto; max-width:1000px; margin:0 auto;
+  display:flex; justify-content:center; gap:2px; padding:7px; border-radius:16px;
+  background:rgba(11,19,43,.94);
+  -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 20px 50px -20px rgba(11,19,43,.85), 0 0 0 1px rgba(255,255,255,.06) inset;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+}
+#pickle-bottom-dock .pdk-in::-webkit-scrollbar{display:none}
+#pickle-bottom-dock .pdk-i{
+  flex:0 1 128px; min-width:96px; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:8px 6px; border-radius:11px; color:#93A4C4; transition:.16s;
+  text-decoration:none; border:0; background:none; box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#pickle-bottom-dock .pdk-ic{font-size:17px; line-height:1; font-style:normal}
+#pickle-bottom-dock .pdk-lb{font-size:10px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; line-height:1.2}
+#pickle-bottom-dock .pdk-i:hover{background:rgba(255,255,255,.07); color:#DCE6FA}
+#pickle-bottom-dock .pdk-i.active{
+  background:linear-gradient(140deg,rgba(59,130,246,.28),rgba(20,184,166,.18));
+  color:#fff; box-shadow:inset 0 0 0 1px rgba(147,197,253,.28);
+}
+/* 독이 본문·푸터를 가리지 않도록 본문 하단 여백 확보 */
+body{padding-bottom:calc(var(--pdk-h,76px) + 26px + env(safe-area-inset-bottom, 0px));}
+/* 하단 토스트가 독에 겹치지 않도록 위로 올림 */
+#toast, .toast{bottom:calc(76px + 16px + env(safe-area-inset-bottom, 0px)) !important;}
+@media (max-width:720px){
+  #pickle-bottom-dock{padding:0 8px 8px; padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px))}
+  #pickle-bottom-dock .pdk-in{justify-content:flex-start}
+  #pickle-bottom-dock .pdk-i{flex:0 0 auto; min-width:66px; padding:7px 5px}
+  #pickle-bottom-dock .pdk-lb{font-size:9.5px}
+}
+@media print{ #pickle-bottom-dock{display:none} body{padding-bottom:0} }
+</style>
+<nav id="pickle-bottom-dock" aria-label="다른 보드 바로가기">
+  <div class="pdk-in">
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/market-briefing-board/"><span class="pdk-ic" aria-hidden="true">🌅</span><span class="pdk-lb">시황 보드</span></a>
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/seohak-top10-board/"><span class="pdk-ic" aria-hidden="true">🇺🇸</span><span class="pdk-lb">서학개미 TOP10</span></a>
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/kr-etf-board/"><span class="pdk-ic" aria-hidden="true">📊</span><span class="pdk-lb">ETF 개인순매수</span></a>
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/covered-call-board/"><span class="pdk-ic" aria-hidden="true">🛡️</span><span class="pdk-lb">커버드콜</span></a>
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/etf-board/"><span class="pdk-ic" aria-hidden="true">💵</span><span class="pdk-lb">머니마켓·채권</span></a>
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/kr-issuance-note-board/"><span class="pdk-ic" aria-hidden="true">🏦</span><span class="pdk-lb">발행어음</span></a>
+    <a class="pdk-i active" href="https://jinhocha83-hue.github.io/seohak-top10-board/hub.html" aria-current="page"><span class="pdk-ic" aria-hidden="true">🧭</span><span class="pdk-lb">전체 허브</span></a>
+  </div>
+</nav>
+<!-- ══ 전 보드 공통 하단 고정 독 (끝) ══ -->
 </body>
 </html>
