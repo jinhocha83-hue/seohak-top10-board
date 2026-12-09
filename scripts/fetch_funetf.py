@@ -15,6 +15,11 @@ FunETF(https://www.funetf.co.kr/product/etf/stockItem)는 Cloudflare가
      {"isin":"US67066G1040","ticker":"NVDA","name":"엔비디아","total":144,
       "etfs":[["448540","ACE 엔비디아채권혼합",59.93,1854,-0.02], ...]}
      (etfs = [종목코드, ETF명, 보유비율%, 순자산억원, 1주 수익률%])
+  4) 편입 ETF가 0건인 종목은 total=0, etfs=[] 로 남기고 note 에 근거를 적는다.
+     · 자동완성에 종목이 없으면 FunETF 구성종목 마스터에 없는 종목이다
+       (= 국내 ETF 편입 0건) → note="FunETF 구성종목 마스터에 없음"
+     · 자동완성은 되는데 조회 결과가 "원하시는 상품을 찾을 수 없습니다"면
+       note="순자산 100억원 이상 기준 0건"
 
 사용:
   python scripts/fetch_funetf.py --targets   # seibro_data.json의 개별 종목 목록
@@ -31,7 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEIBRO = os.path.join(ROOT, "data", "seibro_data.json")
 RAW = os.path.join(ROOT, "data", "funetf_raw.jsonl")
 OUT = os.path.join(ROOT, "data", "funetf_holdings.json")
-AS_OF = "2026-12-04"          # FunETF 화면 표기 기준일
+AS_OF = "2026-12-08"          # FunETF 화면 표기 기준일
 FILTER = "순자산 100억원 이상"
 
 
@@ -72,6 +77,8 @@ def build():
                 "etfs": [{"c": str(e[0]), "n": e[1], "w": float(e[2]),
                           "aum": int(e[3]), "r1w": float(e[4])} for e in etfs],
             }
+            if r.get("note"):
+                items[r["isin"]]["note"] = r["note"]
             if etfs:
                 n_etf += 1
     kst = timezone(timedelta(hours=9))
@@ -82,7 +89,7 @@ def build():
         "asOfLabel": f"{AS_OF[2:4]}.{AS_OF[5:7]}.{AS_OF[8:10]} 기준",
         "filter": FILTER,
         "fetchedAt": datetime.now(kst).strftime("%Y-%m-%d"),
-        "note": "FunETF가 공시 구성종목 기준으로 집계한 국내 ETF 편입비율. 상위 5개만 수록.",
+        "note": "FunETF가 공시 구성종목 기준으로 집계한 국내 ETF 편입비율. 상위 5개만 수록. 편입 0건 종목은 total=0으로 근거(note)와 함께 기록.",
         "stats": {"stocks": len(items), "withEtfs": n_etf},
         "items": items,
     }

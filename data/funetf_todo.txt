@@ -1,2 +1,3 @@
-# FunETF 국내 편입 미수집 (자동완성 미매칭 — FunETF 국내 편입종목 목록에 없음)
-ASST   # STRIVE (US8629453007)
+# FunETF 국내 편입 미수집 — 전 종목 수집 완료 (2026-12-08 기준)
+# 구성종목 마스터에 없어 조회 불가(편입 0건으로 기록): ASST(STRIVE) · TWST(Twist Bioscience) · OMH(Ohmyhome)
+# 조회 결과 0건(순자산 100억원 이상 기준): ZETA

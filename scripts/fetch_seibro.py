@@ -17,7 +17,10 @@
 직전 동기간 비교
   각 기간마다 '직전 동기간'을 한 번 더 조회해(총 12회 호출)
    · 종목별 직전 순위(prevRank) · 순위 변화(rankDelta, "NEW"/정수)
-   · TOP20 신규 진입 여부(isNewTop20) · 직전 순매수(prevNetBuy) · 증감액/증감률
+   · NEW 기준별 신규 진입 여부
+       isNewTop10 : 직전 TOP10 밖 → 이번 TOP10 진입 (화면의 굵은 NEW)
+       isNewTop20 : 직전 TOP20 밖 → 이번 11~20위 진입 (화면의 연한 NEW)
+   · 직전 순매수(prevNetBuy) · 증감액/증감률
   을 실제 데이터로 계산한다. 가짜 수치는 만들지 않는다.
 
 사용 예
@@ -62,6 +65,8 @@ S_TYPE = "2"            # 현황구분: 결제금액
 D_TYPE = "4"            # 세부구분: 순매수결제
 LIMIT = 50              # 기간별 수집 개수 (TOP 50)
 TOP_N = 20              # 보드 패널(개별 / ETF)의 TOP20 기준
+NEW_TOP = 10            # 'NEW'(굵은 배지) = 직전 동기간 TOP10 밖 → 이번 TOP10 진입
+                        # 11~20위 구간 신규 진입은 isNewTop20(연한 배지)으로 따로 표시
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "data", "seibro_data.json")
@@ -437,15 +442,17 @@ def attach_comparison(items: list[dict], prev_items: list[dict] | None) -> None:
     for it in items:
         p = prev_map.get(it["isin"]) if prev_items is not None else None
         in_panel = it["typeRank"] <= TOP_N
+        in_panel10 = it["typeRank"] <= NEW_TOP
         if prev_items is None:
             # 직전 기간 수집 자체가 실패 → 비교 불가 (가짜 값 금지)
             it.update({"prevRank": None, "prevSeibroRank": None, "prevNetBuy": None,
-                       "rankDelta": None, "isNewTop20": None,
+                       "rankDelta": None, "isNewTop10": None, "isNewTop20": None,
                        "netDelta": None, "netDeltaPct": None, "compare": False})
             continue
         if p is None:
             it.update({"prevRank": None, "prevSeibroRank": None, "prevNetBuy": None,
                        "rankDelta": "NEW" if in_panel else None,
+                       "isNewTop10": in_panel10,
                        "isNewTop20": in_panel,
                        "netDelta": None, "netDeltaPct": None, "compare": True})
             continue
@@ -457,6 +464,7 @@ def attach_comparison(items: list[dict], prev_items: list[dict] | None) -> None:
             "prevSeibroRank": p.get("rank"),
             "prevNetBuy": prev_net,
             "rankDelta": p["typeRank"] - it["typeRank"],
+            "isNewTop10": bool(in_panel10 and p["typeRank"] > NEW_TOP),
             "isNewTop20": bool(in_panel and p["typeRank"] > TOP_N),
             "netDelta": delta,
             "netDeltaPct": round(pct, 1) if pct is not None else None,
@@ -493,7 +501,9 @@ def build_summary(items: list[dict], prev_items: list[dict] | None) -> dict:
         s = sum(i["netBuy"] for i in sel)
         groups.append({"label": label, "netBuy": s, "count": len(sel),
                        "pct": round(s / etf_sum * 100, 1) if etf_sum else 0.0})
-    new_sel = [i for i in items if i["typeRank"] <= TOP_N and i.get("isNewTop20")]
+    new_sel = [i for i in items if i["typeRank"] <= NEW_TOP and i.get("isNewTop10")]
+    new20_sel = [i for i in items
+                 if i["typeRank"] <= TOP_N and i.get("isNewTop20") and not i.get("isNewTop10")]
     return {
         "stock": now["stock"], "stockCount": now["stockCount"],
         "etf": now["etf"], "etfCount": now["etfCount"],
@@ -509,6 +519,9 @@ def build_summary(items: list[dict], prev_items: list[dict] | None) -> dict:
         "newCount": len(new_sel),
         "newStock": len([i for i in new_sel if i["type"] == "STOCK"]),
         "newEtf": len([i for i in new_sel if i["type"] == "ETF"]),
+        "new20Count": len(new20_sel),
+        "new20Stock": len([i for i in new20_sel if i["type"] == "STOCK"]),
+        "new20Etf": len([i for i in new20_sel if i["type"] == "ETF"]),
         "compare": prev is not None,
     }
 
@@ -697,7 +710,9 @@ def main() -> int:
             "condition": {"현황구분": "결제금액", "세부구분": "순매수결제",
                           "국가": "미국", "단위": "USD"},
             "note": ("순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계. "
-                     "순위 변화·신규 진입은 각 기간의 직전 동기간 실조회 결과와 비교."),
+                     "순위 변화·신규 진입은 각 기간의 직전 동기간 실조회 결과와 비교. "
+                     "NEW = 직전 동기간 TOP10 밖 → 이번 TOP10 진입, "
+                     "NEW(연한) = 직전 TOP20 밖 → 이번 11~20위 진입."),
         },
         "periodsMeta": PERIODS,
         "periods": {k: periods_out[k] for k in ordered_ids},

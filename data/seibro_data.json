@@ -9,7 +9,7 @@
    "국가": "미국",
    "단위": "USD"
   },
-  "note": "순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계. 순위 변화·신규 진입은 각 기간의 직전 동기간 실조회 결과와 비교."
+  "note": "순매수결제 = 매수결제 - 매도결제 (USD). 결제일 기준 집계. 순위 변화·신규 진입은 각 기간의 직전 동기간 실조회 결과와 비교. NEW = 직전 동기간 TOP10 밖 → 이번 TOP10 진입, NEW(연한) = 직전 TOP20 밖 → 이번 11~20위 진입."
  },
  "periodsMeta": [
   {
@@ -459,10 +459,13 @@
       "pct": 2.4
      }
     ],
-    "newCount": 19,
-    "newStock": 10,
-    "newEtf": 9,
-    "compare": true
+    "newCount": 12,
+    "newStock": 7,
+    "newEtf": 5,
+    "compare": true,
+    "new20Count": 12,
+    "new20Stock": 7,
+    "new20Etf": 5
    },
    "items": [
     {
@@ -491,7 +494,8 @@
      "isNewTop20": false,
      "netDelta": 363372885,
      "netDeltaPct": 690.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 2,
@@ -519,7 +523,8 @@
      "isNewTop20": false,
      "netDelta": 169323409,
      "netDeltaPct": 328.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 3,
@@ -547,7 +552,8 @@
      "isNewTop20": false,
      "netDelta": 71015991,
      "netDeltaPct": 305.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 4,
@@ -575,7 +581,8 @@
      "isNewTop20": false,
      "netDelta": 75347852,
      "netDeltaPct": 460.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 5,
@@ -603,7 +610,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 6,
@@ -631,7 +639,8 @@
      "isNewTop20": false,
      "netDelta": 51582110,
      "netDeltaPct": 604.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 7,
@@ -659,7 +668,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 8,
@@ -687,7 +697,8 @@
      "isNewTop20": false,
      "netDelta": -3938456,
      "netDeltaPct": -8.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 9,
@@ -715,7 +726,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 10,
@@ -743,7 +755,8 @@
      "isNewTop20": false,
      "netDelta": -10084800,
      "netDeltaPct": -20.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 11,
@@ -771,7 +784,8 @@
      "isNewTop20": false,
      "netDelta": 25958858,
      "netDeltaPct": 344.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 12,
@@ -799,7 +813,8 @@
      "isNewTop20": false,
      "netDelta": 23552576,
      "netDeltaPct": 293.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 13,
@@ -827,7 +842,8 @@
      "isNewTop20": false,
      "netDelta": -11256911,
      "netDeltaPct": -26.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 14,
@@ -855,7 +871,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 15,
@@ -883,7 +900,8 @@
      "isNewTop20": false,
      "netDelta": 18140397,
      "netDeltaPct": 250.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 16,
@@ -911,7 +929,8 @@
      "isNewTop20": false,
      "netDelta": 1279611,
      "netDeltaPct": 5.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 17,
@@ -939,7 +958,8 @@
      "isNewTop20": false,
      "netDelta": 17067465,
      "netDeltaPct": 266.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 18,
@@ -967,7 +987,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 19,
@@ -995,7 +1016,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 20,
@@ -1023,7 +1045,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 21,
@@ -1051,7 +1074,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 22,
@@ -1079,7 +1103,8 @@
      "isNewTop20": false,
      "netDelta": 8006526,
      "netDeltaPct": 84.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 23,
@@ -1107,7 +1132,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 24,
@@ -1135,7 +1161,8 @@
      "isNewTop20": false,
      "netDelta": 4114747,
      "netDeltaPct": 33.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 25,
@@ -1163,7 +1190,8 @@
      "isNewTop20": true,
      "netDelta": 11153965,
      "netDeltaPct": 328.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 26,
@@ -1191,7 +1219,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 27,
@@ -1219,7 +1248,8 @@
      "isNewTop20": false,
      "netDelta": -42594942,
      "netDeltaPct": -74.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 28,
@@ -1247,7 +1277,8 @@
      "isNewTop20": false,
      "netDelta": 8295459,
      "netDeltaPct": 150.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 29,
@@ -1275,7 +1306,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 30,
@@ -1303,7 +1335,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 31,
@@ -1331,7 +1364,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 32,
@@ -1359,7 +1393,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 33,
@@ -1387,7 +1422,8 @@
      "isNewTop20": false,
      "netDelta": 2334570,
      "netDeltaPct": 29.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 34,
@@ -1415,7 +1451,8 @@
      "isNewTop20": false,
      "netDelta": 4465203,
      "netDeltaPct": 80.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 35,
@@ -1443,7 +1480,8 @@
      "isNewTop20": false,
      "netDelta": -14138622,
      "netDeltaPct": -59.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 36,
@@ -1471,7 +1509,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 37,
@@ -1499,7 +1538,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 38,
@@ -1527,7 +1567,8 @@
      "isNewTop20": false,
      "netDelta": -953664,
      "netDeltaPct": -12.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 39,
@@ -1555,7 +1596,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 40,
@@ -1583,7 +1625,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 41,
@@ -1611,7 +1654,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 42,
@@ -1639,7 +1683,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 43,
@@ -1667,7 +1712,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 44,
@@ -1695,7 +1741,8 @@
      "isNewTop20": false,
      "netDelta": 1995091,
      "netDeltaPct": 54.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 45,
@@ -1723,7 +1770,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 46,
@@ -1751,7 +1799,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 47,
@@ -1779,7 +1828,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 48,
@@ -1807,7 +1857,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 49,
@@ -1835,7 +1886,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 50,
@@ -1863,7 +1915,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     }
    ]
   },
@@ -2282,10 +2335,13 @@
       "pct": 0.0
      }
     ],
-    "newCount": 21,
-    "newStock": 14,
-    "newEtf": 7,
-    "compare": true
+    "newCount": 8,
+    "newStock": 6,
+    "newEtf": 2,
+    "compare": true,
+    "new20Count": 14,
+    "new20Stock": 8,
+    "new20Etf": 6
    },
    "items": [
     {
@@ -2314,7 +2370,8 @@
      "isNewTop20": false,
      "netDelta": -3716471580,
      "netDeltaPct": -75.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 2,
@@ -2342,7 +2399,8 @@
      "isNewTop20": false,
      "netDelta": 1090352061,
      "netDeltaPct": 1235.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 3,
@@ -2370,7 +2428,8 @@
      "isNewTop20": false,
      "netDelta": 44974084,
      "netDeltaPct": 9.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 4,
@@ -2398,7 +2457,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 5,
@@ -2426,7 +2486,8 @@
      "isNewTop20": false,
      "netDelta": 23425244,
      "netDeltaPct": 6.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 6,
@@ -2454,7 +2515,8 @@
      "isNewTop20": false,
      "netDelta": -254137961,
      "netDeltaPct": -44.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 7,
@@ -2482,7 +2544,8 @@
      "isNewTop20": false,
      "netDelta": 16371713,
      "netDeltaPct": 7.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 8,
@@ -2510,7 +2573,8 @@
      "isNewTop20": false,
      "netDelta": 42223538,
      "netDeltaPct": 27.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 9,
@@ -2538,7 +2602,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 10,
@@ -2566,7 +2631,8 @@
      "isNewTop20": false,
      "netDelta": 103636021,
      "netDeltaPct": 639.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 11,
@@ -2594,7 +2660,8 @@
      "isNewTop20": false,
      "netDelta": -53475722,
      "netDeltaPct": -31.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 12,
@@ -2622,7 +2689,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 13,
@@ -2650,7 +2718,8 @@
      "isNewTop20": false,
      "netDelta": -32131496,
      "netDeltaPct": -23.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 14,
@@ -2678,7 +2747,8 @@
      "isNewTop20": false,
      "netDelta": -28623073,
      "netDeltaPct": -24.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 15,
@@ -2706,7 +2776,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 16,
@@ -2734,7 +2805,8 @@
      "isNewTop20": false,
      "netDelta": 16233874,
      "netDeltaPct": 28.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 17,
@@ -2762,7 +2834,8 @@
      "isNewTop20": false,
      "netDelta": -577318777,
      "netDeltaPct": -88.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 18,
@@ -2790,7 +2863,8 @@
      "isNewTop20": false,
      "netDelta": 2785900,
      "netDeltaPct": 4.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 19,
@@ -2818,7 +2892,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 20,
@@ -2846,7 +2921,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 21,
@@ -2874,7 +2950,8 @@
      "isNewTop20": false,
      "netDelta": 8533657,
      "netDeltaPct": 24.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 22,
@@ -2902,7 +2979,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 23,
@@ -2930,7 +3008,8 @@
      "isNewTop20": false,
      "netDelta": 6519813,
      "netDeltaPct": 19.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 24,
@@ -2958,7 +3037,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 25,
@@ -2986,7 +3066,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 26,
@@ -3014,7 +3095,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 27,
@@ -3042,7 +3124,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 28,
@@ -3070,7 +3153,8 @@
      "isNewTop20": false,
      "netDelta": -244999082,
      "netDeltaPct": -89.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 29,
@@ -3098,7 +3182,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 30,
@@ -3126,7 +3211,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 31,
@@ -3154,7 +3240,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 32,
@@ -3182,7 +3269,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 33,
@@ -3210,7 +3298,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 34,
@@ -3238,7 +3327,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 35,
@@ -3266,7 +3356,8 @@
      "isNewTop20": false,
      "netDelta": 8216668,
      "netDeltaPct": 49.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 36,
@@ -3294,7 +3385,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 37,
@@ -3322,7 +3414,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 38,
@@ -3350,7 +3443,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 39,
@@ -3378,7 +3472,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 40,
@@ -3406,7 +3501,8 @@
      "isNewTop20": false,
      "netDelta": -4431147,
      "netDeltaPct": -17.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 41,
@@ -3434,7 +3530,8 @@
      "isNewTop20": false,
      "netDelta": -73318433,
      "netDeltaPct": -78.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 42,
@@ -3462,7 +3559,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 43,
@@ -3490,7 +3588,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 44,
@@ -3518,7 +3617,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 45,
@@ -3546,7 +3646,8 @@
      "isNewTop20": false,
      "netDelta": 4490806,
      "netDeltaPct": 35.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 46,
@@ -3574,7 +3675,8 @@
      "isNewTop20": false,
      "netDelta": -88194264,
      "netDeltaPct": -84.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 47,
@@ -3602,7 +3704,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 48,
@@ -3630,7 +3733,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 49,
@@ -3658,7 +3762,8 @@
      "isNewTop20": false,
      "netDelta": 2393113,
      "netDeltaPct": 19.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 50,
@@ -3686,7 +3791,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     }
    ]
   },
@@ -4105,10 +4211,13 @@
       "pct": 0.0
      }
     ],
-    "newCount": 17,
-    "newStock": 13,
-    "newEtf": 4,
-    "compare": true
+    "newCount": 8,
+    "newStock": 6,
+    "newEtf": 2,
+    "compare": true,
+    "new20Count": 13,
+    "new20Stock": 9,
+    "new20Etf": 4
    },
    "items": [
     {
@@ -4137,7 +4246,8 @@
      "isNewTop20": false,
      "netDelta": 1546447200,
      "netDeltaPct": 53.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 2,
@@ -4165,7 +4275,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 3,
@@ -4193,7 +4304,8 @@
      "isNewTop20": false,
      "netDelta": -1434255392,
      "netDeltaPct": -58.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 4,
@@ -4221,7 +4333,8 @@
      "isNewTop20": false,
      "netDelta": 402339712,
      "netDeltaPct": 75.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 5,
@@ -4249,7 +4362,8 @@
      "isNewTop20": false,
      "netDelta": 116329424,
      "netDeltaPct": 15.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 6,
@@ -4277,7 +4391,8 @@
      "isNewTop20": false,
      "netDelta": 276453119,
      "netDeltaPct": 53.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 7,
@@ -4305,7 +4420,8 @@
      "isNewTop20": false,
      "netDelta": -8590173,
      "netDeltaPct": -1.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 8,
@@ -4333,7 +4449,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 9,
@@ -4361,7 +4478,8 @@
      "isNewTop20": false,
      "netDelta": -51395591,
      "netDeltaPct": -9.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 10,
@@ -4389,7 +4507,8 @@
      "isNewTop20": false,
      "netDelta": 32073628,
      "netDeltaPct": 8.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 11,
@@ -4417,7 +4536,8 @@
      "isNewTop20": false,
      "netDelta": 98785293,
      "netDeltaPct": 37.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 12,
@@ -4445,7 +4565,8 @@
      "isNewTop20": false,
      "netDelta": 246377,
      "netDeltaPct": 0.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 13,
@@ -4473,7 +4594,8 @@
      "isNewTop20": false,
      "netDelta": -44748588,
      "netDeltaPct": -14.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 14,
@@ -4501,7 +4623,8 @@
      "isNewTop20": false,
      "netDelta": 163832620,
      "netDeltaPct": 181.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 15,
@@ -4529,7 +4652,8 @@
      "isNewTop20": false,
      "netDelta": 9589147,
      "netDeltaPct": 4.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 16,
@@ -4557,7 +4681,8 @@
      "isNewTop20": false,
      "netDelta": -1131705,
      "netDeltaPct": -0.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 17,
@@ -4585,7 +4710,8 @@
      "isNewTop20": false,
      "netDelta": 105804480,
      "netDeltaPct": 87.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 18,
@@ -4613,7 +4739,8 @@
      "isNewTop20": false,
      "netDelta": 25209278,
      "netDeltaPct": 13.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 19,
@@ -4641,7 +4768,8 @@
      "isNewTop20": false,
      "netDelta": -177707761,
      "netDeltaPct": -47.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 20,
@@ -4669,7 +4797,8 @@
      "isNewTop20": false,
      "netDelta": 101701675,
      "netDeltaPct": 169.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 21,
@@ -4697,7 +4826,8 @@
      "isNewTop20": false,
      "netDelta": -34975734,
      "netDeltaPct": -18.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 22,
@@ -4725,7 +4855,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 23,
@@ -4753,7 +4884,8 @@
      "isNewTop20": false,
      "netDelta": 49654574,
      "netDeltaPct": 73.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 24,
@@ -4781,7 +4913,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 25,
@@ -4809,7 +4942,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 26,
@@ -4837,7 +4971,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 27,
@@ -4865,7 +5000,8 @@
      "isNewTop20": false,
      "netDelta": 14294779,
      "netDeltaPct": 25.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 28,
@@ -4893,7 +5029,8 @@
      "isNewTop20": false,
      "netDelta": 896498,
      "netDeltaPct": 1.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 29,
@@ -4921,7 +5058,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 30,
@@ -4949,7 +5087,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 31,
@@ -4977,7 +5116,8 @@
      "isNewTop20": false,
      "netDelta": -8137305,
      "netDeltaPct": -11.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 32,
@@ -5005,7 +5145,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 33,
@@ -5033,7 +5174,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 34,
@@ -5061,7 +5203,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 35,
@@ -5089,7 +5232,8 @@
      "isNewTop20": true,
      "netDelta": 615899,
      "netDeltaPct": 1.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 36,
@@ -5117,7 +5261,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 37,
@@ -5145,7 +5290,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 38,
@@ -5173,7 +5319,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 39,
@@ -5201,7 +5348,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 40,
@@ -5229,7 +5377,8 @@
      "isNewTop20": true,
      "netDelta": -8000077,
      "netDeltaPct": -16.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 41,
@@ -5257,7 +5406,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 42,
@@ -5285,7 +5435,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 43,
@@ -5313,7 +5464,8 @@
      "isNewTop20": false,
      "netDelta": -4997443,
      "netDeltaPct": -11.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 44,
@@ -5341,7 +5493,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 45,
@@ -5369,7 +5522,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 46,
@@ -5397,7 +5551,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 47,
@@ -5425,7 +5580,8 @@
      "isNewTop20": false,
      "netDelta": -107038147,
      "netDeltaPct": -74.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 48,
@@ -5453,7 +5609,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 49,
@@ -5481,7 +5638,8 @@
      "isNewTop20": false,
      "netDelta": -115975932,
      "netDeltaPct": -76.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 50,
@@ -5509,7 +5667,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     }
    ]
   },
@@ -5928,10 +6087,13 @@
       "pct": 0.0
      }
     ],
-    "newCount": 25,
-    "newStock": 16,
-    "newEtf": 9,
-    "compare": true
+    "newCount": 12,
+    "newStock": 9,
+    "newEtf": 3,
+    "compare": true,
+    "new20Count": 15,
+    "new20Stock": 9,
+    "new20Etf": 6
    },
    "items": [
     {
@@ -5960,7 +6122,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 2,
@@ -5988,7 +6151,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 3,
@@ -6016,7 +6180,8 @@
      "isNewTop20": false,
      "netDelta": 1190250735,
      "netDeltaPct": 284.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 4,
@@ -6044,7 +6209,8 @@
      "isNewTop20": false,
      "netDelta": 138324299,
      "netDeltaPct": 10.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 5,
@@ -6072,7 +6238,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 6,
@@ -6100,7 +6267,8 @@
      "isNewTop20": false,
      "netDelta": 16182729,
      "netDeltaPct": 1.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 7,
@@ -6128,7 +6296,8 @@
      "isNewTop20": false,
      "netDelta": -74288813,
      "netDeltaPct": -6.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 8,
@@ -6156,7 +6325,8 @@
      "isNewTop20": false,
      "netDelta": 218515025,
      "netDeltaPct": 36.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 9,
@@ -6184,7 +6354,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 10,
@@ -6212,7 +6383,8 @@
      "isNewTop20": false,
      "netDelta": 115724725,
      "netDeltaPct": 24.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 11,
@@ -6240,7 +6412,8 @@
      "isNewTop20": false,
      "netDelta": 107230012,
      "netDeltaPct": 23.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 12,
@@ -6268,7 +6441,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 13,
@@ -6296,7 +6470,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 14,
@@ -6324,7 +6499,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 15,
@@ -6352,7 +6528,8 @@
      "isNewTop20": false,
      "netDelta": 18968359,
      "netDeltaPct": 4.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 16,
@@ -6380,7 +6557,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 17,
@@ -6408,7 +6586,8 @@
      "isNewTop20": false,
      "netDelta": 25684094,
      "netDeltaPct": 7.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 18,
@@ -6436,7 +6615,8 @@
      "isNewTop20": false,
      "netDelta": -41288399,
      "netDeltaPct": -10.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 19,
@@ -6464,7 +6644,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 20,
@@ -6492,7 +6673,8 @@
      "isNewTop20": false,
      "netDelta": 48111529,
      "netDeltaPct": 16.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 21,
@@ -6520,7 +6702,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 22,
@@ -6548,7 +6731,8 @@
      "isNewTop20": false,
      "netDelta": 35119530,
      "netDeltaPct": 18.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 23,
@@ -6576,7 +6760,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 24,
@@ -6604,7 +6789,8 @@
      "isNewTop20": false,
      "netDelta": -81913177,
      "netDeltaPct": -30.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 25,
@@ -6632,7 +6818,8 @@
      "isNewTop20": false,
      "netDelta": 20530827,
      "netDeltaPct": 12.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 26,
@@ -6660,7 +6847,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 27,
@@ -6688,7 +6876,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 28,
@@ -6716,7 +6905,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 29,
@@ -6744,7 +6934,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 30,
@@ -6772,7 +6963,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 31,
@@ -6800,7 +6992,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 32,
@@ -6828,7 +7021,8 @@
      "isNewTop20": true,
      "netDelta": -3114988,
      "netDeltaPct": -2.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 33,
@@ -6856,7 +7050,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 34,
@@ -6884,7 +7079,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 35,
@@ -6912,7 +7108,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 36,
@@ -6940,7 +7137,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 37,
@@ -6968,7 +7166,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 38,
@@ -6996,7 +7195,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 39,
@@ -7024,7 +7224,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 40,
@@ -7052,7 +7253,8 @@
      "isNewTop20": false,
      "netDelta": -91691910,
      "netDeltaPct": -52.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 41,
@@ -7080,7 +7282,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 42,
@@ -7108,7 +7311,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 43,
@@ -7136,7 +7340,8 @@
      "isNewTop20": false,
      "netDelta": -538769148,
      "netDeltaPct": -88.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 44,
@@ -7164,7 +7369,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 45,
@@ -7192,7 +7398,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 46,
@@ -7220,7 +7427,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 47,
@@ -7248,7 +7456,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 48,
@@ -7276,7 +7485,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 49,
@@ -7304,7 +7514,8 @@
      "isNewTop20": false,
      "netDelta": -215150711,
      "netDeltaPct": -77.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 50,
@@ -7332,7 +7543,8 @@
      "isNewTop20": false,
      "netDelta": -94102474,
      "netDeltaPct": -61.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     }
    ]
   },
@@ -7751,10 +7963,13 @@
       "pct": 4.9
      }
     ],
-    "newCount": 23,
-    "newStock": 13,
-    "newEtf": 10,
-    "compare": true
+    "newCount": 13,
+    "newStock": 8,
+    "newEtf": 5,
+    "compare": true,
+    "new20Count": 12,
+    "new20Stock": 5,
+    "new20Etf": 7
    },
    "items": [
     {
@@ -7783,7 +7998,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 2,
@@ -7811,7 +8027,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 3,
@@ -7839,7 +8056,8 @@
      "isNewTop20": false,
      "netDelta": 598581825,
      "netDeltaPct": 47.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 4,
@@ -7867,7 +8085,8 @@
      "isNewTop20": false,
      "netDelta": 1435487795,
      "netDeltaPct": 361.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 5,
@@ -7895,7 +8114,8 @@
      "isNewTop20": false,
      "netDelta": -1126458762,
      "netDeltaPct": -41.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 6,
@@ -7923,7 +8143,8 @@
      "isNewTop20": false,
      "netDelta": 24955150,
      "netDeltaPct": 1.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 7,
@@ -7951,7 +8172,8 @@
      "isNewTop20": false,
      "netDelta": 273332067,
      "netDeltaPct": 30.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 8,
@@ -7979,7 +8201,8 @@
      "isNewTop20": false,
      "netDelta": 578684839,
      "netDeltaPct": 206.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 9,
@@ -8007,7 +8230,8 @@
      "isNewTop20": false,
      "netDelta": 137443433,
      "netDeltaPct": 23.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 10,
@@ -8035,7 +8259,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 11,
@@ -8063,7 +8288,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 12,
@@ -8091,7 +8317,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 13,
@@ -8119,7 +8346,8 @@
      "isNewTop20": false,
      "netDelta": -371115349,
      "netDeltaPct": -37.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 14,
@@ -8147,7 +8375,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 15,
@@ -8175,7 +8404,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 16,
@@ -8203,7 +8433,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 17,
@@ -8231,7 +8462,8 @@
      "isNewTop20": false,
      "netDelta": -59465105,
      "netDeltaPct": -10.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 18,
@@ -8259,7 +8491,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 19,
@@ -8287,7 +8520,8 @@
      "isNewTop20": false,
      "netDelta": -99834518,
      "netDeltaPct": -17.7,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 20,
@@ -8315,7 +8549,8 @@
      "isNewTop20": false,
      "netDelta": 15320939,
      "netDeltaPct": 3.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 21,
@@ -8343,7 +8578,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 22,
@@ -8371,7 +8607,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 23,
@@ -8399,7 +8636,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 24,
@@ -8427,7 +8665,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 25,
@@ -8455,7 +8694,8 @@
      "isNewTop20": false,
      "netDelta": -173741712,
      "netDeltaPct": -38.3,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 26,
@@ -8483,7 +8723,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 27,
@@ -8511,7 +8752,8 @@
      "isNewTop20": true,
      "netDelta": 62727166,
      "netDeltaPct": 30.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 28,
@@ -8539,7 +8781,8 @@
      "isNewTop20": false,
      "netDelta": -198295877,
      "netDeltaPct": -47.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 29,
@@ -8567,7 +8810,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 30,
@@ -8595,7 +8839,8 @@
      "isNewTop20": false,
      "netDelta": -786738393,
      "netDeltaPct": -79.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 31,
@@ -8623,7 +8868,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 32,
@@ -8651,7 +8897,8 @@
      "isNewTop20": false,
      "netDelta": -932353487,
      "netDeltaPct": -84.1,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 33,
@@ -8679,7 +8926,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 34,
@@ -8707,7 +8955,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 35,
@@ -8735,7 +8984,8 @@
      "isNewTop20": false,
      "netDelta": -41524623,
      "netDeltaPct": -21.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 36,
@@ -8763,7 +9013,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 37,
@@ -8791,7 +9042,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 38,
@@ -8819,7 +9071,8 @@
      "isNewTop20": false,
      "netDelta": -293681697,
      "netDeltaPct": -68.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 39,
@@ -8847,7 +9100,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 40,
@@ -8875,7 +9129,8 @@
      "isNewTop20": false,
      "netDelta": -1312946517,
      "netDeltaPct": -90.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 41,
@@ -8903,7 +9158,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 42,
@@ -8931,7 +9187,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 43,
@@ -8959,7 +9216,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 44,
@@ -8987,7 +9245,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 45,
@@ -9015,7 +9274,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 46,
@@ -9043,7 +9303,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 47,
@@ -9071,7 +9332,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 48,
@@ -9099,7 +9361,8 @@
      "isNewTop20": false,
      "netDelta": -314009856,
      "netDeltaPct": -74.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 49,
@@ -9127,7 +9390,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 50,
@@ -9155,7 +9419,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     }
    ]
   },
@@ -9574,10 +9839,13 @@
       "pct": 4.5
      }
     ],
-    "newCount": 24,
-    "newStock": 14,
-    "newEtf": 10,
-    "compare": true
+    "newCount": 13,
+    "newStock": 9,
+    "newEtf": 4,
+    "compare": true,
+    "new20Count": 14,
+    "new20Stock": 6,
+    "new20Etf": 8
    },
    "items": [
     {
@@ -9606,7 +9874,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 2,
@@ -9634,7 +9903,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 3,
@@ -9662,7 +9932,8 @@
      "isNewTop20": false,
      "netDelta": 888413784,
      "netDeltaPct": 46.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 4,
@@ -9690,7 +9961,8 @@
      "isNewTop20": false,
      "netDelta": 1330603749,
      "netDeltaPct": 128.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 5,
@@ -9718,7 +9990,8 @@
      "isNewTop20": false,
      "netDelta": 722957614,
      "netDeltaPct": 52.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 6,
@@ -9746,7 +10019,8 @@
      "isNewTop20": false,
      "netDelta": 1673904514,
      "netDeltaPct": 475.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 7,
@@ -9774,7 +10048,8 @@
      "isNewTop20": false,
      "netDelta": 378583181,
      "netDeltaPct": 37.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 8,
@@ -9802,7 +10077,8 @@
      "isNewTop20": false,
      "netDelta": 459081246,
      "netDeltaPct": 77.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 9,
@@ -9830,7 +10106,8 @@
      "isNewTop20": false,
      "netDelta": 158729747,
      "netDeltaPct": 18.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 10,
@@ -9858,7 +10135,8 @@
      "isNewTop20": false,
      "netDelta": 23960641,
      "netDeltaPct": 2.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 11,
@@ -9886,7 +10164,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 12,
@@ -9914,7 +10193,8 @@
      "isNewTop20": false,
      "netDelta": 291028467,
      "netDeltaPct": 63.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 13,
@@ -9942,7 +10222,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 14,
@@ -9970,7 +10251,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 15,
@@ -9998,7 +10280,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 16,
@@ -10026,7 +10309,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 17,
@@ -10054,7 +10338,8 @@
      "isNewTop20": true,
      "netDelta": 367214280,
      "netDeltaPct": 143.6,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 18,
@@ -10082,7 +10367,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 19,
@@ -10110,7 +10396,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 20,
@@ -10138,7 +10425,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 21,
@@ -10166,7 +10454,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 22,
@@ -10194,7 +10483,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 23,
@@ -10222,7 +10512,8 @@
      "isNewTop20": false,
      "netDelta": -8868109,
      "netDeltaPct": -1.9,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 24,
@@ -10250,7 +10541,8 @@
      "isNewTop20": false,
      "netDelta": 141758839,
      "netDeltaPct": 53.2,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 25,
@@ -10278,7 +10570,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 26,
@@ -10306,7 +10599,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": true
     },
     {
      "rank": 27,
@@ -10334,7 +10628,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 28,
@@ -10362,7 +10657,8 @@
      "isNewTop20": true,
      "netDelta": 152896581,
      "netDeltaPct": 83.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 29,
@@ -10390,7 +10686,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 30,
@@ -10418,7 +10715,8 @@
      "isNewTop20": false,
      "netDelta": -723290040,
      "netDeltaPct": -72.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 31,
@@ -10446,7 +10744,8 @@
      "isNewTop20": false,
      "netDelta": -658359421,
      "netDeltaPct": -70.8,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 32,
@@ -10474,7 +10773,8 @@
      "isNewTop20": false,
      "netDelta": -1062074214,
      "netDeltaPct": -80.5,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 33,
@@ -10502,7 +10802,8 @@
      "isNewTop20": false,
      "netDelta": -57663463,
      "netDeltaPct": -18.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 34,
@@ -10530,7 +10831,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 35,
@@ -10558,7 +10860,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 36,
@@ -10586,7 +10889,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 37,
@@ -10614,7 +10918,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 38,
@@ -10642,7 +10947,8 @@
      "isNewTop20": false,
      "netDelta": -258608445,
      "netDeltaPct": -54.0,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 39,
@@ -10670,7 +10976,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 40,
@@ -10698,7 +11005,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 41,
@@ -10726,7 +11034,8 @@
      "isNewTop20": false,
      "netDelta": -291143443,
      "netDeltaPct": -58.4,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 42,
@@ -10754,7 +11063,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 43,
@@ -10782,7 +11092,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 44,
@@ -10810,7 +11121,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 45,
@@ -10838,7 +11150,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 46,
@@ -10866,7 +11179,8 @@
      "isNewTop20": true,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 47,
@@ -10894,7 +11208,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 48,
@@ -10922,7 +11237,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 49,
@@ -10950,7 +11266,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     },
     {
      "rank": 50,
@@ -10978,7 +11295,8 @@
      "isNewTop20": false,
      "netDelta": null,
      "netDeltaPct": null,
-     "compare": true
+     "compare": true,
+     "isNewTop10": false
     }
    ]
   }
