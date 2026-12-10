@@ -1069,5 +1069,158 @@
   "strategy": "반도체 장비 1위, AI 투자 사이클 수혜",
   "issuer": null,
   "officialUrl": null
+ },
+ "US92864M3016": {
+  "nameKo": "볼래틸리티셰어즈 2X 비트코인 전략 ETF",
+  "ticker": "BITX",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "비트코인 선물 일간 수익률 2배, 단기 트레이딩 전용",
+  "issuer": "Volatility Shares",
+  "officialUrl": "https://www.volatilityshares.com/bitx"
+ },
+ "US0846707026": {
+  "nameKo": "버크셔 해서웨이 B",
+  "ticker": "BRK.B",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "버핏의 지주회사, 보험·철도·에너지 등 다각화",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US37954Y3844": {
+  "nameKo": "글로벌X 사이버보안 ETF",
+  "ticker": "BUG",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "사이버보안 기업 테마, 지수 추종",
+  "issuer": "Global X",
+  "officialUrl": "https://www.globalxetfs.com/funds/bug"
+ },
+ "US92864M7983": {
+  "nameKo": "볼래틸리티셰어즈 2X 이더 ETF",
+  "ticker": "ETHU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "이더 선물 일간 수익률 2배, 단기 트레이딩 전용",
+  "issuer": "Volatility Shares",
+  "officialUrl": "https://www.volatilityshares.com/ethu"
+ },
+ "US80004C2008": {
+  "nameKo": "샌디스크",
+  "ticker": "SNDK",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "플래시 메모리·스토리지 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "NL0009805522": {
+  "nameKo": "얀덱스",
+  "ticker": "YNDX",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "러시아 검색·인터넷 기업, 현재 네비우스 그룹으로 사명 변경",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US90184D1000": {
+  "nameKo": "트위스트 바이오사이언스",
+  "ticker": "TWST",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "합성 DNA·유전자 합성 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US74349Y7040": {
+  "nameKo": "프로셰어즈 울트라 비트코인 ETF",
+  "ticker": "BITU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "비트코인 지수 일간 수익률 2배, 단기 트레이딩 전용",
+  "issuer": "ProShares",
+  "officialUrl": "https://www.proshares.com/our-etfs/leveraged-and-inverse/bitu"
+ },
+ "US6792951054": {
+  "nameKo": "옥타",
+  "ticker": "OKTA",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "클라우드 신원·접근 관리 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US46432F3394": {
+  "nameKo": "아이셰어즈 MSCI 미국 퀄리티 팩터 ETF",
+  "ticker": "QUAL",
+  "type": "ETF",
+  "etfType": "지수 추종",
+  "strategy": "고수익성·저부채 우량주 선별, 퀄리티 팩터",
+  "issuer": "iShares",
+  "officialUrl": "https://www.ishares.com/us/products/etf-investments?ticker=QUAL"
+ },
+ "US88340F1755": {
+  "nameKo": "레버리지셰어즈 1X 숏 앤스로픽 데일리 ETF",
+  "ticker": "ANSS",
+  "type": "ETF",
+  "etfType": "1x 인버스",
+  "strategy": "앤스로픽 주가 일간 -1배, 인버스 단기 전용",
+  "issuer": "Leverage Shares",
+  "officialUrl": "https://leverageshares.com/us/etfs/leverage-shares-1x-short-anthropic-daily-etf"
+ },
+ "US6078281002": {
+  "nameKo": "모덱서스 솔루션스",
+  "ticker": "MOD",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "열관리·HVAC 솔루션 기업, 삼성전자 인수 발표",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "KYG6S38M1318": {
+  "nameKo": "오마이홈",
+  "ticker": "OMH",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "싱가포르 부동산 중개·프롭테크 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US33734X8469": {
+  "nameKo": "퍼스트트러스트 나스닥 사이버보안 ETF",
+  "ticker": "CIBR",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "사이버보안 기업 테마, 지수 추종",
+  "issuer": "First Trust",
+  "officialUrl": "http://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=CIBR"
+ },
+ "US34959E1091": {
+  "nameKo": "포티넷",
+  "ticker": "FTNT",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "네트워크 보안·방화벽 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "KYG9897X1566": {
+  "nameKo": "중차오",
+  "ticker": "ZCMD",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "중국 의료 정보·교육 플랫폼 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US92891H7052": {
+  "nameKo": "볼래틸리티셰어즈 2X 롱 VIX 선물 ETF",
+  "ticker": "UVIX",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "VIX 선물 지수 일간 수익률 2배, 단기 트레이딩 전용",
+  "issuer": "Volatility Shares",
+  "officialUrl": "https://www.volatilityshares.com/uvix"
  }
 }
