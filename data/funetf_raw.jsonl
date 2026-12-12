@@ -60,3 +60,8 @@
 {"isin": "US90184D1000", "ticker": "TWST", "name": "트위스트 바이오사이언스", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음(자동완성 미검색) — 국내 ETF 편입 0건"}
 {"isin": "KYG6S38M1318", "ticker": "OMH", "name": "오마이홈", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음(자동완성 미검색) — 국내 ETF 편입 0건"}
 {"isin": "US8629453007", "ticker": "ASST", "name": "스트라이브", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음(자동완성 미검색) — 국내 ETF 편입 0건"}
+{"isin": "US88160R1014", "ticker": "TSLA", "name": "테슬라", "total": 105, "note": "26.12.11 FunETF 조회 신규 수집(총 105건 중 보유비율 상위 5)", "etfs": [["0132K0", "PLUS 테슬라위클리커버드콜채권혼합", 66.23, 1038, -4.22], ["447770", "TIGER 테슬라채권혼합Fn", 55.44, 4268, -4.76], ["475080", "KODEX 테슬라커버드콜채권혼합액티브", 39.58, 2671, -2.97], ["459560", "KODEX 테슬라밸류체인FactSet", 26.41, 285, -10.65], ["449580", "RISE 테슬라애플아마존채권혼합", 26.01, 194, -2.31]]}
+{"isin": "US37637K1088", "ticker": "", "name": "GITLAB INC CL A", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음 — 'GITLAB'(종목명)·'GTLB US'(티커) 자동완성 모두 결과 없음(26.12.11 조회)"}
+{"isin": "VGG752711660", "ticker": "", "name": "RETO ECO-SOLUTIONS, INC.", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음 — 'RETO' 자동완성 결과 없음(26.12.11 조회)"}
+{"isin": "KYG9897X1566", "ticker": "ZCMD", "name": "중차오", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음 — 'ZCMD US'·'중차오' 자동완성 모두 결과 없음(26.12.11 조회)"}
+{"isin": "KYG8071C1371", "ticker": "", "name": "707 CAYMAN HOLDINGS LIMITED", "total": 0, "etfs": [], "note": "FunETF 구성종목 마스터에 없음 — '707' 자동완성은 GS리테일(007070)·SANKEN ELECTRIC(6707 JP)만 매칭(26.12.11 조회)"}
