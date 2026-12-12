@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T08:04:01+09:00",
+ "updatedAt": "2026-12-13T08:00:56+09:00",
  "source": {
   "name": "한국예탁결제원 증권정보포털(SEIBro)",
   "page": "https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/ovsSec/BIP_CNTS10013V.xml&menuNo=921",
@@ -49,7 +49,7 @@
    "end": "20261211",
    "range": "2026.12.05 ~ 2026.12.11",
    "short": "12.05~12.11",
-   "fetchedAt": "2026-12-12T07:55:32+09:00",
+   "fetchedAt": "2026-12-13T07:52:41+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
@@ -58,7 +58,7 @@
     "end": "20261204",
     "range": "2026.11.28 ~ 2026.12.04",
     "short": "11.28~12.04",
-    "fetchedAt": "2026-12-12T07:55:32+09:00",
+    "fetchedAt": "2026-12-13T07:52:41+09:00",
     "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
     "count": 50,
     "items": [
@@ -1925,7 +1925,7 @@
    "end": "20261211",
    "range": "2026.11.12 ~ 2026.12.11",
    "short": "11.12~12.11",
-   "fetchedAt": "2026-12-12T07:55:45+09:00",
+   "fetchedAt": "2026-12-13T07:52:51+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
@@ -1934,7 +1934,7 @@
     "end": "20261111",
     "range": "2026.10.12 ~ 2026.11.11",
     "short": "10.12~11.11",
-    "fetchedAt": "2026-12-12T07:55:45+09:00",
+    "fetchedAt": "2026-12-13T07:52:51+09:00",
     "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
     "count": 50,
     "items": [
@@ -3801,7 +3801,7 @@
    "end": "20261211",
    "range": "2026.09.12 ~ 2026.12.11",
    "short": "09.12~12.11",
-   "fetchedAt": "2026-12-12T07:56:36+09:00",
+   "fetchedAt": "2026-12-13T07:53:36+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
@@ -3810,7 +3810,7 @@
     "end": "20260911",
     "range": "2026.06.12 ~ 2026.09.11",
     "short": "06.12~09.11",
-    "fetchedAt": "2026-12-12T07:56:36+09:00",
+    "fetchedAt": "2026-12-13T07:53:36+09:00",
     "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
     "count": 50,
     "items": [
@@ -5677,7 +5677,7 @@
    "end": "20261211",
    "range": "2026.06.12 ~ 2026.12.11",
    "short": "06.12~12.11",
-   "fetchedAt": "2026-12-12T07:58:19+09:00",
+   "fetchedAt": "2026-12-13T07:55:14+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
@@ -5686,7 +5686,7 @@
     "end": "20260611",
     "range": "2025.12.12 ~ 2026.06.11",
     "short": "12.12~06.11",
-    "fetchedAt": "2026-12-12T07:58:19+09:00",
+    "fetchedAt": "2026-12-13T07:55:14+09:00",
     "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
     "count": 50,
     "items": [
@@ -7553,7 +7553,7 @@
    "end": "20261211",
    "range": "2026.03.12 ~ 2026.12.11",
    "short": "03.12~12.11",
-   "fetchedAt": "2026-12-12T08:00:46+09:00",
+   "fetchedAt": "2026-12-13T07:57:34+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
@@ -7562,7 +7562,7 @@
     "end": "20260311",
     "range": "2025.06.12 ~ 2026.03.11",
     "short": "06.12~03.11",
-    "fetchedAt": "2026-12-12T08:00:46+09:00",
+    "fetchedAt": "2026-12-13T07:57:34+09:00",
     "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
     "count": 50,
     "items": [
@@ -7819,102 +7819,102 @@
       "netBuy": 238006867
      },
      {
+      "isin": "US88636R2307",
+      "nameKo": "DEFIANCE DAILY TARGET 2X LONG IONQ ETF",
+      "type": "ETF",
+      "rank": 37,
+      "netBuy": 233550871
+     },
+     {
       "isin": "US7731211089",
       "nameKo": "ROCKET LAB CORPORATION COM USD0.0001",
       "type": "STOCK",
-      "rank": 37,
+      "rank": 38,
       "netBuy": 230690502
      },
      {
       "isin": "US46143U4922",
       "nameKo": "TRADR 2X LONG SMR DAILY ETF",
       "type": "ETF",
-      "rank": 38,
+      "rank": 39,
       "netBuy": 222923497
      },
      {
       "isin": "US88636W6509",
       "nameKo": "디파이언스 2X 롱 IREN",
       "type": "ETF",
-      "rank": 39,
+      "rank": 40,
       "netBuy": 222250805
      },
      {
       "isin": "US88634T4931",
       "nameKo": "TIDAL TRUST II YIELDMAX MSTR OPTION INCOME STRATEG",
       "type": "ETF",
-      "rank": 40,
+      "rank": 41,
       "netBuy": 221214342
      },
      {
       "isin": "US00217D1000",
       "nameKo": "AST SPACEMOBILE INC CL A",
       "type": "STOCK",
-      "rank": 41,
+      "rank": 42,
       "netBuy": 200612361
      },
      {
       "isin": "US92189F6768",
       "nameKo": "반에크 반도체",
       "type": "ETF",
-      "rank": 42,
+      "rank": 43,
       "netBuy": 199989407
      },
      {
       "isin": "US55024U1097",
       "nameKo": "LUMENTUM HOLDINGS INC SOFF 39520207144 US46612J5074",
       "type": "STOCK",
-      "rank": 43,
+      "rank": 44,
       "netBuy": 197020142
      },
      {
       "isin": "US25461A8669",
       "nameKo": "DIREXION DAILY MSFT BULL 1 5X ETF",
       "type": "ETF",
-      "rank": 44,
+      "rank": 45,
       "netBuy": 185165419
+     },
+     {
+      "isin": "US88636R5110",
+      "nameKo": "DEFIANCE DAILY TARGET 2X LONG ORCL ETF",
+      "type": "ETF",
+      "rank": 46,
+      "netBuy": 184869884
      },
      {
       "isin": "US25461A3876",
       "nameKo": "디렉시온 MSCI 코리아 불 3X",
       "type": "ETF",
-      "rank": 45,
+      "rank": 47,
       "netBuy": 184803375
+     },
+     {
+      "isin": "US08862E1091",
+      "nameKo": "BEYOND MEAT INC",
+      "type": "STOCK",
+      "rank": 48,
+      "netBuy": 170552326
      },
      {
       "isin": "US11135F1012",
       "nameKo": "브로드컴",
       "type": "STOCK",
-      "rank": 46,
+      "rank": 49,
       "netBuy": 169988051
      },
      {
       "isin": "US19260Q1076",
       "nameKo": "코인베이스",
       "type": "STOCK",
-      "rank": 47,
-      "netBuy": 159687910
-     },
-     {
-      "isin": "US7707001027",
-      "nameKo": "ROBINHOOD MARKETS INC",
-      "type": "STOCK",
-      "rank": 48,
-      "netBuy": 159608688
-     },
-     {
-      "isin": "US8740391003",
-      "nameKo": "TSMC ADR",
-      "type": "STOCK",
-      "rank": 49,
-      "netBuy": 158943532
-     },
-     {
-      "isin": "US92864M8304",
-      "nameKo": "2X SOLANA ETF",
-      "type": "ETF",
       "rank": 50,
-      "netBuy": 158645695
+      "netBuy": 159687910
      }
     ]
    },
@@ -7924,13 +7924,13 @@
     "etf": 18111232505,
     "etfCount": 20,
     "stockPrev": 13517176180,
-    "etfPrev": 10693956590,
+    "etfPrev": 10705256656,
     "stockChange": -25.3,
-    "etfChange": 69.4,
+    "etfChange": 69.2,
     "total": 28204163573,
-    "totalPrev": 24211132770,
-    "totalChange": 16.5,
-    "totalChangeAmt": 3993030803,
+    "totalPrev": 24222432836,
+    "totalChange": 16.4,
+    "totalChangeAmt": 3981730737,
     "etfGroups": [
      {
       "label": "레버리지·인버스",
@@ -8716,10 +8716,10 @@
      "netBuy": 275035129,
      "buyRatio": 52.1,
      "typeRank": 17,
-     "prevRank": 24,
-     "prevSeibroRank": 45,
+     "prevRank": 26,
+     "prevSeibroRank": 47,
      "prevNetBuy": 184803375,
-     "rankDelta": 7,
+     "rankDelta": 9,
      "isNewTop10": false,
      "isNewTop20": true,
      "netDelta": 90231754,
@@ -8977,10 +8977,10 @@
      "netBuy": 148619508,
      "buyRatio": 57.6,
      "typeRank": 21,
-     "prevRank": 22,
-     "prevSeibroRank": 42,
+     "prevRank": 23,
+     "prevSeibroRank": 43,
      "prevNetBuy": 199989407,
-     "rankDelta": 1,
+     "rankDelta": 2,
      "isNewTop10": false,
      "isNewTop20": false,
      "netDelta": -51369899,
@@ -9429,7 +9429,7 @@
    "end": "20261211",
    "range": "2025.12.12 ~ 2026.12.11",
    "short": "12.12~12.11",
-   "fetchedAt": "2026-12-12T08:04:01+09:00",
+   "fetchedAt": "2026-12-13T08:00:56+09:00",
    "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
    "count": 50,
    "stale": false,
@@ -9438,7 +9438,7 @@
     "end": "20251211",
     "range": "2024.12.12 ~ 2025.12.11",
     "short": "12.12~12.11",
-    "fetchedAt": "2026-12-12T08:04:01+09:00",
+    "fetchedAt": "2026-12-13T08:00:56+09:00",
     "source": "SEIBro 종목별내역(주식TOP50) · 결제금액/순매수결제/미국 · via http",
     "count": 50,
     "items": [
@@ -9604,193 +9604,193 @@
       "netBuy": 410208880
      },
      {
+      "isin": "US26923N4622",
+      "nameKo": "T-Rex 2X Long MSTR Daily Target ETF",
+      "type": "ETF",
+      "rank": 24,
+      "netBuy": 404846260
+     },
+     {
       "isin": "US88634T8247",
       "nameKo": "TD YILDMX CN ETF",
       "type": "ETF",
-      "rank": 24,
+      "rank": 25,
       "netBuy": 375895693
      },
      {
       "isin": "US74347R2067",
       "nameKo": "프로셰어즈 울트라 QQQ",
       "type": "ETF",
-      "rank": 25,
+      "rank": 26,
       "netBuy": 360204293
+     },
+     {
+      "isin": "US74347G4405",
+      "nameKo": "PROSHARES BITCOIN STRATEGY ETF",
+      "type": "ETF",
+      "rank": 27,
+      "netBuy": 310609188
      },
      {
       "isin": "US75629V1044",
       "nameKo": "RECURSION PHARMACEUTICALS INC",
       "type": "STOCK",
-      "rank": 26,
+      "rank": 28,
       "netBuy": 304777612
      },
      {
       "isin": "US7731211089",
       "nameKo": "ROCKET LAB CORPORATION COM USD0.0001",
       "type": "STOCK",
-      "rank": 27,
+      "rank": 29,
       "netBuy": 299984654
      },
      {
       "isin": "US92864M7983",
       "nameKo": "볼래틸리티셰어즈 2X 이더 ETF",
       "type": "ETF",
-      "rank": 28,
+      "rank": 30,
       "netBuy": 299294543
      },
      {
       "isin": "US92864M4006",
       "nameKo": "2X ETHER ETF",
       "type": "ETF",
-      "rank": 29,
+      "rank": 31,
       "netBuy": 293422024
      },
      {
       "isin": "US7707001027",
       "nameKo": "ROBINHOOD MARKETS INC",
       "type": "STOCK",
-      "rank": 30,
+      "rank": 32,
       "netBuy": 285394440
      },
      {
       "isin": "US02079K1079",
       "nameKo": "알파벳 C",
       "type": "STOCK",
-      "rank": 31,
+      "rank": 33,
       "netBuy": 278385409
      },
      {
       "isin": "US88023B1035",
       "nameKo": "Tempus AI Inc",
       "type": "STOCK",
-      "rank": 32,
+      "rank": 34,
       "netBuy": 274786310
      },
      {
       "isin": "US88636J5276",
       "nameKo": "YIELDMAX ULTRA OPT INC STRTGY ETF",
       "type": "ETF",
-      "rank": 33,
+      "rank": 35,
       "netBuy": 274531408
      },
      {
       "isin": "US78463V1070",
       "nameKo": "SPDR 골드 셰어즈",
       "type": "ETF",
-      "rank": 34,
+      "rank": 36,
       "netBuy": 265191446
      },
      {
       "isin": "US78433H6751",
       "nameKo": "NEOS 나스닥100 하이인컴",
       "type": "ETF",
-      "rank": 35,
+      "rank": 37,
       "netBuy": 263522183
      },
      {
       "isin": "US25461A8099",
       "nameKo": "DIREXION DAILY META BULL 2X SHARES",
       "type": "ETF",
-      "rank": 36,
+      "rank": 38,
       "netBuy": 243920700
      },
      {
       "isin": "US3168411052",
       "nameKo": "FIGMA INC",
       "type": "STOCK",
-      "rank": 37,
+      "rank": 39,
       "netBuy": 236128951
      },
      {
       "isin": "US64110L1061",
       "nameKo": "넷플릭스",
       "type": "STOCK",
-      "rank": 38,
+      "rank": 40,
       "netBuy": 232675553
      },
      {
       "isin": "US46143U4922",
       "nameKo": "TRADR 2X LONG SMR DAILY ETF",
       "type": "ETF",
-      "rank": 39,
+      "rank": 41,
       "netBuy": 222923497
      },
      {
       "isin": "US88636J4444",
       "nameKo": "TIDAL TRUST II YIELDMAX TSLA OPTION INCOME STRATEG",
       "type": "ETF",
-      "rank": 40,
+      "rank": 42,
       "netBuy": 218577534
      },
      {
       "isin": "VGG794831062",
       "nameKo": "SEALSQ CR WI ORD",
       "type": "STOCK",
-      "rank": 41,
+      "rank": 43,
       "netBuy": 218248721
      },
      {
       "isin": "US21873S1087",
       "nameKo": "코어위브",
       "type": "STOCK",
-      "rank": 42,
+      "rank": 44,
       "netBuy": 213449575
      },
      {
       "isin": "US67079K1007",
       "nameKo": "뉴스케일 파워",
       "type": "STOCK",
-      "rank": 43,
+      "rank": 45,
       "netBuy": 204963324
      },
      {
       "isin": "US46641Q3323",
       "nameKo": "JP모건 에쿼티 프리미엄 인컴",
       "type": "ETF",
-      "rank": 44,
+      "rank": 46,
       "netBuy": 204256325
      },
      {
       "isin": "US19260Q1076",
       "nameKo": "코인베이스",
       "type": "STOCK",
-      "rank": 45,
+      "rank": 47,
       "netBuy": 201260509
+     },
+     {
+      "isin": "US08862E1091",
+      "nameKo": "BEYOND MEAT INC",
+      "type": "STOCK",
+      "rank": 48,
+      "netBuy": 175340599
      },
      {
       "isin": "US46222L1089",
       "nameKo": "아이온큐",
       "type": "STOCK",
-      "rank": 46,
+      "rank": 49,
       "netBuy": 174665064
      },
      {
       "isin": "US88634T7744",
       "nameKo": "YIELDMAX NVDA OPTION INCOME STRATEGY ETF",
       "type": "ETF",
-      "rank": 47,
-      "netBuy": 171026391
-     },
-     {
-      "isin": "US55024U1097",
-      "nameKo": "LUMENTUM HOLDINGS INC SOFF 39520207144 US46612J5074",
-      "type": "STOCK",
-      "rank": 48,
-      "netBuy": 170315864
-     },
-     {
-      "isin": "US88636W6509",
-      "nameKo": "디파이언스 2X 롱 IREN",
-      "type": "ETF",
-      "rank": 49,
-      "netBuy": 166620191
-     },
-     {
-      "isin": "US88636R2307",
-      "nameKo": "DEFIANCE DAILY TARGET 2X LONG IONQ ETF",
-      "type": "ETF",
       "rank": 50,
-      "netBuy": 157314719
+      "netBuy": 171026391
      }
     ]
    },
@@ -9800,13 +9800,13 @@
     "etf": 21097611757,
     "etfCount": 20,
     "stockPrev": 13187512734,
-    "etfPrev": 11330963589,
+    "etfPrev": 11538976154,
     "stockChange": -2.9,
-    "etfChange": 86.2,
+    "etfChange": 82.8,
     "total": 33904355755,
-    "totalPrev": 24518476323,
-    "totalChange": 38.3,
-    "totalChangeAmt": 9385879432,
+    "totalPrev": 24726488888,
+    "totalChange": 37.1,
+    "totalChangeAmt": 9177866867,
     "etfGroups": [
      {
       "label": "레버리지·인버스",
@@ -9842,9 +9842,9 @@
     "newCount": 12,
     "newStock": 9,
     "newEtf": 3,
-    "new20Count": 13,
+    "new20Count": 14,
     "new20Stock": 6,
-    "new20Etf": 7,
+    "new20Etf": 8,
     "compare": true
    },
    "items": [
@@ -10012,10 +10012,10 @@
      "netBuy": 2031697074,
      "buyRatio": 80.7,
      "typeRank": 4,
-     "prevRank": 14,
-     "prevSeibroRank": 25,
+     "prevRank": 15,
+     "prevSeibroRank": 26,
      "prevNetBuy": 360204293,
-     "rankDelta": 10,
+     "rankDelta": 11,
      "isNewTop10": true,
      "isNewTop20": false,
      "netDelta": 1671492781,
@@ -10331,12 +10331,12 @@
      "netBuy": 618733983,
      "buyRatio": 77.7,
      "typeRank": 13,
-     "prevRank": 19,
-     "prevSeibroRank": 35,
+     "prevRank": 21,
+     "prevSeibroRank": 37,
      "prevNetBuy": 263522183,
-     "rankDelta": 6,
+     "rankDelta": 8,
      "isNewTop10": false,
-     "isNewTop20": false,
+     "isNewTop20": true,
      "netDelta": 355211800,
      "netDeltaPct": 134.8,
      "compare": true
@@ -10447,10 +10447,10 @@
      "netBuy": 480876615,
      "buyRatio": 54.6,
      "typeRank": 7,
-     "prevRank": 23,
-     "prevSeibroRank": 46,
+     "prevRank": 24,
+     "prevSeibroRank": 49,
      "prevNetBuy": 174665064,
-     "rankDelta": 16,
+     "rankDelta": 17,
      "isNewTop10": true,
      "isNewTop20": true,
      "netDelta": 306211551,
@@ -10564,7 +10564,7 @@
      "buyRatio": 61.7,
      "typeRank": 9,
      "prevRank": 15,
-     "prevSeibroRank": 31,
+     "prevSeibroRank": 33,
      "prevNetBuy": 278385409,
      "rankDelta": 6,
      "isNewTop10": true,
@@ -10680,7 +10680,7 @@
      "buyRatio": 58.1,
      "typeRank": 12,
      "prevRank": 21,
-     "prevSeibroRank": 43,
+     "prevSeibroRank": 45,
      "prevNetBuy": 204963324,
      "rankDelta": 9,
      "isNewTop10": false,
@@ -10766,10 +10766,10 @@
      "netBuy": 273696079,
      "buyRatio": 57.9,
      "typeRank": 19,
-     "prevRank": 15,
-     "prevSeibroRank": 28,
+     "prevRank": 17,
+     "prevSeibroRank": 30,
      "prevNetBuy": 299294543,
-     "rankDelta": -4,
+     "rankDelta": -2,
      "isNewTop10": false,
      "isNewTop20": false,
      "netDelta": -25598464,
