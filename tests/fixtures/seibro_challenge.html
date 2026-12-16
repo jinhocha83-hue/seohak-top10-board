@@ -1,0 +1,27 @@
+<!--
+  축약 픽스처: 2026-12-16 12:57 KST 에 https://seibro.or.kr/websquare/control.jsp?... 를
+  그대로 GET 했을 때 받은 34,707바이트 FingerprintJS 봇 차단 챌린지 페이지의 머리/꼬리만 남긴 것.
+  (지문 계산 스크립트 본문은 생략, 판별에 필요한 표식만 유지)
+-->
+<script type="module">
+/* FingerprintJS v3.4.1 — Copyright (c) FingerprintJS, Inc. (MIT) */
+var ue = { load: function () {} };
+ue.load().then(fp => fp.get()).then(result => {
+	const body = {
+			'__fingerprintId': result.visitorId,
+			'__uuid': '009e577d-7256-440f-add4-e5365345ddef',
+			'result': result
+		}
+	const targetUrl = window.location.pathname + window.location.search;
+	fetch(targetUrl, {
+		method: 'POST',
+		redirect: 'follow',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(body)
+	}).then(res => {
+		if (res.status === 204) {
+			location.reload()
+		}
+	});
+});
+</script>

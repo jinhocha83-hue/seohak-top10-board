@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vector>
+  <data>
+    <result>
+      <RNUM value="1"/>
+      <NATION_NM value="미국"/>
+      <ISIN value="US67066G1040"/>
+      <KOR_SECN_NM value="NVIDIA CORP"/>
+      <SUM_FRSEC_BUY_AMT value="1,234,567,890"/>
+      <SUM_FRSEC_SELL_AMT value="987,654,321"/>
+      <SUM_FRSEC_TOT_AMT value="2,222,222,211"/>
+      <SUM_FRSEC_NET_BUY_AMT value="246,913,569"/>
+    </result>
+  </data>
+  <data>
+    <result>
+      <RNUM value="2"/>
+      <NATION_NM value="미국"/>
+      <ISIN value="US25459W8477"/>
+      <KOR_SECN_NM value="DIREXION DAILY SEMICONDUCTOR BULL 3X SHARES"/>
+      <SUM_FRSEC_BUY_AMT value="500,000,000"/>
+      <SUM_FRSEC_SELL_AMT value="320,000,000"/>
+      <SUM_FRSEC_TOT_AMT value="820,000,000"/>
+      <SUM_FRSEC_NET_BUY_AMT value="180,000,000"/>
+    </result>
+  </data>
+</vector>

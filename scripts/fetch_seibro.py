@@ -9,9 +9,15 @@
 직접 호출해 '결제금액 · 순매수결제 · 미국' 기준 상위 종목을 수집한다.
 
 수집 방식
+  0단계 : 응답 판별 — SEIBro가 XML 대신 HTML(차단·오류 페이지, FingerprintJS 봇 챌린지)을
+          돌려주면 XML 파서에 넘기지 않고 종류별 SeibroResponseError 로 끊는다.
+          (2026-12-15 실패: 차단 HTML → "mismatched tag: line 13, column 119")
   1순위 : XML POST (requests) — 화면이 실제로 쓰는 callServletService.jsp 를 그대로 호출
-  2순위 : Playwright(Chromium) — 페이지를 띄워 조회 조건을 세팅하고 [조회]를 눌러
-          브라우저가 받은 응답(XML)을 그대로 회수 (차단·일시 오류 대비 폴백)
+  2순위 : Playwright(Chromium) — 헤드리스 브라우저가 사이트 JS 로 봇 챌린지를 통과한 뒤,
+          같은 브라우저의 쿠키를 가진 APIRequestContext 로 XML POST 만 보낸다.
+          (화면의 WebSquare 객체 a1_radio1 등을 직접 만지지 않는다 — 부팅 전 호출로
+           ReferenceError 가 나고 화면 개편마다 깨지던 경로였다. 브라우저는 1회만 띄워
+           실행 전체에서 재사용하므로 25분 워크플로우 타임아웃도 늘지 않는다.)
   실패   : 기존 data/seibro_data.json 의 해당 기간 데이터를 그대로 보존 (stale 표시)
 
 직전 동기간 비교
@@ -28,6 +34,8 @@
   python scripts/fetch_seibro.py --periods 1w    # 한 기간만
   python scripts/fetch_seibro.py --force-browser # 폴백 경로 강제 테스트
   python scripts/fetch_seibro.py --skip-prev     # 직전 기간 없이(디버그)
+  python scripts/fetch_seibro.py --check         # 수집만 확인, 데이터 파일은 그대로(안전 점검)
+  python scripts/fetch_seibro.py --diagnose      # 접속 상태만 진단 (ready/challenge/blocked)
 """
 from __future__ import annotations
 
@@ -73,6 +81,64 @@ DATA_PATH = os.path.join(ROOT, "data", "seibro_data.json")
 CATALOG_PATH = os.path.join(ROOT, "data", "metadata_catalog.json")
 
 log = logging.getLogger("seibro")
+
+
+# --------------------------------------------------------------------------- #
+# 응답 판별 — XML 이 아닌 응답(봇 차단·오류 페이지)을 XML 파서에 넘기지 않는다
+# --------------------------------------------------------------------------- #
+class SeibroResponseError(RuntimeError):
+    """SEIBro 응답이 정상 XML 이 아닐 때. kind 로 원인을 구분한다.
+
+    kind: challenge | blocked | html | empty | malformed-xml | no-browser | no-playwright
+    """
+
+    def __init__(self, kind: str, detail: str, snippet: str = ""):
+        super().__init__(detail)
+        self.kind = kind
+        self.detail = detail
+        self.snippet = snippet
+
+    @property
+    def blocking(self) -> bool:
+        """재시도·세션갱신으로 풀리지 않는 차단(봇 챌린지·거부 페이지)."""
+        return self.kind in ("challenge", "blocked")
+
+
+CHALLENGE_MARKERS = ("__fingerprintid", "fingerprintjs")
+BLOCKED_MARKERS = ("요청하신 페이지를 표시할 수 없습니다", "Error 안내")
+PAGE_READY_MARKERS = ("websquare", "w2xpath", "bip_cnts10013v")
+
+KIND_DETAIL = {
+    "challenge": "SEIBro 봇 차단 챌린지(FingerprintJS) 응답 — 브라우저 모드로 전환해야 합니다",
+    "blocked": "SEIBro가 요청을 거부했습니다(한국예탁결제원 'Error 안내' 페이지)",
+    "html": "XML 대신 HTML 페이지가 응답했습니다",
+    "empty": "응답 본문이 비어 있습니다",
+    "malformed-xml": "SEIBro 응답 XML 형식이 깨졌습니다",
+}
+
+
+def snippet(content: bytes, limit: int = 200) -> str:
+    """로그·오류 메시지에 실을 응답 앞부분(한 줄)."""
+    try:
+        return " ".join(content[:limit].decode("utf-8", "replace").split())
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def classify_non_xml(content: bytes, content_type: str = "") -> str | None:
+    """응답이 XML 이 아니면 종류를 돌려준다. None 이면 XML 파싱을 시도해도 된다."""
+    if not content or not content.strip():
+        return "empty"
+    text = content[:5000].decode("utf-8", "replace")
+    lowered = text.lower()
+    if any(m in lowered for m in CHALLENGE_MARKERS):
+        return "challenge"
+    if any(m in text for m in BLOCKED_MARKERS):
+        return "blocked"
+    if ("<html" in lowered or "<!doctype html" in lowered
+            or "text/html" in (content_type or "").lower()):
+        return "html"
+    return None
 
 
 # --------------------------------------------------------------------------- #
@@ -189,6 +255,18 @@ def session_refresh(session) -> None:
         pass
 
 
+def probe_site(session) -> str:
+    """화면 GET 으로 접근 상태를 판별한다 → 'ready' | 'challenge' | 'blocked' | 'html'."""
+    r = session.get(PAGE_URL, timeout=40)
+    kind = classify_non_xml(r.content, r.headers.get("content-type", ""))
+    if kind in ("challenge", "blocked", "html", "empty"):
+        return kind
+    lowered = r.text.lower()
+    if any(m in lowered for m in PAGE_READY_MARKERS):
+        return "ready"
+    return "html"
+
+
 def fetch_via_http(start: str, end: str, limit: int = LIMIT,
                    timeout: int = 220, attempts: int = 3,
                    session=None) -> list[dict]:
@@ -206,11 +284,22 @@ def fetch_via_http(start: str, end: str, limit: int = LIMIT,
                        data=build_request_xml(start, end, limit).encode("utf-8"),
                        headers=headers_for_service(), timeout=timeout)
             r.raise_for_status()
-            rows = parse_service_xml(r.content)
+            rows = parse_service_xml(r.content, r.headers.get("content-type", ""))
             if not rows:
-                raise ValueError("응답에 데이터 행이 없습니다 (result=0)")
+                raise SeibroResponseError("empty", "응답에 데이터 행이 없습니다 (result=0)",
+                                          snippet(r.content))
             log.info("  HTTP OK  %s~%s  %d행  %.1fs", start, end, len(rows), r.elapsed.total_seconds())
             return rows
+        except SeibroResponseError as e:
+            if e.blocking:
+                # 봇 차단·거부 페이지 — 같은 요청을 다시 보내도 같은 답이 온다
+                raise
+            last_err = e
+            log.warning("  HTTP 실패(%d/%d) %s~%s : %s", attempt, attempts, start, end, e)
+            if attempt < attempts:
+                time.sleep(2 * attempt)
+                if session is not None:
+                    session_refresh(session)
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("  HTTP 실패(%d/%d) %s~%s : %s", attempt, attempts, start, end, e)
@@ -221,9 +310,20 @@ def fetch_via_http(start: str, end: str, limit: int = LIMIT,
     raise RuntimeError(f"HTTP 수집 실패: {last_err}")
 
 
-def parse_service_xml(content: bytes) -> list[dict]:
-    """<vector><data><result>...</result></data>...</vector> → dict 리스트."""
-    root = ET.fromstring(content)
+def parse_service_xml(content: bytes, content_type: str = "") -> list[dict]:
+    """<vector><data><result>...</result></data>...</vector> → dict 리스트.
+
+    XML 이 아닌 응답(차단·오류 HTML)과 깨진 XML 은 ExpatError 대신
+    SeibroResponseError(kind=...) 로 바꾸어 던진다.
+    """
+    kind = classify_non_xml(content, content_type)
+    if kind:
+        raise SeibroResponseError(kind, KIND_DETAIL[kind], snippet(content))
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError as e:
+        raise SeibroResponseError("malformed-xml", f"{KIND_DETAIL['malformed-xml']} ({e})",
+                                  snippet(content)) from e
     rows: list[dict] = []
     for node in root.findall("data"):
         result = node.find("result")
@@ -233,82 +333,244 @@ def parse_service_xml(content: bytes) -> list[dict]:
     return rows
 
 
-def fetch_via_browser(start: str, end: str, limit: int = LIMIT,
-                      timeout: int = 180) -> list[dict]:
-    """Playwright 폴백: 실제 화면에서 조건을 세팅하고 [조회]를 눌러 응답 XML을 회수한다."""
-    from playwright.sync_api import sync_playwright
+class BrowserSession:
+    """헤드리스 Chromium 세션 — 사이트의 봇 차단 챌린지를 브라우저 JS 가 스스로 통과한다.
 
-    captured: dict[str, bytes] = {}
+    통과한 뒤에는 그 브라우저의 쿠키를 가진 APIRequestContext 로 XML POST 만 보낸다.
+    화면의 WebSquare 객체(a1_radio1·getPList 등)를 직접 만지지 않는다 — 부팅 전에 호출해
+    `ReferenceError: a1_radio1 is not defined` 가 나고 화면 개편마다 깨지던 경로였다.
+    """
 
-    def on_response(resp):
+    def __init__(self, timeout: int = 180):
+        self.timeout = timeout
+        self._pw = None
+        self.browser = None
+        self.ctx = None
+        self.page = None
+
+    # -- 수명주기 -------------------------------------------------------- #
+    def __enter__(self) -> "BrowserSession":
         try:
-            if SERVICE_URL in resp.url and resp.request.method == "POST":
-                body = resp.request.post_data or ""
-                if ACTION in body:
-                    captured["xml"] = resp.body()
+            from playwright.sync_api import sync_playwright
+        except Exception as e:  # noqa: BLE001
+            raise SeibroResponseError(
+                "no-playwright",
+                "Playwright 미설치 — requirements.txt 와 워크플로우 설치 단계를 확인하세요") from e
+        try:
+            self._pw = sync_playwright().start()
+            self.browser = self._launch(self._pw)
+            self.ctx = self.browser.new_context(
+                user_agent=UA, locale="ko-KR", viewport={"width": 1600, "height": 1000},
+                timezone_id="Asia/Seoul")
+            self.ctx.add_init_script(
+                "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            self.page = self.ctx.new_page()
+            self.page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=90000)
+        except Exception as e:  # noqa: BLE001
+            self.close()
+            raise SeibroResponseError("no-browser", f"Playwright Chromium 실행 실패: {e}") from e
+        if not self.wait_ready():
+            self.close()
+            raise SeibroResponseError(
+                "challenge", "브라우저가 SEIBro 봇 차단 챌린지를 통과하지 못했습니다")
+        log.info("  브라우저 세션 준비 완료 (쿠키 %d개)", len(self.cookies()))
+        return self
+
+    @staticmethod
+    def _launch(pw):
+        """전체 Chromium(new headless) 우선, 없으면 기본 headless shell."""
+        args = ["--no-sandbox", "--disable-dev-shm-usage",
+                "--disable-blink-features=AutomationControlled"]
+        errors: list[Exception] = []
+        for extra in ({"channel": "chromium"}, {}):
+            try:
+                return pw.chromium.launch(headless=True, args=args, **extra)
+            except Exception as e:  # noqa: BLE001
+                errors.append(e)
+        raise errors[-1]
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    def close(self) -> None:
+        try:
+            if self.browser is not None:
+                self.browser.close()
         except Exception:  # noqa: BLE001
             pass
-
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        ctx = browser.new_context(user_agent=UA, locale="ko-KR", viewport={"width": 1600, "height": 1000})
-        page = ctx.new_page()
-        page.on("response", on_response)
         try:
-            page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=90000)
-            page.wait_for_timeout(9000)  # WebSquare 부팅
-            page.evaluate(
-                """([start, end, limit]) => {
-                    a1_radio1.setValue('2');        // 결제금액
-                    area_radio_2.setValue('4');     // 순매수결제
-                    area_radio.setValue('US');      // 미국
-                    sd1_inputCalendar1.setValue(start);
-                    sd1_inputCalendar2.setValue(end);
-                    pageOnCnt = limit;
-                }""",
-                [start, end, limit],
-            )
-            helper = page.evaluate(
-                """() => {
-                    try { document.querySelectorAll('img[alt="조회"]').forEach(e => e.style.display='inline-block'); } catch(e) {}
-                    return document.querySelectorAll('img[alt="조회"]').length;
-                }""")
-            if helper:
-                page.click('img[alt="조회"]', timeout=15000)
-            else:  # 이미지가 없으면 스크립트 경로로 직접 호출
-                page.evaluate("() => getPList(1)")
-            deadline = time.time() + timeout
-            while time.time() < deadline and "xml" not in captured:
-                page.wait_for_timeout(1000)
-        finally:
-            browser.close()
+            if self._pw is not None:
+                self._pw.stop()
+        except Exception:  # noqa: BLE001
+            pass
+        self.browser = self.ctx = self.page = self._pw = None
 
-    if "xml" not in captured:
-        raise RuntimeError("Playwright 폴백: 조회 응답을 받지 못했습니다")
-    rows = parse_service_xml(captured["xml"])
-    if not rows:
-        raise RuntimeError("Playwright 폴백: 응답 행이 비어 있습니다")
-    log.info("  BROWSER OK  %s~%s  %d행", start, end, len(rows))
-    return rows
-
-
-def collect_window(session, start: str, end: str, limit: int, timeout: int,
-                   force_browser: bool = False,
-                   attempts: int = 2) -> tuple[list[dict], str]:
-    """HTTP 우선 → 실패 시 Playwright 폴백. (rows, via) 반환."""
-    err: Exception | None = None
-    if not force_browser:
+    # -- 상태 ------------------------------------------------------------ #
+    def cookies(self) -> list[dict]:
         try:
-            return fetch_via_http(start, end, limit, timeout, attempts=attempts,
-                                  session=session), "http"
+            return self.ctx.cookies() if self.ctx is not None else []
+        except Exception:  # noqa: BLE001
+            return []
+
+    def wait_ready(self, timeout: int | None = None) -> bool:
+        """챌린지 페이지가 스스로 지문을 POST 하고 새로고침할 때까지 기다린다."""
+        deadline = time.time() + (timeout or self.timeout)
+        while time.time() < deadline:
+            try:
+                html = self.page.content()
+            except Exception:  # noqa: BLE001
+                html = ""
+            lowered = html.lower()
+            if any(m in lowered for m in CHALLENGE_MARKERS):
+                if not getattr(self, "_saw_challenge", False):
+                    self._saw_challenge = True
+                    log.info("  봇 차단 챌린지 감지 — 브라우저 JS 통과 대기")
+                self.page.wait_for_timeout(1500)   # 지문 POST → 204 → reload
+                continue
+            if any(m in html for m in BLOCKED_MARKERS):
+                return False
+            try:
+                if self.page.evaluate(
+                        "() => typeof window.getPList === 'function'"
+                        " || !!(window.WebSquare && window.WebSquare.util)"):
+                    return True
+            except Exception:  # noqa: BLE001
+                pass
+            if self.cookies():
+                # 화면 부팅 전이지만 챌린지는 통과해 쿠키가 생긴 상태 — POST 가능
+                return True
+            self.page.wait_for_timeout(1000)
+        return False
+
+    # -- 조회 ------------------------------------------------------------ #
+    def post_xml(self, start: str, end: str, limit: int = LIMIT,
+                 timeout: int | None = None) -> list[dict]:
+        resp = self.ctx.request.post(
+            SERVICE_URL,
+            data=build_request_xml(start, end, limit).encode("utf-8"),
+            headers=headers_for_service(),
+            timeout=int((timeout or self.timeout) * 1000),
+        )
+        body = resp.body()
+        rows = parse_service_xml(body, resp.headers.get("content-type", ""))
+        if not rows:
+            raise SeibroResponseError("empty", "응답에 데이터 행이 없습니다 (result=0)",
+                                      snippet(body))
+        log.info("  BROWSER OK  %s~%s  %d행", start, end, len(rows))
+        return rows
+
+
+def transfer_cookies(cookies: list[dict], session) -> int:
+    """Playwright 쿠키 → requests.Session. 옴긴 개수를 돌려준다."""
+    moved = 0
+    for c in cookies or []:
+        try:
+            kwargs: dict[str, Any] = {"path": c.get("path") or "/"}
+            domain = (c.get("domain") or "").lstrip(".")
+            if domain:
+                kwargs["domain"] = domain
+            session.cookies.set(c["name"], c["value"], **kwargs)
+            moved += 1
+        except Exception:  # noqa: BLE001
+            continue
+    return moved
+
+
+def fetch_via_browser(start: str, end: str, limit: int = LIMIT,
+                      timeout: int = 180) -> list[dict]:
+    """브라우저로 한 번만 조회한다 (--force-browser·단발 확인용)."""
+    with BrowserSession(timeout=timeout) as bs:
+        return bs.post_xml(start, end, limit, timeout)
+
+
+class SeibroClient:
+    """SEIBro 접근을 한 곳에서 관리한다.
+
+    mode='http'    : requests 세션으로 XML POST (가장 빠름)
+    mode='browser' : 헤드리스 브라우저가 챌린지를 통과한 뒤 그 쿠키로 XML POST
+    HTTP 가 차단되면 그 실행 동안은 브라우저 모드로 고정한다(브라우저 1회 기동 재사용).
+    """
+
+    def __init__(self, *, force_browser: bool = False, timeout: int = 220,
+                 attempts: int = 2):
+        self.mode = "browser" if force_browser else "http"
+        self.timeout = timeout
+        self.attempts = attempts
+        self.session = None
+        self.browser: BrowserSession | None = None
+        self.browser_error: Exception | None = None
+        self.access = "unknown"
+
+    def __enter__(self) -> "SeibroClient":
+        self.start()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    def start(self) -> str:
+        if self.mode == "http":
+            try:
+                self.session = new_session()
+                self.access = probe_site(self.session)
+                log.info("SEIBro 세션 확보 완료 (접근 상태 %s)", self.access)
+                if self.access == "ready":
+                    return self.mode
+                log.warning("SEIBro 화면이 정상 응답하지 않습니다(%s) — 브라우저 모드로 전환",
+                            self.access)
+            except Exception as e:  # noqa: BLE001
+                self.access = "network"
+                log.warning("세션 확보 실패(%s) — 브라우저 모드로 시도", e)
+        self.open_browser()
+        return self.mode
+
+    def open_browser(self) -> None:
+        if self.browser is not None:
+            return
+        if self.browser_error is not None:      # 한 번 실패하면 기간마다 다시 띄우지 않는다
+            raise self.browser_error
+        bs = BrowserSession(timeout=max(90, min(self.timeout, 240)))
+        try:
+            bs.__enter__()
         except Exception as e:  # noqa: BLE001
-            err = e
-            log.warning("  → Playwright 폴백 시도")
-    try:
-        return fetch_via_browser(start, end, limit), "browser"
-    except Exception as e:  # noqa: BLE001
-        msg = f"{err} → {e}" if err else str(e)
-        raise RuntimeError(msg) from e
+            self.browser_error = e
+            raise
+        self.browser = bs
+        self.mode = "browser"
+
+    def close(self) -> None:
+        if self.browser is not None:
+            self.browser.close()
+            self.browser = None
+
+    def fetch(self, start: str, end: str, limit: int = LIMIT) -> tuple[list[dict], str]:
+        """(rows, via) 반환. HTTP 우선 → 실패 시 브라우저 폴백."""
+        http_err: Exception | None = None
+        if self.mode == "http":
+            try:
+                return fetch_via_http(start, end, limit, self.timeout,
+                                      attempts=self.attempts, session=self.session), "http"
+            except Exception as e:  # noqa: BLE001
+                http_err = e
+                log.warning("  → Playwright 폴백 시도 (%s)", e)
+        try:
+            self.open_browser()
+            return self._fetch_browser(start, end, limit)
+        except Exception as e:  # noqa: BLE001
+            msg = f"{http_err} → {e}" if http_err else str(e)
+            raise RuntimeError(msg) from e
+
+    def _fetch_browser(self, start: str, end: str, limit: int) -> tuple[list[dict], str]:
+        last: Exception | None = None
+        for attempt in (1, 2):
+            try:
+                return self.browser.post_xml(start, end, limit, self.timeout), "browser"
+            except Exception as e:  # noqa: BLE001
+                last = e
+                log.warning("  브라우저 조회 실패(%d/2) %s~%s : %s", attempt, start, end, e)
+                if attempt < 2:
+                    time.sleep(2 * attempt)
+        raise RuntimeError(f"브라우저 수집 실패: {last}")
 
 
 # --------------------------------------------------------------------------- #
@@ -572,6 +834,29 @@ def reuse_prev_from_existing(existing: dict | None, start: str, end: str,
     return [r for r in restored if r.get("type")]
 
 
+def diagnose() -> int:
+    """접속 상태 진단: 화면 GET 과 XML POST 응답 종류만 본다 (데이터 파일은 건드리지 않음)."""
+    start, end = period_range(days=7)
+    try:
+        s = new_session()
+        state = probe_site(s)
+        log.info("화면 GET 상태: %s", state)
+        r = s.post(SERVICE_URL, data=build_request_xml(start, end).encode("utf-8"),
+                   headers=headers_for_service(), timeout=60)
+        kind = classify_non_xml(r.content, r.headers.get("content-type", ""))
+        log.info("XML POST: %s · HTTP %d · %d바이트 · %s~%s",
+                 kind or "xml", r.status_code, len(r.content), start, end)
+        if kind is None:
+            rows = parse_service_xml(r.content, r.headers.get("content-type", ""))
+            log.info("정상 수집 가능 — %d행 · 1위 %s", len(rows),
+                     rows[0].get("KOR_SECN_NM", "-") if rows else "-")
+            return 0
+        log.warning("차단 응답 — 앞부분: %s", snippet(r.content))
+    except Exception as e:  # noqa: BLE001
+        log.error("진단 실패: %s", e)
+    return 3
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="SEIBro 서학개미 순매수결제 수집")
     ap.add_argument("--periods", default="", help="쉼표 구분 기간 id (1w,1m,3m,6m,9m,12m). 기본 전체")
@@ -582,11 +867,21 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=220, help="기간별 요청 타임아웃(초) — 12개월 구간은 러너에서 120초 안팎 걸린다")
     ap.add_argument("--deadline", type=int, default=1100,
                     help="전체 수집 시간 예산(초). 넘으면 남은 기간은 기존 데이터 보존 (워크플로우 25분 제한 대비)")
+    ap.add_argument("--check", action="store_true",
+                    help="수집만 확인하고 데이터 파일은 건드리지 않는다 (기간 기본 1w)")
+    ap.add_argument("--diagnose", action="store_true",
+                    help="접속 상태만 진단하고 종료 (ready/challenge/blocked)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(message)s")
+
+    if args.check and not args.periods:
+        args.periods = "1w"        # 안전 점검은 가벼운 한 기간으로
+
+    if args.diagnose:
+        return diagnose()
 
     wanted = [p for p in PERIODS if not args.periods or p["id"] in
               {x.strip() for x in args.periods.split(",") if x.strip()}]
@@ -604,13 +899,11 @@ def main() -> int:
     failures: dict[str, str] = {}
 
     started_at = time.time()
-    session = None
-    if not args.force_browser:
-        try:
-            session = new_session()
-            log.info("SEIBro 세션 확보 완료")
-        except Exception as e:  # noqa: BLE001
-            log.warning("세션 확보 실패(%s) — 기간별로 새 세션을 만듭니다", e)
+    client = SeibroClient(force_browser=args.force_browser, timeout=args.timeout)
+    try:
+        client.start()
+    except Exception as e:  # noqa: BLE001
+        log.warning("접속 준비 실패(%s) — 기간별로 다시 시도합니다", e)
 
     for p in wanted:
         if time.time() - started_at > args.deadline:
@@ -624,8 +917,7 @@ def main() -> int:
         rows, via, err = None, None, None
 
         try:
-            rows, via = collect_window(session, start, end, args.limit, args.timeout,
-                                       args.force_browser)
+            rows, via = client.fetch(start, end, args.limit)
         except Exception as e:  # noqa: BLE001
             err = str(e)
             log.error("  → 수집 실패: %s", e)
@@ -657,8 +949,7 @@ def main() -> int:
         else:
             time.sleep(0.6)
             try:
-                p_rows, p_via = collect_window(session, p_start, p_end, args.limit,
-                                               args.timeout, args.force_browser)
+                p_rows, p_via = client.fetch(p_start, p_end, args.limit)
                 prev_items = build_items(p_rows, catalog, args.limit)
                 assign_type_ranks(prev_items)
                 prev_meta = prev_block(prev_items, p_start, p_end, p_via)
@@ -700,6 +991,16 @@ def main() -> int:
         log.info("  완료 %d종 / 1위 %s / 신규 %d / 직전비교 %s",
                  len(items), items[0]["nameKo"] if items else "-",
                  summary["newCount"], "OK" if summary["compare"] else "불가")
+
+    client.close()
+
+    if args.check:
+        log.info("[check] 수집 확인 모드 — 데이터 파일은 변경하지 않습니다")
+        for pid, r in results.items():
+            log.info("  %-3s 수집 %d종 via %s · 1위 %s", pid, r["count"], r["via"], r["top"])
+        for pid, msg in failures.items():
+            log.error("  %-3s 실패: %s", pid, msg)
+        return 0 if results and not failures else 1
 
     ordered_ids = [p["id"] for p in PERIODS if p["id"] in periods_out]
     payload = {
