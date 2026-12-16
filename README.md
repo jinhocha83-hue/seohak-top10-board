@@ -177,15 +177,31 @@ ETF라면 `"type": "ETF"`, `"etfType"`(예: `3x 레버리지`, `2x 레버리지`
 | Actions에서 커밋 실패 | Settings → Actions → Workflow permissions가 **Read and write**인지 확인 |
 | Actions 탭이 아예 안 보임 | `.github/workflows/main.yml`이 없음 → ②의 'Create new file' 방법으로 추가 |
 | 데이터 갱신이 안 됨 | Actions 로그 확인. 특정 기간만 실패하면 그 기간은 **기존 데이터가 보존**되고 화면에 안내 배지가 뜸 |
+| 로그에 `SEIBro가 요청을 거부했습니다(한국예탁결제원 'Error 안내' 페이지)` 또는 `봇 차단 챌린지(FingerprintJS)` | 2026-12-14부터 SEIBro가 해외 데이터센터 IP·헤드리스 브라우저를 막고 있음. 아래 「8. 주의」의 봇 차단 항목 참고 |
 | 09:00이 아니라 09:xx에 실행 | GitHub 무료 러너는 예약 시각에 몰리면 몇 분~수십 분 늦게 시작될 수 있음 (정상) |
 | 한글명이 영문으로 보임 | `metadata_catalog.json`에 ISIN 추가 |
 
 ## 8. 주의
 
 - 본 보드는 공개 정보를 정리한 **참고 자료**이며 매매 권유가 아닙니다.
+- **2026-12-14부터 SEIBro 앞단에 봇 차단(FingerprintJS 챌린지)이 붙었습니다.**
+  - 증상: `Update SEIBro data` 실행이 실패하고 로그에
+    `SEIBro가 요청을 거부했습니다(한국예탁결제원 'Error 안내' 페이지)` 또는
+    `봇 차단 챌린지(FingerprintJS) 응답` 이 남습니다. (12/14 이전에는 같은 러너에서 정상 수집)
+  - GitHub Actions 러너(해외 데이터센터 IP)는 XML POST에 챌린지/거부 페이지를 받고,
+    헤드리스 브라우저로도 같은 거부 페이지를 받습니다. 그래서 수집이 되지 않고
+    기존 데이터가 `stale` 로 보존됩니다(화면에 안내 배지).
+  - 스크립트는 이제 이런 응답을 XML로 착각하지 않고 원인을 그대로 알려주며,
+    수집이 안 되면 25분을 기다리지 않고 빠르게 끝냅니다.
+  - 복구 경로: ① SEIBro 오픈플랫폼(공식 API, 신청 필요) ② 국내 IP에서 실행
+    (`python scripts/fetch_seibro.py` — 브라우저 모드로 챌린지를 통과)
+    ③ 국내 IP·실브라우저로 수집을 대행하는 별도 작업.
+- 확인 명령: `python scripts/fetch_seibro.py --diagnose` (접근 상태만 출력, 데이터는 안 건드림),
+  `python scripts/fetch_seibro.py --check` (한 기간만 수집해 보고 파일은 안 씀).
 - SEIBro 화면 개편으로 내부 호출 형식(`PG_END`, `D_TYPE` 등)이 바뀌면 수집이 실패할 수 있습니다.
   그때는 스크립트 상단의 `PAGE_URL`/`ACTION`/`D_TYPE`을 화면 개발자도구에서 다시 확인하세요.
 - 수집 간격은 하루 1회로 제한해 두었습니다. 짧은 간격의 반복 호출은 상대 사이트에 부담을 줍니다.
+- 단위 테스트: `python -m pytest -q` (실측 차단 HTML·챌린지 HTML·정상 XML 픽스처 사용).
 
 ---
 
