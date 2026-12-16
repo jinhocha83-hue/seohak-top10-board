@@ -177,14 +177,15 @@ ETF라면 `"type": "ETF"`, `"etfType"`(예: `3x 레버리지`, `2x 레버리지`
 | Actions에서 커밋 실패 | Settings → Actions → Workflow permissions가 **Read and write**인지 확인 |
 | Actions 탭이 아예 안 보임 | `.github/workflows/main.yml`이 없음 → ②의 'Create new file' 방법으로 추가 |
 | 데이터 갱신이 안 됨 | Actions 로그 확인. 특정 기간만 실패하면 그 기간은 **기존 데이터가 보존**되고 화면에 안내 배지가 뜸 |
-| 로그에 `SEIBro가 요청을 거부했습니다(한국예탁결제원 'Error 안내' 페이지)` 또는 `봇 차단 챌린지(FingerprintJS)` | 2026-12-14부터 SEIBro가 해외 데이터센터 IP·헤드리스 브라우저를 막고 있음. 아래 「8. 주의」의 봇 차단 항목 참고 |
+| 로그에 `SEIBro가 요청을 거부했습니다(한국예탁결제원 'Error 안내' 페이지)` 또는 `봇 차단 챌린지(FingerprintJS)` | 2026-12-15 실행부터 SEIBro가 해외 데이터센터 IP·헤드리스 브라우저를 막고 있음. 아래 「8. 주의」의 봇 차단 항목 참고 |
 | 09:00이 아니라 09:xx에 실행 | GitHub 무료 러너는 예약 시각에 몰리면 몇 분~수십 분 늦게 시작될 수 있음 (정상) |
 | 한글명이 영문으로 보임 | `metadata_catalog.json`에 ISIN 추가 |
 
 ## 8. 주의
 
 - 본 보드는 공개 정보를 정리한 **참고 자료**이며 매매 권유가 아닙니다.
-- **2026-12-14부터 SEIBro 앞단에 봇 차단(FingerprintJS 챌린지)이 붙었습니다.**
+- **2026-12-15 실행부터 SEIBro 앞단에 봇 차단(FingerprintJS 챌린지)이 붙어 수집이 막혔습니다.**
+  (마지막 정상 수집: 2026-12-13 07:52 KST · 12/14 07:53 실행은 성공했으나 직전 구간과 같아 변경 없음)
   - 증상: `Update SEIBro data` 실행이 실패하고 로그에
     `SEIBro가 요청을 거부했습니다(한국예탁결제원 'Error 안내' 페이지)` 또는
     `봇 차단 챌린지(FingerprintJS) 응답` 이 남습니다. (12/14 이전에는 같은 러너에서 정상 수집)
