@@ -170,6 +170,14 @@ def test_browser_session_without_playwright_raises_clear_error(monkeypatch):
     assert "Playwright" in str(excinfo.value)
 
 
+def test_browser_page_state_classification():
+    """브라우저 모드가 보는 화면 상태 판별 (page 없이도 검증 가능한 순수 함수)."""
+    bs = F.BrowserSession(timeout=1)
+    assert bs._page_state(CHALLENGE_HTML.decode("utf-8")) == "challenge"
+    assert bs._page_state(ERROR_HTML.decode("utf-8")) == "blocked"
+    assert bs._page_state("<html><body>종목별내역</body></html>") == "ready"
+
+
 def test_transfer_cookies_into_requests_session():
     session = requests.Session()
     moved = F.transfer_cookies(

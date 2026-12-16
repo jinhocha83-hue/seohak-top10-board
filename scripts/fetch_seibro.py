@@ -365,16 +365,34 @@ class BrowserSession:
             self.ctx.add_init_script(
                 "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
             self.page = self.ctx.new_page()
-            self.page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=90000)
+            self._open_site()
+        except SeibroResponseError:
+            self.close()
+            raise
         except Exception as e:  # noqa: BLE001
             self.close()
             raise SeibroResponseError("no-browser", f"Playwright Chromium 실행 실패: {e}") from e
         if not self.wait_ready():
+            state = self._page_state()
             self.close()
             raise SeibroResponseError(
-                "challenge", "브라우저가 SEIBro 봇 차단 챌린지를 통과하지 못했습니다")
+                "challenge" if state == "challenge" else "blocked",
+                f"브라우저가 SEIBro 봇 차단을 통과하지 못했습니다 (마지막 응답 상태 {state})")
         log.info("  브라우저 세션 준비 완료 (쿠키 %d개)", len(self.cookies()))
         return self
+
+    def _open_site(self) -> None:
+        """사람이 들어오는 순서와 같게: 홈 → 화면. 거부 페이지면 한 번 더 시도한다."""
+        self.page.goto(BASE + "/", wait_until="domcontentloaded", timeout=90000)
+        self._saw_challenge = False
+        self.wait_ready(timeout=min(self.timeout, 60))
+        for attempt in (1, 2):
+            self.page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=90000)
+            if self._page_state() != "blocked":
+                return
+            log.warning("  SEIBro 거부 페이지 응답 (%d/2) — 잠시 뒤 다시 열어 봅니다", attempt)
+            self.page.wait_for_timeout(4000)
+
 
     @staticmethod
     def _launch(pw):
@@ -412,22 +430,34 @@ class BrowserSession:
         except Exception:  # noqa: BLE001
             return []
 
+    def _html(self) -> str:
+        try:
+            return self.page.content() if self.page is not None else ""
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def _page_state(self, html: str | None = None) -> str:
+        """현재 화면 상태: 'challenge' | 'blocked' | 'ready'. (테스트 가능한 순수 판별)"""
+        html = self._html() if html is None else html
+        lowered = html.lower()
+        if any(m in lowered for m in CHALLENGE_MARKERS):
+            return "challenge"
+        if any(m in html for m in BLOCKED_MARKERS):
+            return "blocked"
+        return "ready"
+
     def wait_ready(self, timeout: int | None = None) -> bool:
         """챌린지 페이지가 스스로 지문을 POST 하고 새로고침할 때까지 기다린다."""
         deadline = time.time() + (timeout or self.timeout)
         while time.time() < deadline:
-            try:
-                html = self.page.content()
-            except Exception:  # noqa: BLE001
-                html = ""
-            lowered = html.lower()
-            if any(m in lowered for m in CHALLENGE_MARKERS):
+            state = self._page_state()
+            if state == "challenge":
                 if not getattr(self, "_saw_challenge", False):
                     self._saw_challenge = True
                     log.info("  봇 차단 챌린지 감지 — 브라우저 JS 통과 대기")
                 self.page.wait_for_timeout(1500)   # 지문 POST → 204 → reload
                 continue
-            if any(m in html for m in BLOCKED_MARKERS):
+            if state == "blocked":
                 return False
             try:
                 if self.page.evaluate(
