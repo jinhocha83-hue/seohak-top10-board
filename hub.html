@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)" />
-<title>내 보드 6종 허브</title>
+<title>내 보드 7종 허브</title>
 <style>
   :root{
     --bg:#F2F5FA; --card:#FFFFFF; --card2:#F6F9FE; --text:#0E1726; --sub:#5A6B82;
@@ -54,7 +54,7 @@
     padding:4px 9px; border-radius:999px; white-space:nowrap;
   }
 
-  /* ── 6개 보드 그리드: 모바일 1열, 태블릿/PC 3행(2+2+2) ── */
+  /* ── 7개 보드 그리드: 모바일 1열, 태블릿/PC 2열(마지막 한 장은 전체 폭) ── */
   .grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px;}
   @media (min-width:640px){
     .grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;}
@@ -127,7 +127,7 @@
 
   <header class="hero">
     <div>
-      <h1>내 금융 보드 6종</h1>
+      <h1>내 금융 보드 7종</h1>
       <p class="hero-sub">제목을 누르면 해당 보드로 바로 이동합니다</p>
     </div>
     <div class="clock" id="clock">--:--</div>
@@ -223,6 +223,21 @@
       <div class="card-foot">
         <span class="dotlive"></span><span>평일 06:40 · 07:40</span>
         <span class="seen" data-seen="covered">미열람</span>
+      </div>
+    </article>
+
+    <!-- 7. 커버드콜 ETF 매도 비중 보드 -->
+    <article class="card wide" style="--accent:#0E7490; --accent2:#0891B2; --tint:rgba(8,145,178,.12); --tint-line:rgba(8,145,178,.24);">
+      <a class="board-link" data-track="krcovered" href="https://jinhocha83-hue.github.io/kr-covered-call-board/">
+        <div class="icon">📉</div>
+        <div class="titles">
+          <h2>커버드콜 매도 비중 보드 <span class="go">→</span></h2>
+          <p class="desc wrap">국내·미국 커버드콜 콜옵션 매도 비중 · TTM 분배율 · 캐처율 비교</p>
+        </div>
+      </a>
+      <div class="card-foot">
+        <span class="dotlive"></span><span>평일 16:10</span>
+        <span class="seen" data-seen="krcovered">미열람</span>
       </div>
     </article>
 
@@ -322,6 +337,7 @@ body{padding-bottom:calc(var(--pdk-h,76px) + 26px + env(safe-area-inset-bottom, 
     <a class="pdk-i" href="https://jinhocha83-hue.github.io/seohak-top10-board/"><span class="pdk-ic" aria-hidden="true">🇺🇸</span><span class="pdk-lb">서학개미 TOP10</span></a>
     <a class="pdk-i" href="https://jinhocha83-hue.github.io/kr-etf-board/"><span class="pdk-ic" aria-hidden="true">📊</span><span class="pdk-lb">ETF 개인순매수</span></a>
     <a class="pdk-i" href="https://jinhocha83-hue.github.io/covered-call-board/"><span class="pdk-ic" aria-hidden="true">🛡️</span><span class="pdk-lb">커버드콜</span></a>
+    <a class="pdk-i" href="https://jinhocha83-hue.github.io/kr-covered-call-board/"><span class="pdk-ic" aria-hidden="true">📉</span><span class="pdk-lb">커버드콜 비중</span></a>
     <a class="pdk-i" href="https://jinhocha83-hue.github.io/etf-board/"><span class="pdk-ic" aria-hidden="true">💵</span><span class="pdk-lb">머니마켓·채권</span></a>
     <a class="pdk-i" href="https://jinhocha83-hue.github.io/kr-issuance-note-board/"><span class="pdk-ic" aria-hidden="true">🏦</span><span class="pdk-lb">발행어음</span></a>
     <a class="pdk-i active" href="https://jinhocha83-hue.github.io/seohak-top10-board/hub.html" aria-current="page"><span class="pdk-ic" aria-hidden="true">🧭</span><span class="pdk-lb">전체 허브</span></a>
