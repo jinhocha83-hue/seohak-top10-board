@@ -433,7 +433,6 @@
       <button data-period="3m" aria-pressed="false">3개월</button>
       <button data-period="6m" aria-pressed="false">6개월</button>
       <button data-period="9m" aria-pressed="false">9개월</button>
-      <button data-period="12m" aria-pressed="false">12개월</button>
     </div>
 
     <div class="range-badge" id="rangeBadge" title="조회기간">
@@ -585,7 +584,7 @@ function isNew20Only(it) {
   if (it.compare !== true) return false;
   return it.prevRank == null || it.prevRank > MAX_N;
 }
-const PERIOD_LABEL = { '1w': '1주일', '1m': '1개월', '3m': '3개월', '6m': '6개월', '9m': '9개월', '12m': '12개월' };
+const PERIOD_LABEL = { '1w': '1주일', '1m': '1개월', '3m': '3개월', '6m': '6개월', '9m': '9개월' };
 const SHORT_TYPE = { '3x 레버리지': '3X', '3x 인버스': '3X▽', '2x 레버리지': '2X',
   '1x 인버스': 'INV', '지수 추종': '지수', '월배당': '배당', '배당성장': '배당',
   '단기채': '단기', '테마 집중': '테마' };

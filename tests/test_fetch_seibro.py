@@ -10,6 +10,8 @@
 """
 from __future__ import annotations
 
+import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -272,6 +274,26 @@ def test_attach_comparison_without_prev_data_writes_no_fake_values():
 # --------------------------------------------------------------------------- #
 # 5. 기간 계산 (화면 퀵버튼 규칙)
 # --------------------------------------------------------------------------- #
+def test_periods_cover_five_windows_without_12m():
+    """2026-12-21 지시로 1년(12개월) 기간을 제외하고 5개 기간만 운영한다."""
+    assert [p["id"] for p in F.PERIODS] == ["1w", "1m", "3m", "6m", "9m"]
+    assert all(p["id"] != "12m" for p in F.PERIODS)
+
+
+def test_data_json_has_only_five_periods():
+    data = json.loads((Path(__file__).resolve().parents[1] / "data" / "seibro_data.json")
+                      .read_text(encoding="utf-8"))
+    assert list(data["periods"].keys()) == ["1w", "1m", "3m", "6m", "9m"]
+    assert [m["id"] for m in data["periodsMeta"]] == ["1w", "1m", "3m", "6m", "9m"]
+    assert "12m" not in data["periods"]
+
+
+def test_index_period_buttons_are_five():
+    html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r'data-period="([^"]+)"', html) == ["1w", "1m", "3m", "6m", "9m"]
+    assert "'12m'" not in html and "12개월" not in html
+
+
 def test_period_ranges_match_screen_rules():
     end = date(2026, 12, 4)
     assert F.period_range(days=7, end=end) == ("20261128", "20261204")

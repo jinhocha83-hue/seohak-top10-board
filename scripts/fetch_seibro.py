@@ -21,7 +21,7 @@
   실패   : 기존 data/seibro_data.json 의 해당 기간 데이터를 그대로 보존 (stale 표시)
 
 직전 동기간 비교
-  각 기간마다 '직전 동기간'을 한 번 더 조회해(총 12회 호출)
+  각 기간마다 '직전 동기간'을 한 번 더 조회해(총 10회 호출)
    · 종목별 직전 순위(prevRank) · 순위 변화(rankDelta, "NEW"/정수)
    · NEW 기준별 신규 진입 여부
        isNewTop10 : 직전 TOP10 밖 → 이번 TOP10 진입 (화면의 굵은 NEW)
@@ -30,7 +30,7 @@
   을 실제 데이터로 계산한다. 가짜 수치는 만들지 않는다.
 
 사용 예
-  python scripts/fetch_seibro.py                 # 6개 기간 + 직전 6개 기간
+  python scripts/fetch_seibro.py                 # 5개 기간 + 직전 5개 기간
   python scripts/fetch_seibro.py --periods 1w    # 한 기간만
   python scripts/fetch_seibro.py --force-browser # 폴백 경로 강제 테스트
   python scripts/fetch_seibro.py --skip-prev     # 직전 기간 없이(디버그)
@@ -66,7 +66,6 @@ PERIODS = [
     {"id": "3m", "label": "3개월", "months": 3},
     {"id": "6m", "label": "6개월", "months": 6},
     {"id": "9m", "label": "9개월", "months": 9},
-    {"id": "12m", "label": "12개월", "months": 12},
 ]
 COUNTRY = "US"          # 미국
 S_TYPE = "2"            # 현황구분: 결제금액
@@ -193,7 +192,6 @@ def prev_period_range(months: int | None = None, end: date | None = None,
 
     1주일  2026.11.28~12.04 → 직전 2026.11.21~11.27
     1개월 2026.11.05~12.04 → 직전 2026.10.05~11.04
-    12개월 2025.12.05~2026.12.04 → 직전 2024.12.05~2025.12.04
     """
     end = end or reference_end_date()
     start = period_start(end, months, days)
@@ -889,12 +887,12 @@ def diagnose() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="SEIBro 서학개미 순매수결제 수집")
-    ap.add_argument("--periods", default="", help="쉼표 구분 기간 id (1w,1m,3m,6m,9m,12m). 기본 전체")
+    ap.add_argument("--periods", default="", help="쉼표 구분 기간 id (1w,1m,3m,6m,9m). 기본 전체")
     ap.add_argument("--limit", type=int, default=LIMIT, help="기간별 수집 개수 (기본 50)")
     ap.add_argument("--out", default=DATA_PATH, help="출력 JSON 경로")
     ap.add_argument("--force-browser", action="store_true", help="HTTP를 건너뛰고 Playwright 폴백만 사용")
     ap.add_argument("--skip-prev", action="store_true", help="직전 동기간 조회를 생략 (디버그)")
-    ap.add_argument("--timeout", type=int, default=220, help="기간별 요청 타임아웃(초) — 12개월 구간은 러너에서 120초 안팎 걸린다")
+    ap.add_argument("--timeout", type=int, default=220, help="기간별 요청 타임아웃(초)")
     ap.add_argument("--deadline", type=int, default=1100,
                     help="전체 수집 시간 예산(초). 넘으면 남은 기간은 기존 데이터 보존 (워크플로우 25분 제한 대비)")
     ap.add_argument("--check", action="store_true",
