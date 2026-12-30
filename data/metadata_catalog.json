@@ -1222,5 +1222,572 @@
   "strategy": "VIX 선물 지수 일간 수익률 2배, 단기 트레이딩 전용",
   "issuer": "Volatility Shares",
   "officialUrl": "https://www.volatilityshares.com/uvix"
+ },
+ "VGG794831062": {
+  "nameKo": "실스큐",
+  "ticker": "LAES",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "양자내성암호(PQC) 보안 칩·반도체, WISeKey 계열",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US53656G4982": {
+  "nameKo": "라운드힐 매그니피센트 세븐 ETF",
+  "ticker": "MAGS",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "알파벳·아마존·애플·메타·MS·엔비디아·테슬라 7종 동일가중, 구 BIGT(2023.11 개명)",
+  "issuer": "Roundhill",
+  "officialUrl": "https://www.roundhillinvestments.com/etf/mags/"
+ },
+ "VGG6S44B1036": {
+  "nameKo": "오마이스위프트",
+  "ticker": "OMSW",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "싱가포르 디지털 마케팅 기업, 구 오마이홈 — 2026.12 사명·티커 변경",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US64119N6085": {
+  "nameKo": "넷스코프",
+  "ticker": "NTSK",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "클라우드 보안(SASE) 기업, 2025년 나스닥 상장",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US46641Q3992": {
+  "nameKo": "JP모건 베타빌더스 미국 에쿼티 ETF",
+  "ticker": "BBUS",
+  "type": "ETF",
+  "etfType": "지수 추종",
+  "strategy": "미국 대형·중형주 시가총액 가중(모닝스타 US 타깃마켓) 추종, 저보수",
+  "issuer": "JPMorgan",
+  "officialUrl": "https://am.jpmorgan.com/us/en/asset-management/adv/products/jpmorgan-betabuilders-us-equity-etf-etf-shares-46641q399"
+ },
+ "US5324571083": {
+  "nameKo": "일라이릴리",
+  "ticker": "LLY",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "비만·당뇨 GLP-1(젭바운드·마운자로) 글로벌 선두 제약사",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US81730H1095": {
+  "nameKo": "센티널원",
+  "ticker": "S",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "AI 기반 엔드포인트·클라우드 보안 플랫폼",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US35671D8570": {
+  "nameKo": "프리포트맥모란",
+  "ticker": "FCX",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "구리·금 광산 대형주, 전기화·구리 가격 수혜",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US4642874402": {
+  "nameKo": "아이셰어즈 7-10년 미 국채",
+  "ticker": "IEF",
+  "type": "ETF",
+  "etfType": "지수 추종",
+  "strategy": "미국 국채 7~10년물, 중기 금리 추종",
+  "issuer": "iShares",
+  "officialUrl": "https://www.ishares.com/us/products/239467/ishares-7-10-year-treasury-bond-etf"
+ },
+ "US4642875151": {
+  "nameKo": "아이셰어즈 확장 테크 소프트웨어 ETF",
+  "ticker": "IGV",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "미국 소프트웨어·클라우드·사이버보안 기업 중심",
+  "issuer": "iShares",
+  "officialUrl": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf"
+ },
+ "US81369Y8527": {
+  "nameKo": "커뮤니케이션 서비스 셀렉트 섹터",
+  "ticker": "XLC",
+  "type": "ETF",
+  "etfType": "지수 추종",
+  "strategy": "미국 통신·미디어·엔터(메타·알파벳·넷플릭스 등) 섹터",
+  "issuer": "State Street",
+  "officialUrl": "https://www.ssga.com/us/en/intermediary/etfs/the-communication-services-select-sector-spdr-fund-xlc"
+ },
+ "US30260D1037": {
+  "nameKo": "피그스",
+  "ticker": "FIGS",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "의료진용 스크럽·의류 D2C 브랜드",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US74280R2058": {
+  "nameKo": "프로큐어 스페이스 ETF",
+  "ticker": "UFO",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "우주·위성 산업(발사체·위성통신) 테마, VettaFi 스페이스 지수",
+  "issuer": "ProcureAM",
+  "officialUrl": "https://www.procureetfs.com/ufo/"
+ },
+ "CA0558691014": {
+  "nameKo": "BTQ 테크놀로지",
+  "ticker": "BTQ",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "양자내성암호·양자보안 기술 기업(캐나다)",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US74347W3530": {
+  "nameKo": "프로셰어즈 울트라 실버",
+  "ticker": "AGQ",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "은 현물 일간 수익률 2배, 단기 트레이딩 전용",
+  "issuer": "ProShares",
+  "officialUrl": "https://www.proshares.com/our-etfs/leveraged-and-inverse/agq"
+ },
+ "US88636X2036": {
+  "nameKo": "일드맥스 MRNA 옵션 인컴 ETF",
+  "ticker": "MRNY",
+  "type": "ETF",
+  "etfType": "월배당",
+  "strategy": "모더나(MRNA) 주식 옵션 매도 인컴, 주간 분배",
+  "issuer": "YieldMax",
+  "officialUrl": "https://www.yieldmaxetfs.com/our-etfs/mrny/"
+ },
+ "US26923Q1195": {
+  "nameKo": "T-Rex 2X 롱 BMNR",
+  "ticker": "BMNU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "비트마인 하루 2배, 이더리움 베타",
+  "issuer": "Tuttle Capital",
+  "officialUrl": "https://www.tuttlecapitalmanagement.com/"
+ },
+ "US9219378356": {
+  "nameKo": "뱅가드 토탈 본드마켓",
+  "ticker": "BND",
+  "type": "ETF",
+  "etfType": "지수 추종",
+  "strategy": "미국 투자등급 채권 시장 전체, 초저보수 코어 채권",
+  "issuer": "Vanguard",
+  "officialUrl": "https://investor.vanguard.com/investment-products/etfs/profile/bnd"
+ },
+ "US17275R1023": {
+  "nameKo": "시스코",
+  "ticker": "CSCO",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "네트워크 장비 1위, AI 데이터센터·보안으로 확장",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US25460G1388": {
+  "nameKo": "디렉시온 데일리 20년+ 국채 불 3X",
+  "ticker": "TMF",
+  "type": "ETF",
+  "etfType": "3x 레버리지",
+  "strategy": "미국 20년+ 국채 일간 수익률 3배, 장기금리 베팅",
+  "issuer": "Direxion",
+  "officialUrl": "https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs"
+ },
+ "US37954Y4420": {
+  "nameKo": "글로벌X 클라우드 컴퓨팅 ETF",
+  "ticker": "CLOU",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "클라우드 컴퓨팅(소프트웨어·인프라·보안) 테마",
+  "issuer": "Global X",
+  "officialUrl": "https://www.globalxetfs.com/funds/clou"
+ },
+ "US04626A1034": {
+  "nameKo": "아스테라랩스",
+  "ticker": "ALAB",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "AI 데이터센터 연결 칩·광 인터커넥트",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "CA7810701077": {
+  "nameKo": "로즈 AI",
+  "ticker": "RZAI",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "화재·재난 예방 AI(디지털 트윈·IoT), 한국 운용 자회사",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US37954Y2366": {
+  "nameKo": "글로벌X 데이터센터·디지털 인프라 ETF",
+  "ticker": "DTCR",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "데이터센터 리츠·통신 인프라·광통신 테마",
+  "issuer": "Global X",
+  "officialUrl": "https://www.globalxetfs.com/funds/dtcr"
+ },
+ "US37637K1088": {
+  "nameKo": "깃랩",
+  "ticker": "GTLB",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "DevSecOps 협업 플랫폼, AI 코드 어시스턴트",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US0311621009": {
+  "nameKo": "암젠",
+  "ticker": "AMGN",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "바이오 의약품(엔브렐·프롤리아 등), 비만 파이프라인",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "CA15101Q2071": {
+  "nameKo": "셀레스티카",
+  "ticker": "CLS",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "EMS·AI 데이터센터 서버·네트워킹 제조(캐나다)",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US60770K1079": {
+  "nameKo": "모더나",
+  "ticker": "MRNA",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "mRNA 백신·치료제 플랫폼, 코로나19 백신",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US5184151042": {
+  "nameKo": "래티스반도체",
+  "ticker": "LSCC",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "저전력 FPGA·프로그래머블 칩",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "KYG9877T1004": {
+  "nameKo": "YSX 테크",
+  "ticker": "YSXT",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "중국 보험사 대상 자동차보험 후시장 서비스",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US00091E1091": {
+  "nameKo": "앱사이",
+  "ticker": "ABSI",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "AI 항체 설계 플랫폼(AbsciDesign·Origin-1)",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US74350P6759": {
+  "nameKo": "프로셰어즈 울트라프로 숏 QQQ",
+  "ticker": "SQQQ",
+  "type": "ETF",
+  "etfType": "3x 인버스",
+  "strategy": "나스닥100 일간 -3배, 단기 헤지·인버스 전용",
+  "issuer": "ProShares",
+  "officialUrl": "https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq"
+ },
+ "US45840Y6095": {
+  "nameKo": "인터랙티브 스트렝스",
+  "ticker": "TRNR",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "Wattbike·CLMBR·FORME·Ergatta 홈피트니스 브랜드",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US46138G6153": {
+  "nameKo": "인베스코 필라델피아 반도체 ETF",
+  "ticker": "SOXQ",
+  "type": "ETF",
+  "etfType": "지수 추종",
+  "strategy": "PHLX 반도체 지수 추종, 저보수 반도체 ETF",
+  "issuer": "Invesco",
+  "officialUrl": "https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=SOXQ"
+ },
+ "US88642R1095": {
+  "nameKo": "타이드워터",
+  "ticker": "TDW",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "해양지원선(OSV) 운영, 해상 석유·가스 지원",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US74738J5083": {
+  "nameKo": "엑스체인지 테크",
+  "ticker": "XHG",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "중국·홍콩 보험 중개·인슈어테크(구 FLJ그룹)",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US26923Y7085": {
+  "nameKo": "T-Rex 2X 롱 MSTR",
+  "ticker": "MSTU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "스트래티지(구 마이크로스트래티지) 하루 2배",
+  "issuer": "Tuttle Capital",
+  "officialUrl": "https://www.tuttlecapitalmanagement.com/"
+ },
+ "US1491231015": {
+  "nameKo": "캐터필러",
+  "ticker": "CAT",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "건설·광산·에너지 기계 세계 1위",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US58933Y1055": {
+  "nameKo": "머크",
+  "ticker": "MRK",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "제약 대형주, 항암제 키트루다가 매출 축",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US01741R1023": {
+  "nameKo": "ATI",
+  "ticker": "ATI",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "티타늄·특수합금 소재, 항공우주·방산",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US5801351017": {
+  "nameKo": "맥도날드",
+  "ticker": "MCD",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "세계 최대 패스트푸드 프랜차이즈",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US7731211089": {
+  "nameKo": "로켓랩",
+  "ticker": "RKLB",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "소형 발사체 일렉트론·우주시스템",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US9311421039": {
+  "nameKo": "월마트",
+  "ticker": "WMT",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "세계 최대 유통·소매 기업",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US0494681010": {
+  "nameKo": "아틀라시안",
+  "ticker": "TEAM",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "협업 도구(지라·컨플루언스), 클라우드 전환",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US25461A4452": {
+  "nameKo": "디렉시온 데일리 PLTR 불 2X",
+  "ticker": "PLTU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "팔란티어(PLTR) 하루 2배, 단일종목 레버리지",
+  "issuer": "Direxion",
+  "officialUrl": "https://www.direxion.com/product/daily-pltr-bull-and-bear-leveraged-single-stock-etfs"
+ },
+ "US25461A5285": {
+  "nameKo": "디렉시온 데일리 MU 불 2X",
+  "ticker": "MUU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "마이크론(MU) 하루 2배, 단일종목 레버리지",
+  "issuer": "Direxion",
+  "officialUrl": "https://www.direxion.com/product/daily-mu-bull-and-bear-leveraged-single-stock-etfs"
+ },
+ "US25461A8669": {
+  "nameKo": "디렉시온 데일리 MSFT 불 2X",
+  "ticker": "MSFU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "마이크로소프트(MSFT) 하루 2배, 단일종목 레버리지",
+  "issuer": "Direxion",
+  "officialUrl": "https://www.direxion.com/product/daily-msft-bull-and-bear-leveraged-single-stock-etfs"
+ },
+ "US25460G2865": {
+  "nameKo": "디렉시온 데일리 TSLA 불 2X",
+  "ticker": "TSLL",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "테슬라(TSLA) 하루 2배, 단일종목 레버리지",
+  "issuer": "Direxion",
+  "officialUrl": "https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs"
+ },
+ "US4592001014": {
+  "nameKo": "IBM",
+  "ticker": "IBM",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "하이브리드 클라우드·AI(왓슨)와 IT 서비스",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US22266T1097": {
+  "nameKo": "쿠팡",
+  "ticker": "CPNG",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "국내 이커머스 1위, 로켓배송·쿠팡이츠",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US88636R2307": {
+  "nameKo": "디파이언스 2X 롱 IONQ",
+  "ticker": "IONX",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "아이온큐 하루 2배, 양자컴퓨팅 베팅",
+  "issuer": "Defiance",
+  "officialUrl": "https://www.defianceetfs.com/ionx/"
+ },
+ "US91324P1021": {
+  "nameKo": "유나이티드헬스",
+  "ticker": "UNH",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "미국 최대 건강보험·옵텀 헬스케어 서비스",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US26923N4622": {
+  "nameKo": "T-Rex 2X 롱 MSTR",
+  "ticker": "MSTU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "스트래티지(구 마이크로스트래티지) 하루 2배",
+  "issuer": "Tuttle Capital",
+  "officialUrl": "https://www.tuttlecapitalmanagement.com/"
+ },
+ "US74347G4405": {
+  "nameKo": "프로셰어즈 비트코인 ETF",
+  "ticker": "BITO",
+  "type": "ETF",
+  "etfType": "테마 집중",
+  "strategy": "비트코인 선물 추종, 월분배(구 Bitcoin Strategy ETF)",
+  "issuer": "ProShares",
+  "officialUrl": "https://www.proshares.com/our-etfs/strategic/bito"
+ },
+ "US55024U1097": {
+  "nameKo": "루멘텀",
+  "ticker": "LITE",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "광통신 부품·광모듈·레이저, AI 데이터센터 수혜",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US88636J5276": {
+  "nameKo": "일드맥스 울트라 옵션 인컴 ETF",
+  "ticker": "ULTY",
+  "type": "ETF",
+  "etfType": "월배당",
+  "strategy": "옵션 매도 프리미엄으로 고분배 추구(주간 분배)",
+  "issuer": "YieldMax",
+  "officialUrl": "https://www.yieldmaxetfs.com/our-etfs/ulty/"
+ },
+ "US3168411052": {
+  "nameKo": "피그마",
+  "ticker": "FIG",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "디자인 협업 플랫폼, 2025.7 NYSE 상장",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US25460G1123": {
+  "nameKo": "디렉시온 데일리 반도체 베어 3X",
+  "ticker": "SOXS",
+  "type": "ETF",
+  "etfType": "3x 인버스",
+  "strategy": "반도체 지수 하락에 3배 베팅, 헤지·초단기 전용(구 ISIN)",
+  "issuer": "Direxion",
+  "officialUrl": "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs"
+ },
+ "US46143U4922": {
+  "nameKo": "트레이더 2X 롱 SMR",
+  "ticker": "SMU",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "뉴스케일 파워(SMR) 하루 2배, 단일종목 레버리지",
+  "issuer": "Tradr",
+  "officialUrl": "https://www.tradretfs.com/smu"
+ },
+ "US88634T4931": {
+  "nameKo": "일드맥스 MSTR 옵션 인컴 ETF",
+  "ticker": "MSTY",
+  "type": "ETF",
+  "etfType": "월배당",
+  "strategy": "스트래티지(MSTR) 주식 옵션 매도 인컴, 주간 분배",
+  "issuer": "YieldMax",
+  "officialUrl": "https://www.yieldmaxetfs.com/our-etfs/msty/"
+ },
+ "US88636R5110": {
+  "nameKo": "디파이언스 2X 롱 ORCL",
+  "ticker": "ORCX",
+  "type": "ETF",
+  "etfType": "2x 레버리지",
+  "strategy": "오라클(ORCL) 하루 2배, 단일종목 레버리지",
+  "issuer": "Defiance",
+  "officialUrl": "https://www.defianceetfs.com/orcx/"
+ },
+ "US00217D1000": {
+  "nameKo": "AST 스페이스모바일",
+  "ticker": "ASTS",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "스마트폰 직결 위성통신, 블루버드 위성망",
+  "issuer": null,
+  "officialUrl": null
+ },
+ "US08862E1091": {
+  "nameKo": "비욘드미트",
+  "ticker": "BYND",
+  "type": "STOCK",
+  "etfType": null,
+  "strategy": "식물성 대체육, 수요 부진·현금 소진 부담",
+  "issuer": null,
+  "officialUrl": null
  }
 }
