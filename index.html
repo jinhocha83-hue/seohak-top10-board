@@ -586,7 +586,7 @@ function isNew20Only(it) {
 }
 const PERIOD_LABEL = { '1w': '1주일', '1m': '1개월', '3m': '3개월', '6m': '6개월', '9m': '9개월' };
 const SHORT_TYPE = { '3x 레버리지': '3X', '3x 인버스': '3X▽', '2x 레버리지': '2X',
-  '1x 인버스': 'INV', '지수 추종': '지수', '월배당': '배당', '배당성장': '배당',
+  '2x 인버스': '2X▽', '1x 인버스': 'INV', '지수 추종': '지수', '월배당': '배당', '배당성장': '배당',
   '단기채': '단기', '테마 집중': '테마' };
 
 const state = {
@@ -675,7 +675,7 @@ function fmtKst(iso) {
 }
 function typeClass(t) {
   return ({ '3x 레버리지': 'b-rose', '3x 인버스': 'b-rose', '2x 레버리지': 'b-amber',
-    '1x 인버스': 'b-amber', '월배당': 'b-emerald', '배당성장': 'b-emerald',
+    '2x 인버스': 'b-amber', '1x 인버스': 'b-amber', '월배당': 'b-emerald', '배당성장': 'b-emerald',
     '지수 추종': 'b-sky', '단기채': 'b-sky', '테마 집중': 'b-violet' })[t] || 'b-slate';
 }
 function toast(msg) {

@@ -17,7 +17,7 @@ seohak-top10-board/
 ├── index.html                        # 대시보드 (GitHub Pages 진입점)
 ├── data/
 │   ├── seibro_data.json              # 기간별 최신 데이터 (Actions가 매일 덮어씀)
-│   ├── metadata_catalog.json         # ISIN별 한글명·티커·구분·ETF유형·전략·운용사 공식 URL (199종)
+│   ├── metadata_catalog.json         # ISIN별 한글명·티커·구분·ETF유형·전략·운용사 공식 URL (218종)
 │   ├── funetf_holdings.json          # 개별 종목별 국내 편입 ETF 상위 5개 (FunETF 기준)
 │   └── funetf_raw.jsonl              # FunETF 브라우저 수집 원본 (주 1회 수동 보완)
 ├── scripts/
